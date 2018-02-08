@@ -33,7 +33,8 @@
 - 따라서 H(x) = F(x) + x를 구현하지 않고, residual function F(x) = H(x) - x를 구현 후 변환
 - identity mapping layer가 쌓이게 되면, 적어도 없는 것보다는 error가 커지지는 않음
     - 최소한 input 그대로를 output으로 내보냄
-- 만약 학습과정에서 optimal function이 identity에 수렴하면, 어느 부분이 문제인지 찾아낼 수 있음
+- 만약 학습과정에서 optimal function이 identity에 수렴하면, 어디가 문제인지 찾아낼 수 있음
+    - 기존의 방식대로 학습한다면, 새로운 모델을 다시 학습시켜야하므로 보다 간편해짐 
     - identity와 수렴하는 이유 : shortcut path가 있으므로, layer가 0으로 수렴하면 identity가 됨
 
 ## Identity Mapping by Shortcuts
