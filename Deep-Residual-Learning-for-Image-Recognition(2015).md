@@ -31,7 +31,7 @@
 - input과 output의 차원이 다르다면, shortcut connection을 linear projextion
     - ![2](https://files.slack.com/files-pri/T1J7SCHU7-F95K36W4Q/2.png?pub_secret=8d5e0a41c1)
 
-- 여러개의 layer를 skip하면서 shortcut path를 만들어봤지만, 한 개의 layer만 skip할 경우에는   y = Wx + x 형태의 linear layer가 되어버리므로 효과가 없음
+- 여러 개의 layer를 skip하면서 shortcut path를 만들어봤지만, 한 개의 layer만 skip할 경우에는 y = Wx + x 형태의 linear layer가 되어버리므로 효과가 없음
 - shortcut path는 parameter를 요구하지도 않고, computer complexity를 증가시키지도 않음
 
 
