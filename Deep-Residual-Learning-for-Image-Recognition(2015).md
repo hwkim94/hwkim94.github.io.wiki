@@ -9,7 +9,8 @@
     - normalized initialization과 intermediate normalization layers(batch normalization)로 해결
 - degradation problem 문제 발생
     - depth가 깊어져도 더 이상 error가 줄어들지 않고 오히려 늘어남
-- 이 문제를 해결하기 위해 residual learning을 제시
+    - 이 문제를 해결하기 위해 residual learning을 제시
+- residual learning
     - layer를 그냥 쌓는 것이 아니라 residual mapping을 통하여 쌓음
     - residual mapping = F(x) + x
 
