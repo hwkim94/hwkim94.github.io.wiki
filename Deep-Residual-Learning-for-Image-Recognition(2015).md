@@ -8,7 +8,7 @@
 - vanishing/exploding gradient문제가 발생
     - normalized initialization과 intermediate normalization layers(batch normalization)로 해결
 - degradation problem 문제 발생
-    ![problem](https://files.slack.com/files-pri/T1J7SCHU7-F96D95J13/problem.png?pub_secret=12c276bad3)
+    - ![problem](https://files.slack.com/files-pri/T1J7SCHU7-F96D95J13/problem.png?pub_secret=12c276bad3)
     - depth가 깊어져도 더 이상 error가 줄어들지 않고 오히려 늘어남
     - 이 문제를 해결하기 위해 residual learning을 제시
 - residual learning
