@@ -26,6 +26,17 @@
 # Related Work
 ### Residual Representations
 ### Shortcut Connections
+
+# Deep Residual Learning
+## Residual Learning
+- multiple nonlinear layers가 complicated functions를 근사할 수 있다고 가정하면, residual functions도 근사 가능
+- 따라서, H(x) = F(x) + x를 바로 구현하지 않고, residual function F(x) = H(x) - x를 구현하고 나서 reformulation
+- identity mapping layer가 쌓이게 되면, 적어도 없는 것보다는 error가 커지지는 않음
+    - 최소한 input 그대로를 output으로 내보내므로
+- 만약 학습과정에서 optimal function이 identity mapping과 가까워진다면, 좀 더 쉽게 어느 부분이 문제인지 찾아낼 수 있음
+    - identity mapping과 가까워지는 이유 : shortcut path가 있으므로, layer가 0으로 수렴하면 identity가 됨
+
+## Identity Mapping by Shortcuts
 - input과 output의 차원이 같다면,
     - ![1](https://files.slack.com/files-pri/T1J7SCHU7-F965XUR7V/1.png?pub_secret=b5bc4bf6ab)
     - 만약 2개의 layer를 skip한다면, y = W1*ReLu(W2*x) + x
@@ -35,8 +46,3 @@
 
 - 여러 개의 layer를 skip하면서 shortcut path를 만들어봤지만, 오직 한 개의 layer만 skip할 경우에는 y = Wx + x 형태의 linear layer가 되어버리므로 효과가 없음
 - shortcut path는 parameter를 요구하지도 않고, computer complexity를 증가시키지도 않음
-
-
-# Deep Residual Learning
-## Residual Learning
-## Identity Mapping by Shortcuts
