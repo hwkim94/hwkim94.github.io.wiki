@@ -30,11 +30,11 @@
 # Deep Residual Learning
 ## Residual Learning
 - multiple nonlinear layers가 complicated functions를 근사할 수 있다고 가정하면, residual functions도 근사 가능
-- 따라서, H(x) = F(x) + x를 바로 구현하지 않고, residual function F(x) = H(x) - x를 구현하고 나서 reformulation
+- 따라서 H(x) = F(x) + x를 구현하지 않고, residual function F(x) = H(x) - x를 구현 후 변환
 - identity mapping layer가 쌓이게 되면, 적어도 없는 것보다는 error가 커지지는 않음
-    - 최소한 input 그대로를 output으로 내보내므로
-- 만약 학습과정에서 optimal function이 identity mapping과 가까워진다면, 좀 더 쉽게 어느 부분이 문제인지 찾아낼 수 있음
-    - identity mapping과 가까워지는 이유 : shortcut path가 있으므로, layer가 0으로 수렴하면 identity가 됨
+    - 최소한 input 그대로를 output으로 내보냄
+- 만약 학습과정에서 optimal function이 identity에 수렴하면, 어느 부분이 문제인지 찾아낼 수 있음
+    - identity와 수렴하는 이유 : shortcut path가 있으므로, layer가 0으로 수렴하면 identity가 됨
 
 ## Identity Mapping by Shortcuts
 - input과 output의 차원이 같다면,
