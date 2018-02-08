@@ -8,6 +8,7 @@
 - vanishing/exploding gradient문제가 발생
     - normalized initialization과 intermediate normalization layers(batch normalization)로 해결
 - degradation problem 문제 발생
+    ![problem](https://files.slack.com/files-pri/T1J7SCHU7-F96D95J13/problem.png?pub_secret=12c276bad3)
     - depth가 깊어져도 더 이상 error가 줄어들지 않고 오히려 늘어남
     - 이 문제를 해결하기 위해 residual learning을 제시
 - residual learning
@@ -47,3 +48,25 @@
 
 - 여러 개의 layer를 skip하면서 shortcut path를 만들어봤지만, 오직 한 개의 layer만 skip할 경우에는 y = Wx + x 형태의 linear layer가 되어버리므로 효과가 없음
 - shortcut path는 parameter를 요구하지도 않고, computer complexity를 증가시키지도 않음
+
+## Network Architecture
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F97B6L51V/architecture.png?pub_secret=8490108baf)
+- plain network
+    - feature map size가 같으면 같은 수의 filter 사용
+    - feature map size가 절반이 되면, filter의 수를 2배로 사용
+- residual network
+    - 차원이 늘어날 경우는 남은자리에 zero-padding, 줄어들면 projection
+## Implementation
+- convolution직후, activation 직전에 Batch normalization
+- 초기 값은 plain network에서 학습한 것을 사용
+
+# Experiment
+![e1](https://files.slack.com/files-pri/T1J7SCHU7-F969UAG2E/e1.png?pub_secret=07ac906498)
+- resNet은 깊어질 수록 에러가 줄어들었고, 다른 모델보다도 성능이 좋았다.
+- resNet이 더 빠르게 converge
+- deep plain network의 경우 convergence rate가 기하적으로 감소했을 것이라 추측
+- 차원조절은 가능하면 하지 않는 것이 성능에 더 좋음
+- 다양한 깊이의 resNet을 ensemble로 사용하면 더 효과가 좋음
+
+# Reference
+- https://arxiv.org/abs/1512.03385
