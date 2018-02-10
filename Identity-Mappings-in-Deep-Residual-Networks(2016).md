@@ -1,5 +1,5 @@
 # Abstract
-- residual network가 왜 효과적인지, 어떻게 하면 더 개선할 수 있는지에 관한 논문
+- [residual network](https://hwkim94.github.io/cnn/deeplearning/paperreview/2018/02/10/resNet1.html)가 왜 효과적인지, 어떻게 하면 더 개선할 수 있는지에 관한 논문
 - residual block을 사용하면 vanishing gradient 문제가 해결됨을 수식으로 증명
     - 오차역을 어느 block으로든 잘 전달할 수 있게됨
 
@@ -41,11 +41,16 @@
 ## Experiments on skip connection
 - shortcut path는 clear하게 구성하는 것이 좋음
     - ![e1](https://files.slack.com/files-pri/T1J7SCHU7-F973VBV0B/e1.png?pub_secret=f6a79436ae)
-- activation 및 normalization의 경우도 convolution layer에서만 처리해주는 것이 좋음
-    - ![e2](https://files.slack.com/files-pri/T1J7SCHU7-F973VBV0B/e1.png?pub_secret=f6a79436ae)
 
 # On the Usage of Activation Functions
+- activation function과 normalization, convolution의 위치를 바꿔가며 실험
+- activation을 취해주지 않아야 제대로 propagated 됨
+- BN과 ReLU를 함께 사용하는 것이 성능이 좋음
+    - training error는 기존 모델보다 높지만, 일반화가 잘 되어서 test error는 낮음
 
+## Experiments on Activation
+- activation 및 normalization의 경우도 convolution layer에서만 처리해주는 것이 좋음
+    - ![e2](https://files.slack.com/files-pri/T1J7SCHU7-F973VBV0B/e1.png?pub_secret=f6a79436ae)
 
 # Reference
 - [https://arxiv.org/abs/1603.05027](https://arxiv.org/abs/1603.05027)
