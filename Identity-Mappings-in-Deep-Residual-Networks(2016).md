@@ -27,6 +27,26 @@
     - vanishing gradient가 발생하지 않음
 
 
+# On the Importance of Identity Skip Connections
+- shortcut connection에 scalar를 곱해주는 경우
+    - $$h(x) = \lambda * x$$ 가 됨
+    - ![m1](https://files.slack.com/files-pri/T1J7SCHU7-F96GZEGD6/3.png?pub_secret=7a0282b83a)
+    - ![m2](https://files.slack.com/files-pri/T1J7SCHU7-F97A8URDK/4.png?pub_secret=d5a7adb7e8) 
+    - $$\lambda > 0 $$ 인 경우에는 값이 너무 커지고, $$\lambda < 0 $$ 값이 너무 작아짐
+    - shortcut connection은 건드리지 않는 것이 좋음
+
+- 다른 여러가지 architecture 시도
+![attempt](https://files.slack.com/files-pri/T1J7SCHU7-F9767CQ12/other.png?pub_secret=1aac648e18)
+
+## Experiments on skip connection
+- shortcut path는 clear하게 구성하는 것이 좋음
+    - ![e1](https://files.slack.com/files-pri/T1J7SCHU7-F973VBV0B/e1.png?pub_secret=f6a79436ae)
+- activation 및 normalization의 경우도 convolution layer에서만 처리해주는 것이 좋음
+    - ![e2](https://files.slack.com/files-pri/T1J7SCHU7-F973VBV0B/e1.png?pub_secret=f6a79436ae)
+
+# On the Usage of Activation Functions
+
+
 # Reference
 - [https://arxiv.org/abs/1603.05027](https://arxiv.org/abs/1603.05027)
 - [https://laonple.blog.me/220793640991](https://laonple.blog.me/220793640991)
