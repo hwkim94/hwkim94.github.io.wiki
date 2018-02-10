@@ -1,5 +1,3 @@
-Welcome to the hwkim94.github.io wiki!
-
 # 1. Abstract
 - [resNet](https://hwkim94.github.io/cnn/deeplearning/paperreview/2018/02/10/resNet1.html)이 왜 성능이 좋은지에 대한 논문
 - resNet은 서로 다른 길이의 path들의 collection이다.
