@@ -59,15 +59,13 @@
 - CoVe의 성능을 시험하기 위하여 위의 classification모델 사용
 - pooling의 방식으로는 [max-pooling;mean-pooling;min-pooling;self]의 형태로 만들어줌
 
-
-
-# Question Answering with CoVe
+# 7. Question Answering with CoVe
 - 전체적인 과정은 위와 같지만, ReLU가 아닌 tanh를 activation function으로 사용
 
-# Datasets
+# 8. Datasets
 ![dataset](https://files.slack.com/files-pri/T1J7SCHU7-F95LRMGG5/dataset.png?pub_secret=e96345b6ef)
 
-# Experiments
+# 9. Experiments
 - character n-gram embeddings 에서 더 효과적이었다.
 ![e1](https://files.slack.com/files-pri/T1J7SCHU7-F95GSUDHA/e1.png?pub_secret=0b895763a0)
 
@@ -77,5 +75,8 @@
 - data set마다 가장 효과적인 모델이 달랐다.
 ![e3](https://files.slack.com/files-pri/T1J7SCHU7-F96D0D04E/e3.png?pub_secret=f57fd72d63)
 
-# Conclusion
-- CoVe, wonderful, best, the state of the art (거의 스티브잡스 수준;;)
+# 10. Conclusion
+- CoVe는 NLP모델에서 성능을 높이는데 큰 도움이 된다.
+
+# 11. Reference
+- [https://arxiv.org/abs/1708.00107](https://arxiv.org/abs/1708.00107)
