@@ -28,11 +28,26 @@ pre-trained word vectors를 CNN에 사용하여 sentence classification에 적�
     - ||w|| > s인 경우, ||w|| = s가 되도록 보정
 
 # 4. Datasets and Experimental Setup
-![result](https://files.slack.com/files-pri/T1J7SCHU7-F9B3SGLMB/e1.png?pub_secret=f7f36dc250
-
 - word2vec을 사용하여 pre-trained word vector를 만듦
 
+## 4.1 Model Variants
+- CNN-rand : 모든 단어를 random하게 initialize한다. 즉 pre-trained되지 않은 벡터 사용
+- CNN-static : 모든 단어를 학습한 후 벡터를 구성한다.(word2vec)
+- CNN-non-static : CNN-static에 사용된 vector가 fine-tunning된다.
+- CNN-multichannel 
+    - CNN-static과 CNN-non-static을 동시에 적용한다. 
+    - 각각의 vector는 channel이 되고, filter는 같이 사용된다.
+    - back propagation은 둘 중 하나에만 적용하여 하나는 static, 하나는 fine-tuning이 된다. 
+
 # 5. Results and Discussion
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9B3SGLMB/e1.png?pub_secret=f7f36dc250
+## 5.1 Multi channel vs. Single Channel
+Multi channel이 vector들이 weighted될 때, 원래 값으로부터 멀어지지 않게하여 overfitting을 방지할 것이라고 기대했지만, 실제 결과는 큰 차이가 없었다.
+
+## 5.2 Static vs Non-static 
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9AAKDDC0/e2.png?pub_secret=dcf51e8902)
+word2vec은 문맥적인 것을 학습하기 때문에 'good'과 'bad'가 비슷한 공간에 위치하게 된다. 하지만 Non-static 방식을 쓰면 긍정/부정도 포함되어 vector가 학습되는 것을 알 수 있다. 즉, fine-tuning이 vector를 더 meaningful하게 만들어준다.
+
 # 6. Conclusion
 - supervised pre-training of word vectors is an important ingredient in deep learning for NLP. 
 
