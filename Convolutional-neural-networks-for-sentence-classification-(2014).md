@@ -1,9 +1,9 @@
 # 1. Abstarct
-pre-trained word vectors를  CNN에 사용하여 sentence-level classification tasks에 적용하면 괜찮은 성능을 보여준다.
+pre-trained word vectors를 CNN에 사용하여 sentence classification에 적용하면 괜찮은 성능을 보여준다.
 
 # 2. Introduction
 - pre-trained 된 word vector를 다양한 channel로 분석하는 architecture 제시
-- pre-trained vectors는 ‘universal’ feature extractors이므로 다양한 classification 작업에 적용가능하다.
+- pre-trained vectors는 ‘universal’ feature extractors이므로 다양한 classification 작업에 적용 가능하다.
 
 # 3. Model
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9C1PKQ31/a1.png?pub_secret=19799297c5)
@@ -32,5 +32,10 @@ pre-trained word vectors를  CNN에 사용하여 sentence-level classification t
 
 - word2vec을 사용하여 pre-trained word vector를 만듦
 
-# Reference
+# 5. Results and Discussion
+# 6. Conclusion
+- supervised pre-training of word vectors is an important ingredient in deep learning for NLP. 
+
+# 7. Reference
 - [https://arxiv.org/abs/1408.5882](https://arxiv.org/abs/1408.5882)
+- Ybigta deepNLP-study
