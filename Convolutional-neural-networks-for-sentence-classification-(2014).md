@@ -40,7 +40,7 @@ pre-trained word vectors를 CNN에 사용하여 sentence classification에 적�
     - back propagation은 둘 중 하나에만 적용하여 하나는 static, 하나는 fine-tuning이 된다. 
 
 # 5. Results and Discussion
-![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9B3SGLMB/e1.png?pub_secret=f7f36dc250
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9B3SGLMB/e1.png?pub_secret=f7f36dc250)
 ## 5.1 Multi channel vs. Single Channel
 Multi channel이 vector들이 weighted될 때, 원래 값으로부터 멀어지지 않게하여 overfitting을 방지할 것이라고 기대했지만, 실제 결과는 큰 차이가 없었다.
 
