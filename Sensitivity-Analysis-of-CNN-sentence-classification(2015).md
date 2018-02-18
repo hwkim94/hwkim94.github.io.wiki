@@ -24,6 +24,8 @@ one-layer CNN의 성능을 Sensitivity Analysis에 실험하며, 좋은 성능�
 
 # 5. Baseline Models
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9ATDRA67/m1.png?pub_secret=b491520b54)
+- 여러가지 조건을 변경하며 어떤 것이 제일 성능이 좋은지 실험
+- one-layer이기 때문에 복잡하지 않은 architecture
 -----
 
 # 6. Conclusion
@@ -33,7 +35,7 @@ one-layer CNN의 성능을 Sensitivity Analysis에 실험하며, 좋은 성능�
     - 문장의 길이에 따라 달라진다.
 - feature map의 수도 성능에 큰 영향을 미친다.
     - 100~600이 성능에 좋다.
-- max-pooling이 성능이 가장 좋다.
+- 1-max-pooling이 성능이 가장 좋다.
 - regularization은 큰 영향을 미치지 않는다.
 
 -----
