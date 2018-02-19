@@ -45,9 +45,9 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 ![result](https://files.slack.com/files-pri/T1J7SCHU7-F9BB42LF5/r1.png?pub_secret=e5f43cb498)
 - Character-level ConvNet도 효율적인 모델이다.
 - n-grams TFIDF은 dataset을 조금 늘릴 경우에 더 효과적이지만, data set을 많이 늘릴 경우에는 charCNN이 더 성능이 좋다.
-- charCNN이 리뷰, 댓글 등 User-generated data(Yelp, Yah, Amz data set)에 더 강하다. 
+- **charCNN이 리뷰, 댓글 등 User-generated data(Yelp, Yah, Amz)에 더 강하다.**
     - character 단위로 분석을 하기 때문에 맞춤법이 틀린 문자에 더 robust하다.
-    - 반면에 맞춤법이 거의 정확한 data set(AG, Sogus, DBP)에서는 n-gram TF-IDF가 성능이 좋다.
+    - **반면에 맞춤법이  정확한 data(AG, Sogus, DBP)에서는 n-gram TF-IDF가 성능이 좋다.**
 - data set이 커졌을 때는, 대소문자 구분한 것이 성능이 더 좋지 않았다.
     - regularization effect 문제로 추정
 -----
