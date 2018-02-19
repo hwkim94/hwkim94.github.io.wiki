@@ -16,9 +16,9 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 ## 3.2 Character quantization
 ## 3.3 Model Design
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F9BJ9QMU5/m1.png?pub_secret=79f27ad328)
-- parameter 수를 기준으로 large, small model을 각각 구현 
 ![setting1](https://files.slack.com/files-pri/T1J7SCHU7-F9BE62160/m4.png?pub_secret=6939eb6ae3)
 ![setting2](https://files.slack.com/files-pri/T1J7SCHU7-F9CGBQDP1/m5.png?pub_secret=76b9f0cba3)
+- parameter 수를 기준으로 large, small model을 각각 구현
 
 ## 3.4 Data Augmentation using Thesaurus
     - Augmentation = 확대, Thesaurus = 유의어 사전
