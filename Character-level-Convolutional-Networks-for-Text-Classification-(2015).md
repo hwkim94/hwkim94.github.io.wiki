@@ -12,14 +12,23 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 
 # 3. Character-level Convolutional Networks
 ## 3.1 Key Moduele
-    - max-pooling, ReLU, SGD 사용
+- max-pooling, ReLU, SGD 사용
+
 ## 3.2 Character quantization
+- quantize = encoding의 의미로 사용됨
+- $$m$$ = alphabet 개수(숫자, 특수문자 포함)
+- one-hot encoding 사용
+- character sequence의 길이를 $${l_{0}}$$로 고정
+    - 이 길이를 초과하면 버리고, 부족하면 zero-vector를 채워줌
+- character quantization order는 backward로 해서 최근에 읽힌 character는 output의 시작부분에 위치하도록 함 
+
 ## 3.3 Model Design
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F9BJ9QMU5/m1.png?pub_secret=79f27ad328)
 ![setting1](https://files.slack.com/files-pri/T1J7SCHU7-F9BE62160/m4.png?pub_secret=6939eb6ae3)
 ![setting2](https://files.slack.com/files-pri/T1J7SCHU7-F9CGBQDP1/m5.png?pub_secret=76b9f0cba3)
 - parameter 수를 기준으로 large, small model을 각각 구현
-
+- 6개의 conv layer, 3개의 fc layer
+- 정규화를 위하여 p=0.5 dropout 사용
 ## 3.4 Data Augmentation using Thesaurus
     - Augmentation = 확대, Thesaurus = 유의어 사전
     - appropriate data augmentation은 딥러닝에서 generalization 문제를 어느정도 해결해준다.
