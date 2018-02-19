@@ -12,9 +12,20 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 
 # 3. Character-level Convolutional Networks
 ## 3.1 Key Moduele
+    - max-pooling, ReLU, SGD 사용
 ## 3.2 Character quantization
 ## 3.3 Model Design
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F9BJ9QMU5/m1.png?pub_secret=79f27ad328)
+- parameter 수를 기준으로 large, small model을 각각 구현 
+![setting1](https://files.slack.com/files-pri/T1J7SCHU7-F9BE62160/m4.png?pub_secret=6939eb6ae3)
+![setting2](https://files.slack.com/files-pri/T1J7SCHU7-F9CGBQDP1/m5.png?pub_secret=76b9f0cba3)
+
 ## 3.4 Data Augmentation using Thesaurus
+    - Augmentation = 확대, Thesaurus = 유의어 사전
+    - appropriate data augmentation은 딥러닝에서 generalization 문제를 어느정도 해결해준다.
+    - 언어는 순서가 있기 때문에 image같이 signal을 변경해주는 것은 불가하다.
+    - 문장의 구성을 바꾸는 등 rephrase하는 것은 불가능하므로, 유의어를 바꿔주는 방식 채택
+    - 얼마나 바꿀 것이고, 어떤 것으로 바꿀 것인지는 0.5확률의 geometric distribution 사용
 
 -----
 
@@ -41,6 +52,7 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 
 ## 4.3 Choice of Alphabet
 대소문자를 구별하는 경우, 대부분 성능이 좋지 않았다. 그 이유는 같은 alphabet이라도 대소문자를 구분하여 다른 문자로 인식하기 때문에 regularization문제가 발생하는 것으로 추정된다.
+
 -----
 
 # 5. Large-scale Datasets and Results
