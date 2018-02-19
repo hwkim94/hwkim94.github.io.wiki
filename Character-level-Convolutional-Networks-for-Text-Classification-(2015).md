@@ -20,9 +20,27 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
 
 # 4. Comparision Model
 ## 4.1 Traditional Methods
-## 4.2 Deep Learning Methods
-## 4.3 Choice of Alphabet
+- Bag-of-words and its TF-IDF
+    - 50,000 most frequent words from the training subset
+    - 빈도수와 TF-IDF값을 feature로 지정
+- Bag-of-n-grams and its TF-IDF
+    - 500,000 most frequent n-grams (up to 5-grams) from the training subset
 
+- Bag-of-means on word embedding
+    - K-means clustering을 word2vec embedding space에 적용
+    - 같은 cluster 안에 있는 데이터들의 embedding의 평균을 사용
+
+## 4.2 Deep Learning Methods
+- word-based CNN
+    - 300 size의 word2vec embedding 사용
+- word-based LSTM
+    - ![lstm](https://files.slack.com/files-pri/T1J7SCHU7-F9C9XS7E2/lstm1.png?pub_secret=3dc0720a29)
+    - 300 size의 word2vec embedding 사용
+    - LSTM cell들의 output값들의 평균을 feature로 사용하여 multinomial logistic regression에 사용
+    - vanilla architecture 사용
+
+## 4.3 Choice of Alphabet
+대소문자를 구별하는 경우, 대부분 성능이 좋지 않았다. 그 이유는 같은 alphabet이라도 대소문자를 구분하여 다른 문자로 인식하기 때문에 regularization문제가 발생하는 것으로 추정된다.
 -----
 
 # 5. Large-scale Datasets and Results
@@ -39,6 +57,7 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
     - full score prediction
 - Amz.P : Amazon reviews
     - polarity prediction
+
 -----
 
 # 6. Discussion
@@ -50,6 +69,7 @@ bag of words, n-grams TF-IDF variants, word-based CNN & RNN과 비교하여 char
     - **반면에 맞춤법이  정확한 data(AG, Sogus, DBP)에서는 n-gram TF-IDF가 성능이 좋다.**
 - data set이 커졌을 때는, 대소문자 구분한 것이 성능이 더 좋지 않았다.
     - regularization effect 문제로 추정
+
 -----
 
 # 7. Conclusion
