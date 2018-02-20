@@ -103,7 +103,7 @@ def build(self) :
         self.cost = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(logits=self.logits, labels=self.Y))
         update_ops = tf.get_collection(tf.GraphKeys.UPDATE_OPS, scope=self.name)
         with tf.control_dependencies(update_ops):
-        self.optimizer = tf.train.AdamOptimizer(learning_rate=learning_rate).minimize(self.cost)
+            self.optimizer = tf.train.AdamOptimizer(learning_rate=learning_rate).minimize(self.cost)
 
         correct_prediction = tf.equal(tf.argmax(self.logits, 1), tf.argmax(self.Y, 1))     
         self.accuracy = tf.reduce_mean(tf.cast(correct_prediction, tf.float32))
