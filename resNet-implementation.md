@@ -110,7 +110,7 @@ def build(self) :
 ```
 - 총 31개의 convolution layer와 1개의 fully connected layer
 - residual block
-    - conv -> batch norm -> relu -> conv -> batch norm까지 연산하고, shortcut path의 값을 더해준 후 다시 relu를 취해줬다
+    - conv -> batch norm -> relu -> conv -> batch norm까지 연산하고, shortcut path의 값을 더해준 후 다시 relu를 취해줬다.
     - stride = 2로 할때 input data size가 줄어들게 하였고, 그때마다 filter의 수를 2배로 늘려줬다.
     - input data size가 변할 때, shortcut path data도 바꿔줘야 하는데, pooling과 padding을 통해 dimension을 맞춰줬다.
 - convolution이 끝나고, FC layer를 구성하기 전에 Gloval average pooling을 사용했다.
@@ -184,11 +184,11 @@ def cnn_block(self, X_input, num_filter, num_iter) :
 
 -----
 
-#6. Comment
+# 6. Comment
 처음에 논문의 Experiment 부분을 잘못읽어서 데이터의 크기가 훨씬 컸던 ImageNet 데이터에 맞는 모델을 만들어서 성능이 좋지않았다. 하지만 논문에서 CIFAR10 데이터를 대상으로 모델을 구현한대로 paramter의 수를 조정했더니, 그제서야 성능이 괜찮게 나왔다. 처음 구현해본 것이라 중간에 실수도 많았지만, 결과는 비교적 괜찮게 나온 것 같다.
 
 -----
 
-#7. 코드
+# 7. 코드
 
 [https://github.com/hwkim94/hwkim94.github.io/tree/master/Implementation/resNet](https://github.com/hwkim94/hwkim94.github.io/tree/master/Implementation/resNet)
