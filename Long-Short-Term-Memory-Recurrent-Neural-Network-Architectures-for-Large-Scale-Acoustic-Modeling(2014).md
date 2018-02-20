@@ -48,21 +48,37 @@
 
 ## 3.2 Deep LSTM
     - LSTM layer를 여러개 쌓아서 구성
-## 3.3 LSTMP - LSTM with Recurrent Projection Layer
+    - input의 time scale 차이를 학습할 수 있다.
+    - 하나의 cell에서 parameter를 늘리는 것보다 LSTM cell 여러 개를 stack하는 것이 효율적
+
+## 3.3 LSTMP(Long Short-Term Memory Projected) - LSTM with Recurrent Projection Layer
 ![LSTMP](https://files.slack.com/files-pri/T1J7SCHU7-F9CJ6TMPG/lstm1.png?pub_secret=12f6cf44ff)
+- LSTM layer 이후에 linear projection layer
+    - $${h_{t}}$$에 $$W$$를 곱해 projection, 그리고 이 값을 output으로 사용
+
 ## 3.4 Deep LSTMP
+    - nonlinear가 많아지기 때문에 overfitting 방지 가능
+    - cell이 많아지기 때문에 memory size가 커짐
 
 -----
 
 # 4. Distributed Training: Scaling up to Large Models with Parallelization
-
+- multicore CPU사용
+- ASGD(asynchronous gradient descent)를 통해 LSTM의 분산 학습
+- LSTM의 parameter를 담고 있는 shared, distributed parameter server를 통해 worker가 통신
+- 각 worker가 gradient를 계산하면 partitioned되어 server로 보내짐
 -----
 
 # 5. Experiments
-
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9BQQ9BEG/r1.png?pub_secret=c640b5d6a5)
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9BQQA4PN/r2.png?pub_secret=1b6b1e63dd)
+- LSTMP 모델이 LSTM모델보다 성능이 좋다.
+- LSTMP 모델도 깊어질수록 성능이 좋다.
 -----
 
 # 6. Conclusion
+- Deep LSTMP이 RNN이나 LSTM보다 parameter를 더 잘 학습하므로 성능이 좋다. 
+- ASGD를 사용할 경우, 병렬처리가 가능하므로 학습속도가 훨씬 빨라진다.  
 
 -----
 
