@@ -149,6 +149,17 @@ def residual_block(self, X_input, num_filter, chg_dim) :
     -  shortcut path는 차원을 줄여줄때 pooling과 padding을 해주는 것 이외에는 건들지 않는다.
 
 ## 4.3 32-layer CNN
+```python
+def cnn_block(self, X_input, num_filter, num_iter) :
+        
+    for idx in range(num_iter) : 
+        conv = tf.layers.conv2d(inputs=X_input, filters=num_filter, kernel_size=[3, 3],padding="SAME")
+        bm = tf.layers.batch_normalization(inputs = conv)
+        relu = tf.nn.relu(bm)
+        X_input = relu
+
+    return relu
+```
 - 총 31개의 convolution layer와 1개의 fully connected layer
 - conv -> batch norm -> relu를 해주는 block 31개를 쌓았다.
 
