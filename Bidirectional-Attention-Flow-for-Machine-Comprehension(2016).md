@@ -96,6 +96,7 @@
         - j-th query word에 t-th context와의 attention weight를 곱하는 것
         - context가 총 개의 단어이므로, $$\widetilde{U} \in {R^{2d \times T}}$$
         - **$${a_{t}}$$는 유사성이 큰 것만 값이 크므로, 모든 쿼리의 단어들에 weight를 곱해서 더할 경우 $$\widetilde{U_{:t}}$$는 유사성이 큰 query의 단어들만 반영이 됨**
+        - **즉, t-th context word 입장에서 유사성이 높은 query의 특성을 알게 됨**
     - 따라서, $$\widetilde{U}$$는 context 전체의 attended query vector를 담고 있음
         - t-th context word가 어떤 query word와 가까운지를 알려줌
         - t-th context word를 유사성이 높은 query word로 표현함
