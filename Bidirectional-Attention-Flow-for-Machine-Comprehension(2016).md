@@ -69,6 +69,10 @@
 
 # 3.4 Attention Flow Layer
 - query와 context vector를 연결시키고, 각 단어마다 문맥 속의 query-aware feature vectors를 만듦
+- **context vector와 query를 interaction시켜, context에서 query에 대한 답이 될 수 있는 특징들을 추출한다.**
+- **즉, Attention Flow Layer는 context와 query의 정보를 서로 연결한다.**
+- **ex) Context : 사자가 동물원에 있다. Query : 여기엔 무슨 동물이 있나?**
+- **ex) 위의 문장에서 '동물원~여기', '사자~동물'을 연결시키는 역할** 
 - 이전과는 다르게, query와 context를 single feature vectors로 요약하는 것에 사용되지 않음
 - 각 time step의 attention vectors가 subsequent modeling layer로 들어가게 해주도록 함 
 - 이를 통하여 요약을 통한 정보손실을 방지할 수 있음
@@ -82,7 +86,7 @@
     - $${w_{S}^{T}}$$ = trainable weight vector, where $${w_{S}^{T}} \in {R^{6d}}$$
          
 1. **Context2Query Attention**
-    - 어떤 qeury word가 context word와 가장 관계가 있는지 signify
+    - qeury words 중에서 어떤 qeury word가 각각의 context word와 가장 관계가 있는지 signify
     - $${a_{t}}$$ = query word와 t-th context word의 attention weight 
     - $${a_{t}}$$ = $$softmax({S_{t:}})$$
     - 단, $$\sum {a_{tj}} = 1$$ for all t
@@ -90,7 +94,7 @@
     - 따라서, $$\widetilde{U}$$는 context 전체의 attended query vector를 담고 있음
 
 2. **Query2Context Attention**
-    - context word가 가장 관련 깊은 query word를 signify 
+    - context words 중에서 어떤 것이 각각의 query word와 가장 관계 있는지 signify
     - 따라서, query에 대답하는 것에서 중요한 역할
     - $${b}$$ = $$softmax({max_{col}}(S))$$
     - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}}$$
@@ -164,9 +168,9 @@
 ## 7. Conclusion
 - ablation analysis에서 확인했듯이, model의 구성요소가 모두 중요하다. 
 - **context summarization 없이 query-aware context representaion을 찾아냈다.**
-
 -----
 
 ## 8. Reference
 - [https://arxiv.org/abs/1611.01603](https://arxiv.org/abs/1611.01603)
+- [http://dalpo0814.tistory.com/category/Machine%20Learning](http://dalpo0814.tistory.com/category/Machine%20Learning)
 - Ybigta deepNLP-study
