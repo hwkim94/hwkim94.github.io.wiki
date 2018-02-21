@@ -78,7 +78,7 @@
 - 이를 통하여 요약을 통한 정보손실을 방지할 수 있음
 - query-aware vector representations of the context words $$G$$를 output
 - bi-direction으로 attention계산 : Context2Query, Query2Context
-- similarity matrix $${S_{tj}}$$ = $$\alpha ({H_{:t}},{U_{:j}})$$ 공유
+- similarity matrix $${S_{tj}}$$ = $$\alpha ({H_{:t}},{U_{:j}})$$ 공유, $$S \in {R{T \tims J}}$$
     - **$${S_{tj}} \in R$$ 는 t-th context word와 j-th query word의 similarity 의미**
     - $${H_{:t}}$$ = context의 t번째 word vector, $${U_{:j}}$$ = query의 j번째 word vector
     - $$\alpha (h, u)$$ = $${w_{S}^{T}} [h; u; h \odot u]$$
@@ -87,17 +87,27 @@
          
 1. **Context2Query Attention**
     - qeury words 중에서 어떤 qeury word가 각각의 context word와 가장 관계가 있는지 signify
-    - $${a_{t}}$$ = query word와 t-th context word의 attention weight 
-    - $${a_{t}}$$ = $$softmax({S_{t:}})$$
+    - $${a_{t}}$$ = t-th context word와 query word의 attention weight 
+        - $${S_{t:}$$ = t-th context word와 query word들의 similarity를 의미
+    - $${a_{t}}$$ = $$softmax({S_{t:}}) \in {R^{J}}$$
+        - **simiarity $${S_{tj}}$$에 softmax를 취해줬으므로 유사성이 큰 weight만 값이 커지게 됨**
     - 단, $$\sum {a_{tj}} = 1$$ for all t
-    - attended query vector $$\widetilde{U_{:t}}$$ = $$\sum {a_{tj}}{U_{:j}}$$
+    - attended query vector $$\widetilde{U_{:t}}$$ = $$\sum {a_{tj}}{U_{:j}}$$, where &&{U_{:j}} \in {R^{2d \times 1}}$$
+        - j-th query word에 t-th context와의 attention weight를 곱하는 것
+        - context가 총 개의 단어이므로, $$\widetilde{U} \in {R^{2d \times T}}$$
+        - **$${a_{t}}$$는 유사성이 큰 것만 값이 크므로, 모든 쿼리의 단어들에 weight를 곱해서 더할 경우 $$\widetilde{U_{:t}}$$는 유사성이 큰 query의 단어들만 반영이 됨**
     - 따라서, $$\widetilde{U}$$는 context 전체의 attended query vector를 담고 있음
+        - t-th context word가 어떤 query word와 가까운지를 알려줌
+        - t-th context word를 유사성이 높은 query word로 표현함
 
 2. **Query2Context Attention**
     - context words 중에서 어떤 것이 각각의 query word와 가장 관계 있는지 signify
     - 따라서, query에 대답하는 것에서 중요한 역할
-    - $${b}$$ = $$softmax({max_{col}}(S))$$
-    - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}}$$
+    - $$b$$ = $$softmax({max_{col}}(S))$$, where $$b \in {R^{T}}$$
+        - 각 row에서 가장 큰 값을 뽑아냄 = j-th query word와 가장 유사한 t-th context word를 뽑아냄
+    - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}} \in {R^{2d \times 1}}$$
+        - $$T$$번 반복
+        - query의 관점에서 
     - $$\widetilde{h}$$ = query를 고려했을 때, context에서 가장 중요한 vector의 가중합
     
 - **query-aware representation of each context word**
