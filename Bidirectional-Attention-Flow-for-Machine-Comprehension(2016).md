@@ -10,8 +10,7 @@
 
 - BiDAF : Bi-Directional Attention Flow
     - multi-stage hierarchical process
-    - context의 서로 다른 수준의 세분성(granularity)을 represenet
-    - 즉, context의 단어마다 가지는 맥락이 다를 것, 이것을 구분
+    - context의 단어마다 가지는 맥락이 다를 것, 이것을 구분
     - context 요약 없이 query-aware context를 represent
 - query-aware context
     - 질문과 관련된 context
@@ -23,7 +22,7 @@
 ## 2. Introduction
 - Attention mechanism은 target의 context paragraph를 잘 이해하게 해준다.
 - Attention mechanism이 과거에 가졌던 특징
-    - context를 fixed-size vector로 요약하여 attention weight 계산(질문에 가장 관계된 문맥정보를 추출)
+    - context를 fixed-size vector로 요약하여 attention weight 계산(문맥정보를 추출)
     - attention vector는 계속 update
     - uni-directional
 
@@ -51,17 +50,22 @@
 # 3.1 Character Embedding Layer 
 - charCNN을 이용하여 word를 vector로 만들어줌
 - character에 ID vector를 부여하고 CNN에 넣어서 word를 예측하는 방식으로 학습.
-- CNN output을 pooling으로 차원을 줄여 embedding으로 사용
+- CNN output을 pooling으로 차원을 줄여 embedding으로 사용 
+- $$d$$ dimension으로 embedding
 
 # 3.2 Word Embedding Layer 
 - pre-trained word embedding model러 word를 vector로 만들어줌
 - 논문에서는 GloVe 사용
+- $$d$$ dimension으로 embedding
 
 # 3.3 Contextual Embedding Layer 
 - char embedding과 word embedding을 concatenate한 후 2 layer highway network를 통과시킴
 - word 주변의 contextual cues(문맥적 단서)를 사용하여 단어의 embedding을 재정의 
 - BLSTM을 통해 주변 문맥을 파악할 수 있게 함
-- $$H$$ = Context의 context matrix, $$U$$ = Query의 context matrix
+    - forward, backward output을 concat하므로 dimension = $$2d$$
+- $$T$$ = #context words, $$J$$ = #query words
+- $$H$$ = Context의 context matrix, $$U$$ = Query의 context matrix where $$H,U \in {R^{2d \times T}},{R^{2d \times J}}$$
+- matrix에 vector가 행으로 쌓인 것이 아니라 열로 쌓인 것을 주의, **즉 $$m$$번째 열 = $$m$$번째 단어**
 
 # 3.4 Attention Flow Layer
 - query와 context vector를 연결시키고, 각 단어마다 문맥 속의 query-aware feature vectors를 만듦
@@ -71,10 +75,11 @@
 - query-aware vector representations of the context words $$G$$를 output
 - bi-direction으로 attention계산 : Context2Query, Query2Context
 - similarity matrix $${S_{tj}}$$ = $$\alpha ({H_{:t}},{U_{:j}})$$ 공유
-    - $${S_{tj}}$$ 는 t-th context word와 j-th query word의 similarity 의미
-    - $$\alpha (h, u)$$ = $${{w_{S}}^{T}}[h; u; h \odot u]$$
+    - **$${S_{tj}} \in R$$ 는 t-th context word와 j-th query word의 similarity 의미**
+    - $${H_{:t}}$$ = context의 t번째 word vector, $${U_{:j}}$$ = query의 j번째 word vector
+    - $$\alpha (h, u)$$ = $${w_{S}^{T}} [h; u; h \odot u]$$
     - $$\alpha$$ = a trainable scalar function, similarity를 encoding하는 역할
-    - $${{w_{S}}^{T}}$$ = trainable weight vector
+    - $${w_{S}^{T}}$$ = trainable weight vector, where $${w_{S}^{T}} \in {R^{6d}}$$
          
 1. **Context2Query Attention**
     - 어떤 qeury word가 context word와 가장 관계가 있는지 signify
@@ -85,16 +90,16 @@
     - 따라서, $$\widetilde{U}$$는 context 전체의 attended query vector를 담고 있음
 
 2. **Query2Context Attention**
-    - context word가 어떤 query word와 가장 관련 있는지 signify 
+    - context word가 가장 관련 깊은 query word를 signify 
     - 따라서, query에 대답하는 것에서 중요한 역할
     - $${b}$$ = $$softmax({max_{col}}(S))$$
     - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}}$$
     - $$\widetilde{h}$$ = query를 고려했을 때, context에서 가장 중요한 vector의 가중합
     
 - **query-aware representation of each context word**
-    - $${G_{:t}} = \beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
+    - $${G_{:t}}$$ = $$\beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
     - $${G_{:t}}$$ = t-th context vector 
-    - $$\beta(h, \widetilde{u}, \widetilde{h}) = [h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
+    - $$\beta(h, \widetilde{u}, \widetilde{h})$$ = $$[h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
 
 # 3.5 Modeling Layer  
 - RNN을 통하여 context scan
@@ -102,22 +107,23 @@
 - query와 context word의 interaction을 파악
 - BLSTM 사용
 
-# 3,6 Output Layer
+# 3.6 Output Layer
 - query에 대한 answer을 ouput
 - 질문에 대한 대답으로 paragraph의 sub-phrase를 찾아야함 
 - paragraph안에 있는 start, end의 indicies 를 predict 해서 phrase를 찾음
-- $${p_{1}} = softmax({w_{p_{1}}^{T}}[G;{M^{1}}])$$
-- $${p_{2}} = softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
+- $${p_{1}}$$ = $$softmax({w_{p_{1}}^{T}}[G;{M^{1}}])$$
+- $${p_{2}}$$ = $$softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
 - $${M^{1}}, {M^{2}}$$는 각각 LSTM의 forward, backward output
 
-# 3,7 Training
+# 3.7 Training
 - loss : sum of negative pobalites of true start and end indices s by the predicted distributions
-     - $$L( \theta ) = -\sum log({{P_{{y_{i}}^{1}}}^{1}}) + log({{P_{{y_{i}}^{2}}}^{2}})$$
+     - $$L( \theta ) = -\sum log({p_{y_{i}^{1}}^{1}}) + log({p_{y_{i}^{2}}^{2}})$$
      - $$\theta$$ = training weights
      - $${P_{k}}$$ = k-th value of vector P
      
 # 3.8 Test
-- The answer span $$(k, l)$$ with maximum value of $${{{P_{k}}^{1}}{{P_{l}}^{2}}}$$
+- The answer span $$(k, l)$$ with maximum value of $${P_{k}^{1}}{P_{l}^{2}}$$
+
 -----
 
 ## 4. Related work
