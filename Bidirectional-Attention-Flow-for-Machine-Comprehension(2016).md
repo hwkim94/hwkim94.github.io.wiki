@@ -94,7 +94,7 @@
 - **query-aware representation of each context word**
     - $${G_{:t}} = \beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
     - $${G_{:t}}$$ = t-th context vector 
-    - $$\beta(h,\widetilde{u}, \widetilde{h}) = [h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
+    - $$\beta(h, \widetilde{u}, \widetilde{h}) = [h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
 
 # 3.5 Modeling Layer  
 - RNN을 통하여 context scan
@@ -106,8 +106,8 @@
 - query에 대한 answer을 ouput
 - 질문에 대한 대답으로 paragraph의 sub-phrase를 찾아야함 
 - paragraph안에 있는 start, end의 indicies 를 predict 해서 phrase를 찾음
-- $${p_{1}} = softmax({{w_{p_{1}}^{T}}[G;{M^{1}}])$$
-- $${p_{2}} = softmax({{w_{p_{2}}^{T}}[G;{M^{2}}])$$
+- $${p_{1}} = softmax({w_{p_{1}}^{T}}[G;{M^{1}}])$$
+- $${p_{2}} = softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
 - $${M^{1}}, {M^{2}}$$는 각각 LSTM의 forward, backward output
 
 # 3,7 Training
