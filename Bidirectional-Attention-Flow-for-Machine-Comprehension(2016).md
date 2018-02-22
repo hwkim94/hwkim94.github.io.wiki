@@ -10,8 +10,9 @@
 
 - BiDAF : Bi-Directional Attention Flow
     - multi-stage hierarchical process
-    - context의 단어마다 가지는 맥락이 다를 것, 이것을 구분
-    - context 요약 없이 query-aware context를 represent
+    - context를 요약하지않고 query-aware context를 찾아내는 방식
+    - context을 세분화시킴(query에서 사용되는 중요한 단어를 골라냄)
+
 - query-aware context
     - 질문과 관련된 context
     - query의 word들이 각각 context의 word와 연관되어 있는지 찾는 것
@@ -28,7 +29,7 @@
 
 - BiDAF
     - hierarchical multi-stage architecture
-    - context의 서로 다른 수준의 세분성을 represent
+    - context를 세분화
     - char/word/contextual embedding 사용
 
 # BiDAF의 장점
@@ -37,9 +38,11 @@
     - 이전 layer에서 계산된 attended vector를 subsequent model로 flow하게 해줌
     - 이 방법을 통해 요약으로 인한 정보손실이 줄어들게 됨
 2. memory-less attention
-    - attention 학습에 이전 attention layers를 사용하므로 효율적
-    - 따라서 그 자원을 query와 context의 attention 학습, 모델이 query-aware context 학습하는 것에 더 집중할 수 있음. 
+    - time-step마다 attention을 계산하여 이전 attention layers를 사용하지않음
+    - 따라서 현재 time step에서 query와 context의 attention 학습 및 모델의 query-aware context 학습하는 것에 더 집중할 수 있음. 
     - 또한, 이전의 잘못된 attention의 영향을 받지 않게 됨
+3. bi-directional
+   - context와 query가 충분히 정보를 교환가능하다.
 
 -----
 
