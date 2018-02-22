@@ -119,7 +119,8 @@
     
 - **query-aware representation of each context word**
     - $${G_{:t}}$$ = $$\beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
-    - $${G_{:t}}$$ = t-th context vector 
+    - $${G_{:t}} \in {R^{8d}}$$ = t-th context vector 
+    - $$G \in {R^{8d \times T}}$$
     - $$\beta(h, \widetilde{u}, \widetilde{h})$$ = $$[h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
 
 # 3.5 Modeling Layer  
@@ -134,7 +135,7 @@
 - paragraph안에 있는 start, end의 indices 를 predict 해서 phrase를 찾음
 - $${p_{1}}$$ = $$softmax({w_{p_{1}}^{T}}[G;{M^{1}}])$$
 - $${p_{2}}$$ = $$softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
-- $${M^{1}}, {M^{2}}$$는 각각 LSTM의 forward, backward output
+- $${M^{1}}, {M^{2}} \in {R^{2d \times T}}$$는 각각 LSTM의 forward, backward output
 
 # 3.7 Training
 - loss : sum of negative pobalites of true start and end indices s by the predicted distributions
