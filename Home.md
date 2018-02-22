@@ -5,7 +5,7 @@
 
 <table>
   <tr>
-    <th>Number</th>
+    <th>Num</th>
     <th>Title</th>
     <th>Review</th> 
     <th>Paper</th>
