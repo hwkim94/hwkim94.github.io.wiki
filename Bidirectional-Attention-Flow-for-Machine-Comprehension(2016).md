@@ -62,7 +62,7 @@
 - char embedding과 word embedding을 concatenate한 후 2 layer highway network를 통과시킴
 - word 주변의 contextual cues(문맥적 단서)를 사용하여 단어의 embedding을 재정의 
 - BLSTM을 통해 주변 문맥을 파악할 수 있게 함
-    - forward, backward output을 concat하므로 dimension = $$2d$$
+    - forward, backward output을 concatenate하므로 dimension = $$2d$$
 - $$T$$ = #context words, $$J$$ = #query words
 - $$H$$ = Context의 context matrix, $$U$$ = Query의 context matrix where $$H,U \in {R^{2d \times T}},{R^{2d \times J}}$$
 - matrix에 vector가 행으로 쌓인 것이 아니라 열로 쌓인 것을 주의, **즉 $$m$$번째 열 = $$m$$번째 단어**
@@ -86,11 +86,11 @@
     - $${w_{S}^{T}}$$ = trainable weight vector, where $${w_{S}^{T}} \in {R^{6d}}$$
          
 1. **Context2Query Attention**
-    - qeury words 중에서 어떤 qeury word가 각각의 context word와 가장 관계가 있는지 signify
+    - query words 중에서 어떤 query word가 각각의 context word와 가장 관계가 있는지 signify
     - $${a_{t}}$$ = t-th context word와 query word의 attention weight 
         - $${S_{t:}$$ = t-th context word와 query word들의 similarity를 의미
     - $${a_{t}}$$ = $$softmax({S_{t:}}) \in {R^{J}}$$
-        - **simiarity $${S_{tj}}$$에 softmax를 취해줬으므로 유사성이 큰 weight만 값이 커지게 됨**
+        - **similarity $${S_{tj}}$$에 softmax를 취해줬으므로 유사성이 큰 weight만 값이 커지게 됨**
     - 단, $$\sum {a_{tj}} = 1$$ for all t
     - attended query vector $$\widetilde{U_{:t}}$$ = $$\sum {a_{tj}}{U_{:j}}$$, where &&{U_{:j}} \in {R^{2d \times 1}}$$
         - j-th query word에 t-th context와의 attention weight를 곱하는 것
@@ -105,11 +105,14 @@
     - context words 중에서 어떤 것이 각각의 query word와 가장 관계 있는지 signify
     - 따라서, query에 대답하는 것에서 중요한 역할
     - $$b$$ = $$softmax({max_{col}}(S))$$, where $$b \in {R^{T}}$$
-        - 각 row에서 가장 큰 값을 뽑아냄 = j-th query word와 가장 유사한 t-th context word를 뽑아냄
-    - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}} \in {R^{2d \times 1}}$$
-        - $$T$$번 반복
-        - query의 관점에서 
-    - $$\widetilde{h}$$ = query를 고려했을 때, context에서 가장 중요한 vector의 가중합
+        - $${max_{col}$$ : 각 row에서 가장 큰 값을 뽑아냄  
+        - softmax를 취해줬으므로 $$b = (b_{1}, b_{2}, ..., b_{T})$$에서 값이 큰 $$b_{t}$$만 살아남음
+
+    - attended context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}} \in {R^{2d \times 1}}$$
+        - weight $$b_{t}$$를 곱해서 값이 더해지면, similarity가 큰 t-th context word만 값이 더해짐
+        - 즉, similarity가 큰 context word만 살아남게 되므로 query 입장에서 중요한 word만 살아남게 됨
+        - **context에서 가장 중요한 vector의 가중합을 의미**
+    - $$h$$를 $$T$$개 나열하여 $$\widetilde{H} \in {R^{2d \times T}}$$
     
 - **query-aware representation of each context word**
     - $${G_{:t}}$$ = $$\beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
@@ -123,9 +126,9 @@
 - BLSTM 사용
 
 # 3.6 Output Layer
-- query에 대한 answer을 ouput
+- query에 대한 answer을 output
 - 질문에 대한 대답으로 paragraph의 sub-phrase를 찾아야함 
-- paragraph안에 있는 start, end의 indicies 를 predict 해서 phrase를 찾음
+- paragraph안에 있는 start, end의 indices 를 predict 해서 phrase를 찾음
 - $${p_{1}}$$ = $$softmax({w_{p_{1}}^{T}}[G;{M^{1}}])$$
 - $${p_{2}}$$ = $$softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
 - $${M^{1}}, {M^{2}}$$는 각각 LSTM의 forward, backward output
@@ -159,11 +162,11 @@
 
 # 5.2 Discussion
 ![result4](https://files.slack.com/files-pri/T1J7SCHU7-F9CHV2TQA/r4.png?pub_secret=4fac357147)
-- 어떤 Qeury에 어떤 Context vector가 담겼는지를 보여줌
+- 어떤 Query에 어떤 Context vector가 담겼는지를 보여줌
 
 # 5.3 Error Analysis
 - 50% : imprecise boundaries of the answers
-- 28% : syntactic complication/ambiguitis
+- 28% : syntactic complication/ambiguity
 - 14% : paraphrase problems
 - 4% : require external knowledge
 - 2% : need multiple sentences to answer
@@ -178,7 +181,7 @@
 
 ## 7. Conclusion
 - ablation analysis에서 확인했듯이, model의 구성요소가 모두 중요하다. 
-- **context summarization 없이 query-aware context representaion을 찾아냈다.**
+- **context summarization 없이 query-aware context representation을 찾아냈다.**
 -----
 
 ## 8. Reference
