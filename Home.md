@@ -5,7 +5,7 @@
 
 <table>
   <tr>
-      <td colspan="4">Paper</td>
+      <th colspan="4">Paper</th>
   </tr>
   <tr>
     <th>Num</th>
