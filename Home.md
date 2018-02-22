@@ -4,7 +4,9 @@
 - 사전정리용으로 사용하기 때문에 오타나 markdown, LaTeX 오류/오용이 있습니다.
 
 <table>
-  <tr>Paper</tr>
+  <tr>
+      <td>Paper</td>
+  </tr>
   <tr>
     <th>Num</th>
     <th>Title</th>
