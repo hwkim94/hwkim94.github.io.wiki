@@ -46,9 +46,12 @@
 -----
 
 # 4. Learning to Align and Translate
-기존의 Encoder와 Decoder를 변형하여 새로운 architecture 형성
-## 4.1 Decoder: General Description
 ![decoder](https://files.slack.com/files-pri/T1J7SCHU7-F9DFB9GJ0/m1.png?pub_secret=2ab8d9a87a)
+기존의 Encoder와 Decoder를 변형하여 새로운 architecture 형성
+
+## 4.1 Decoder: General Description
+
+
 ## 4.2 Encoder: BRNN for Annotating Sequence
 
 -----
@@ -82,4 +85,6 @@
 
 # 9. Reference 
 - [https://arxiv.org/abs/1409.0473](https://arxiv.org/abs/1409.0473)
+- [http://dalpo0814.tistory.com/45](http://dalpo0814.tistory.com/45)
+- [https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/](https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/)
 - Ybigta deepNLP-study
