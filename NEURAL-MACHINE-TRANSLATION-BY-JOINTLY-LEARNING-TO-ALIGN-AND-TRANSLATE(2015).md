@@ -1,18 +1,54 @@
 # 1. Abstract
+- Encoder–Decoder Model
+    - 이전의 MT(Machine Translation) 분야에서 사용
+    - source sentence를 encoding fixed sized vector로 만들고, 이것을 decoding하여 가 번역문을 생성
+- **Attention**
+    - **실제로 언어에서는 target word마다 더 중요한 source sentence의 정보가 다르다.**
+    - **즉, target word에 관련있는 source sentence의 정보를 추가해줘야함**
+    - **따라서, target word와 더 관련있는 source sentence의 부분을 참조하도록 모델링**
+    - 올바르게 번역될 확률을 높이는 방향으로 학습
 
 -----
 
 # 2. Introduction
+- 이전에 MT task 모델에서 주로 사용되던 것은 Encoder–Decoder 모델이다.
+    - Encoder : source sentence를 fixed size vector로 요약
+    - Decoder : encoding된 vector를 decoding하며 번역
+    - 문장이 길어지면, 정보를 압축하는 것이 어려워진다.
+
+- **Attention**
+    - 이 문제를 해결하기 위해 Align을 사용하여 Encoder-Decoder 모델을 확장
+    - **현재 generating 되는 문장이랑 가장 관련도가 높은 source sentence의 부분들을 찾아냄**
+    - Decoder는 위의 방식으로 생성된 context vector와 이전에 생성된 vector를 가지고 generation
 
 -----
 
 # 3. Background : Neural Machine Translation
+- 확률적 관점에서의 translation
+    - 주어진 source sentence $$x$$에서 target sentence $$y$$가 뽑힐 조건부확률을 최대화 하는 것
+    - $${argmax_{y}}(p(y \mid x))$$
+    - 이를 통해 conditional distribution(조건부 분포)를 학습 
+
 ## 3.1 RNN Encoder-Decoder
+- source vector $$x = (x_{1}, x_{2}, \cdots, x_{Tx})$$, target vector $$y = (y_{1}, y_{2}, \cdots, y_{Ty})$$
+- $$h_{t}$$ = $$f({x_{t}}, {h_{t-1}})$$
+    - $$h_{t}$$ = hidden state of Encoder at t-th time step
+
+- $$c$$ = $$q((h_{1}, h_{2}, \cdots, h_{Tx})$$
+    - $$f, q$$ = nonlinear or LSTM
+    - input context가 요약된 vector를 의미
+
+- $$p(y)$$ = $$\prod_{t=1}^{Ty} p( {y_{t}} \cdots  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$
+    - target sentence $$y$$가 나올 확률은 $$ y_{1}, y_{2}, \cdots, y_{Ty}$$ 가 나올 확률의 곱
+    - $$p( {y_{t}} \cdots  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$ = $$g( {y_{t-1}}, {s_{t}}, c )$$
+    - $$g$$ = nonlinear,  $${s_{t}}$$ = hidden state of Decoder at t-th time step
 
 -----
 
 # 4. Learning to Align and Translate
+기존의 Encoder와 Decoder를 변형하여 새로운 architecture 형성
 ## 4.1 Decoder: General Description
+![decoder](https://files.slack.com/files-pri/T1J7SCHU7-F9DFB9GJ0/m1.png?pub_secret=2ab8d9a87a)
 ## 4.2 Encoder: BRNN for Annotating Sequence
 
 -----
@@ -28,7 +64,9 @@
 ## 6.2 Qualitative Analysis
 ### 6.2.1 Alignment
 ### 6.2.2 Long Sequence
-
+![r1](https://files.slack.com/files-pri/T1J7SCHU7-F9DFBA760/r1.png?pub_secret=7abcbc0136)
+![r2](https://files.slack.com/files-pri/T1J7SCHU7-F9CV55DL1/r2.png?pub_secret=ec0766b884)
+![r3](https://files.slack.com/files-pri/T1J7SCHU7-F9EBHGAVC/r3.png?pub_secret=e782a544b5)
 -----
 
 # 7. Related Work
@@ -43,3 +81,4 @@
 
 # 9. Reference 
 - [https://arxiv.org/abs/1409.0473](https://arxiv.org/abs/1409.0473)
+- Ybigta deepNLP-study
