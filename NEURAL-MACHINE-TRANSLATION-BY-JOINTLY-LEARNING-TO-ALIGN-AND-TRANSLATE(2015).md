@@ -14,7 +14,7 @@
 - 이전에 MT task 모델에서 주로 사용되던 것은 Encoder–Decoder 모델이다.
     - Encoder : source sentence를 fixed size vector로 요약
     - Decoder : encoding된 vector를 decoding하며 번역
-    - 문장이 길어지면, 정보를 압축하는 것이 어려워진다.
+    - **문장이 길어지면, 정보를 압축하는 것이 어려워진다. 그리고 그 과정에서 정보손실이 발생**
 
 - **Attention**
     - 이 문제를 해결하기 위해 Align을 사용하여 Encoder-Decoder 모델을 확장
@@ -30,6 +30,7 @@
     - 이를 통해 conditional distribution(조건부 분포)를 학습 
 
 ## 3.1 RNN Encoder-Decoder
+### 3.1.1 Encoder
 - source vector $$x = (x_{1}, x_{2}, \cdots, x_{Tx})$$, target vector $$y = (y_{1}, y_{2}, \cdots, y_{Ty})$$
 - $$h_{t}$$ = $$f({x_{t}}, {h_{t-1}})$$
     - $$h_{t}$$ = hidden state of Encoder at t-th time step
@@ -38,9 +39,10 @@
     - $$f, q$$ = nonlinear or LSTM
     - input context가 요약된 vector를 의미
 
-- $$p(y)$$ = $$\prod_{t=1}^{Ty} p( {y_{t}} \cdots  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$
+### 3.1.2 Decoder
+- $$p(y)$$ = $$\prod_{t=1}^{Ty} p( {y_{t}} \mid  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$
     - target sentence $$y$$가 나올 확률은 $$ y_{1}, y_{2}, \cdots, y_{Ty}$$ 가 나올 확률의 곱
-    - $$p( {y_{t}} \cdots  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$ = $$g( {y_{t-1}}, {s_{t}}, c )$$
+    - $$p( {y_{t}} \mide  y_{1}, y_{2}, \cdots, y_{t-1}, c )$$ = $$g( {y_{t-1}}, {s_{t}}, c )$$
     - $$g$$ = nonlinear,  $${s_{t}}$$ = hidden state of Decoder at t-th time step
 
 -----
@@ -50,6 +52,22 @@
 기존의 Encoder와 Decoder를 변형하여 새로운 architecture 형성
 
 ## 4.1 Decoder: General Description
+- 계속해서 attention을 계산
+    - previous state를 통해 previous attention이 반영이 되는 구조
+
+- $$p( {y_{t}} \cdots  y_{1}, y_{2}, \cdots, y_{t-1}, x )$$ = $$g( {y_{t-1}}, {s_{t}}, {c_{t}} )$$
+    - $${s_{t}}$$ = $$f( s_{t-1}, y_{t-1}, c_{t})$$ 
+    - $${y_{t}}$$가 생성될 조건부 확률을 구하는 방식이 달라짐
+    - **$$c$$가 아닌 $$c_{t}$$를 사용하는데, $$c_{t}$$는 t-th time step에서 generating 하려는 target과 관련있는 source sentence의 context를 의미**
+
+- annotations = $$( h_{1}, h_{2}, \cdots, h_{Tx} )$$
+    - 각각은 t번째 input을 넣어줬을 때, 생성되는 encoder의 hidden state를 의미
+    - Encoder를 BRNN으로 할 경우 forward, backward hidden state가 나오므로, 이것을 concatenate하여 생성
+    - Encoder를 BRNN으로 구성하게 되면, t번째 단어 주변의 정보를 잘 담게 됨
+
+- $$c_{t}$$ = $$\sum_{i=1}^{Tx} \alpha_{ti} {h_{i}}$$
+    - annotation들의 가중합이므로, 중요한 부분의 annotation $$h_{i}$$들만 살아남음
+    - 따라서, 현재 target에 영향을 미치는 source sequence의 부분을 알 수 있음
 
 
 ## 4.2 Encoder: BRNN for Annotating Sequence
@@ -70,6 +88,7 @@
 ![r1](https://files.slack.com/files-pri/T1J7SCHU7-F9DFBA760/r1.png?pub_secret=7abcbc0136)
 ![r2](https://files.slack.com/files-pri/T1J7SCHU7-F9CV55DL1/r2.png?pub_secret=ec0766b884)
 ![r3](https://files.slack.com/files-pri/T1J7SCHU7-F9EBHGAVC/r3.png?pub_secret=e782a544b5)
+
 -----
 
 # 7. Related Work
@@ -81,6 +100,7 @@
 # 8. Conclusion
 **기존 Encoder-Decoder 모델처럼 전체 sentence를 fixed size vector로 나타내는 것은 정보를 손실한다는 관점에서 비효율적이며, 문장의
  길이가 길어지면 손실되는 정보가 더 많아지기 때문에 성능이 저하된다. 따라서 Attention Model에서는 모델이 input data를 search하여 generating하려는 target과 관련이 있는 부분을 추출하므로 해당 정보에 더 지중하게 해준다. 그러므로 번역을 할 때 정보를 더 많이 제공 받을 수 있으며, 문장의 길이에 상관없이 좋은 성능을 가지게 된다.**
+
 -----
 
 # 9. Reference 
