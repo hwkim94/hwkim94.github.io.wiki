@@ -83,8 +83,8 @@
 
 
 ## 4.2 Encoder: BRNN for Annotating Sequence
-    - BRNN 구조를 통해서 주변 문맥을 파악
-    - forward RNN, backward RNN을 concatenate하여 사용
+- BRNN 구조를 통해서 주변 문맥을 파악
+- forward RNN, backward RNN을 concatenate하여 사용
 
 -----
 
@@ -118,9 +118,7 @@
 - 어떤 단어가 연관성을 가지는지 visualization
 
 ### 6.2.2 Long Sequence
-
-
-
+![r4](https://files.slack.com/files-pri/T1J7SCHU7-F9DH6SHJ6/r4.png?pub_secret=dac9990c0d)
 
 -----
 
