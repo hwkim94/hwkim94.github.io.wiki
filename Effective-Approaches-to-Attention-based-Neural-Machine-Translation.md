@@ -1,9 +1,9 @@
 # 1. Abstract
 - 기존의 NMT 모델들과 attention 모델의 성능비교가 목적 
 - attention model
-    - source sentence에 선택적으로 집중, 즉, 관계있는 정보에 집중
-- global approach : source 전체에서 attention
-- local approach : source의 일부분에서만 attention
+    - **source sentence에 선택적으로 집중, 즉, 관계있는 정보에 집중**
+- **global approach : source 전체에서 attention**
+- **local approach : source의 일부분에서만 attention**
 
 -----
 
