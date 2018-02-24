@@ -1,8 +1,8 @@
 # 1. Abstract
 - 2개의 RNN으로 Encoder-Decoder 라는 arhcitecture를 제시
-    - Encoder : sequence of symbol을 fixed-size vector로 만들어줌
-    - Decdoer : fixed-size vector를 사용하여 또 다른 sequence of symbol을 만듦
-    - source sequence가 주어졌을 때, target sequence를 출력할 조건부 확률를 최대화하는 방향으로 학습
+    - **Encoder : sequence of symbol을 fixed-size vector로 만들어줌**
+    - **Decdoer : fixed-size vector를 사용하여 또 다른 sequence of symbol을 만듦**
+    - **source sequence가 주어졌을 때, target sequence를 출력할 조건부 확률를 최대화하는 방향으로 학습**
 
 -----
 
@@ -45,15 +45,14 @@
     - conditional log-likelihood를 최대화하는 방향으로 학습
     - decoder의 결과는 미분가능하므로 gradient-based algoritm으로 최적화
 
-## 3.3 Hidden Unit that Adaptively Remembers and Forgets
+## 3.3 Hidden Unit that Adaptively Remembers and Forgets(GRU)
 ![hidden](https://files.slack.com/files-pri/T1J7SCHU7-F9EB6QEHY/h1.png?pub_secret=644dd49915)
 - LSTM을 응용하여 계산과 구현을 쉽게 만든 새로운 unit
-- memory unit이 없으면 성능이 좋지 않음
 
 - reset gate
     - $$r_{j}$$ = $$\sigma ([W_{r} x]_{j} + [U_{r} h_{t-1}]_{j})$$
     - $$\sigma$$ = sigmoid, $$x$$ = input, $$h_{t-1}$$ = previous hidden step
-    - $$j$$ = input $$x$$의 $$j$$번째 element를 의미
+    - $$j$$ = j-th hidden unit, 즉, input $$x$$의 $$j$$번째 element를 의미
     - 새로운 input을 고려했을 때, previous hidden state를 얼마나 잊을지를 결정
 
 - update gate
@@ -63,13 +62,32 @@
 - hidden state
     - $$h_{j}^{t}$$ = $$z_{j} h_{j}^{t-1} + (1-z_{j}) \widetilde{h_{j}^{t}}$$
     - $$\widetilde{h_{j}^{t}}$$ = $$\phi ([Wx]_{j} + [U(r \odot h_{t-1})]_{j})$$
+    - $$\widetilde{h_{j}^{t}}$$는 LSTM의 input gate와 forget gate가 reset gate를 통해 합쳐져있는 구조이다.
+    - $$h_{j}^{t}$$는 기존의 cell state와 hidden state가 update gate를 통해 합쳐져있는 구조이다.
     - reset gate를 통해서 previous hidden state를 어느정도 지우고, 그 결과와 update gate를 통해서 current hidden state 생성
 
 -----
 
-# 4. Statistical Machine Translation
+# 4. Statistical Machine Translation(SMT)
+- 단어마다 번역을 해서 조합하는 방식, 언어학자가 없어도 번역이 가능하다는 장점
+- SMT의 목표는 $$p(f \mid e) \propto p(e \mid f)p(f)$$를 maximize하는 것
+    - $$p(e \mid f)$$ = translation model, $$p(f)$$ = language model
+- 대다수의 SMT 모델은 log linear model $$log p(f \mid e) = \sum_{n=1}^{N} w_{n} f_{n}(f,e) + log Z(e)$$를 사용
+    - $$f_{n}, w_{n}$$ = n-th feature, weight, $$Z$$ = 정규화항
+- phrase-based SMT
+    - translation model $$log p(e \mid f)$$를 각각의 source/target phrase가 올바르게 matching 되었을 확률들로 분해하여 계싼 
+- 평가척도로는 BLEU score를 많이 사용
+
 ## 4.1 Scoring Phrase Pairs with RNN Encoder–Decoder
-## 4.2  Related Approaches: Neural Networks in Machine Translation
+- corpus의 단어 빈도수를 무시
+    - phrase table로 연산량이 많아지기 때문
+    - Encoder-Decoder는 빈도수에 영향을 받지 않으리라고 가정함
+- 다양한 올바른 번역을 학습할 수 있는 것을 목표로 함
+- 모델이 학습되면 phrase pair를 table에 추가
+    - 연산량을 줄이기 위하여
+
+## 4.2 Related Approaches: Neural Networks in Machine Translation(NMT)
+Encoder-Decoder 구조를 NMT에 적용가능하다.
 
 -----
 
@@ -90,3 +108,4 @@
 # 7. Reference
 - [https://arxiv.org/abs/1406.1078](https://arxiv.org/abs/1406.1078)
 - [https://medium.com/@jongdae.lim/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5-machine-learning-%EC%9D%80-%EC%A6%90%EA%B2%81%EB%8B%A4-part-5-83b7a44b797a](https://medium.com/@jongdae.lim/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5-machine-learning-%EC%9D%80-%EC%A6%90%EA%B2%81%EB%8B%A4-part-5-83b7a44b797a)
+- [https://jamiekang.github.io/2017/04/23/learning-phrase-representations-using-rnn-encoder-decoder/](https://jamiekang.github.io/2017/04/23/learning-phrase-representations-using-rnn-encoder-decoder/)
