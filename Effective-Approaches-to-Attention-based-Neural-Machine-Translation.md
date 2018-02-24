@@ -51,7 +51,7 @@
 - attention mechanism
     - soruce sentence로 부터 i-th time step의 target $$y_{i}$$를 예측하는데 필요한 문맥 정보만 추출
     - 즉, 각 time step마다 source-side context vector $$c_{i}$$를 만드는 것
-    - $$\widetilde{h}$$ = $$tanh(W_{c}[c_{t};h_{t}])$$
+    - $$\widetilde{h_{t}}$$ = $$tanh(W_{c}[c_{t};h_{t}])$$
     - $$p(y_{i} \mid y_{<i}, s)$$ = $$softmax(W_{s} \widetilde{h})$$ 를 학습
 
 
@@ -76,8 +76,6 @@ W_{a}[h_{t};\overline{h_{s}}] & concat
 - context vector
     - $$c_{t}$$ = $$\sum_{t=1}^{n} {a_{t} \overline{h_{t}}}$$
     - 각 source word의 hidden state와 align vector를 곱해서 가중합을 구해주므로, 관련도가 높은 source만 추출됨
-
-
 
 ## 4.2 Local Attention
 ![local](https://files.slack.com/files-pri/T1J7SCHU7-F9EQNA287/local.png?pub_secret=6f6957e761)
@@ -116,10 +114,19 @@ W_{a}[h_{t};\overline{h_{s}}] & concat
 
 ## 4.3 Input-feeding Approach
 ![input-feeding](https://files.slack.com/files-pri/T1J7SCHU7-F9DP3ECE6/input_feeding.png?pub_secret=d9c200db28)
+- global attention과 local attention에서는 각 time step의 alignment $$a_{t}$$가 독립적으로 계산됨
+- 하지만 standard MT에서는 어떤 학습과정에서 source word가 target word로 변환되었는지 계속 tracking
+- 따라서 attentional NMT model에서도 이전의 alignment를 고려하게 해줌
+    - **여태까지 어떤 source word가 관계성이 있다고 판단되었는지도 학습**
+- attentional vector $$\widetilde{h_{t}}$$를 다음 input에 같이 넣어줌
+    - $$\widetilde{h_{t}}$$ = $$tanh(W_{c}[c_{t};h_{t}])$$
+    - 즉, 이전 step에서 attention과 hiddent state를 연산한 것을 input에 같이 넣어줌
 
 -----
 
 # 5. Experiments
+- BLUE score로 계산
+
 ## 5.1 Training Details
 ## 5.2 English-German Results
 ## 5.3 German-English Results
