@@ -93,15 +93,34 @@ Encoder-Decoder 구조를 NMT에 적용가능하다.
 
 # 5. Experiments
 ## 5.1 Data and Baseline System
+- WMT`14 사용
+- 모든 데이터를 사용하지 않고 선별적으로 선택하여 학습
+- MERT Algorithm으로 weight tunning
+- baseline phrase-based SMT : Moses
+
 ### 5.1.1 RNN Encoder–Decoder
+- word embedding dimension = 100
+- weight initializaion by Gaussian Distribution 
+
 ### 5.1.2 Neural Language Model
+- CSML 모델도 추가적으로 사용
+
 ## 5.2 Quantitative Analysis
+![result0](https://files.slack.com/files-pri/T1J7SCHU7-F9FD9V72B/r0.png?pub_secret=5836a22de7)
+
 ## 5.3 Qualitative Analysis
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9DMX6D5W/r1.png?pub_secret=f8032f3452)
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9EB33L04/r2.png?pub_secret=eb4bf612ab)
+
 ## 5.4 Word and Phrase Representations
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9F7ACANS/r3.png?pub_secret=cb6dbebd62)
 
 -----
 
 # 6. Conclusion
+- 다양한 길이의 문장을 다룰 수 있다.
+- 서로 다른 문장의 pair를 잘 연결시켰다.
+- NMT에 적용하면 더 좋은 효과를 낼 것이다.
 
 -----
 
