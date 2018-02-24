@@ -1,19 +1,56 @@
 # 1. Abstract
+- 2개의 RNN으로 Encoder-Decoder 라는 arhcitecture를 제시
+    - Encoder : sequence of symbol을 fixed-size vector로 만들어줌
+    - Decdoer : fixed-size vector를 사용하여 또 다른 sequence of symbol을 만듦
+    - source sequence가 주어졌을 때, target sequence를 출력할 조건부 확률를 최대화하는 방향으로 학습
 
 -----
 
 # 2. Introduction
+- 그동안 phrase table로 잡아내지 못하던 linguistic regularity를 극복하였다.
 
 -----
 
 # 3. RNN Encoder-Decoder
 ## 3.1 Preliminary: Recurrent Neural Networks
-## 3.2 RNN Encoder–Deco
+- $$h_{t}$$=$$f(h_{t-1}, x_{t})$$
+    - previous hidden state와 current input을 이용해 current hidden state를 계산
+- $$p(x_{t,j} \mid x_{1}, \cdots , x_{t-1})$$ = $$\frac{exp(w_{j} h_{t})}{\sum_{j'=1}^{K} exp(w_{j'} h_{t}) }$$
+    - 현재 hidden state에서 원하는 symbol $$j$$ 가 나올 확률을 구함
+    - $$w_{j}$$ = weight matrix $$W$$의 $$j$$번째 column
+    - $$K$$ = output이 될 수 있는 모든 symbol의 수(word, character 등등)
+- $$p(x)$$=$$\prod_{t=1}^{T} p(x_{t} \mid x_{1}, \cdots , x_{t-1})$$
+    - 원하는 target sequence가 나올 확률은 해당 구성요소들이 나올 조건부 확률들의 곱으로 표현됨
+    - $$p(x)$$를 최대화하는 방향으로 학습
+    
+## 3.2 RNN Encoder–Decoder
+![ed](https://files.slack.com/files-pri/T1J7SCHU7-F9E84Q2UB/ed.png?pub_secret=ecd1ffd870)
+- $$p(y_{1}, \cdots , y_{T'} \mid x_{1}, \cdots, x_{T})$$를 예측하는 것
+    - 길이가 다른 sequence를 학습
+
+- Encoder
+    - $$h_{t}$$=$$f(h_{t-1}, x_{t})$$ 
+    - input symbol을 읽으며 hidden state를 update
+    - Encoder RNN의 마지막 hidden state는 input sequence의 summary $$c$$가 됨
+- Decoder
+    - $$h_{t}$$=$$f(h_{t-1}, x_{t}, c)$$
+    - summary $$c$$도 같이 input으로 받음
+
+- $$P(y_{t}, \mid , y_{1} \cdots y_{t-1}, c)$$ = $$g(h_{t}, y_{t-1}, c)$$
+    - t-th time step에서 추출될 output의 조건부확률을 구해줌
+
+- $$max_{\theta} \frac{1}{N} \sum_{n=1}^{N} log p_{\theta} (y_{n} \mid x_{n}) $$
+    - $$\theta$$ = parameters
+    - $$(x_{n}, y_{n})$$ = (input seq, output seq) pair of training set
+    - conditional log-likelihood를 최대화하는 방향으로 학습
+    - decoder의 결과는 미분가능하므로 gradient-based algoritm으로 최적화
+
+
 ## 3.3 Hidden Unit that Adaptively Remembers and Forgets
 
 -----
 
-# 4. Statistical Machine Translatio
+# 4. Statistical Machine Translation
 ## 4.1 Scoring Phrase Pairs with RNN Encoder–Decoder
 ## 4.2  Related Approaches: Neural Networks in Machine Translation
 
