@@ -125,20 +125,49 @@ W_{a}[h_{t};\overline{h_{s}}] & concat
 -----
 
 # 5. Experiments
-- BLUE score로 계산
+- BLEU score로 계산
 
 ## 5.1 Training Details
+- WMT`14로 학습
+- 50k의 frequent vocabulary만 사용, 나머지는 <unk> 처리
+- 50자가 넘는 sentence만 학습
+- 4-layers LSTM with 1000cells
+- 1000 dimensional embedding
+- parameter는  [-0.1, 0.1] 범위에서 uniform 분포로 random하게 initialize
+- epoch이 지날수록 learning rate를 낮춤
+- gradient norm이 5를 초과할 때마다 normalize
+- dropout 사용
+
 ## 5.2 English-German Results
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9DP3F96E/result1.png?pub_secret=ae232cbf2a)
+- source sentence를 반대로 입력해주었을 때 성능이 더 좋았다.
+- dropout을 해줬을 때 성능이 더 좋았다.
+- local attention이 global attention보다 성능이 좋았다.
+- feed input을 해준 것이 성능이 더 좋았다.
+- <unk>을 다른 vector로 바꿨을 때 더 성능이 좋았다.
+- ensemble 모델이 성능이 더 좋았다.
+
 ## 5.3 German-English Results
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9DSN4TCM/result3.png?pub_secret=9b4d2839c0)
 
 -----
 
 # 6. Analysis
 ## 6.1 Learning curves
+![learning curve](https://files.slack.com/files-pri/T1J7SCHU7-F9DSN4TCM/result3.png?pub_secret=9b4d2839c0)
+
 ## 6.2 Effects of Translating Long Sentences
+![long](https://files.slack.com/files-pri/T1J7SCHU7-F9DNGHWBW/result5.png?pub_secret=930e2022c1)
+- attention이 추가되면 긴 문장을 더 잘 다룰 수 있다.
+
 ## 6.3 Choices of Attentional Architectures
+![choice](https://files.slack.com/files-pri/T1J7SCHU7-F9EQNDENB/result6.png?pub_secret=0e82a65f22)
+
 ## 6.4 Alignment Quality
+![align](https://files.slack.com/files-pri/T1J7SCHU7-F9EQNDENB/result6.png?pub_secret=0e82a65f22)
+
 ## 6.5 Sample Translation
+![sample](https://files.slack.com/files-pri/T1J7SCHU7-F9EJPE094/result8.png?pub_secret=68efaf2686)
 
 -----
 
