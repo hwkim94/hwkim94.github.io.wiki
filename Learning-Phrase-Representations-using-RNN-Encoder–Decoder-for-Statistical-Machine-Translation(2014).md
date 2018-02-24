@@ -45,8 +45,25 @@
     - conditional log-likelihood를 최대화하는 방향으로 학습
     - decoder의 결과는 미분가능하므로 gradient-based algoritm으로 최적화
 
-
 ## 3.3 Hidden Unit that Adaptively Remembers and Forgets
+![hidden](https://files.slack.com/files-pri/T1J7SCHU7-F9EB6QEHY/h1.png?pub_secret=644dd49915)
+- LSTM을 응용하여 계산과 구현을 쉽게 만든 새로운 unit
+- memory unit이 없으면 성능이 좋지 않음
+
+- reset gate
+    - $$r_{j}$$ = $$\sigma ([W_{r} x]_{j} + [U_{r} h_{t-1}]_{j})$$
+    - $$\sigma$$ = sigmoid, $$x$$ = input, $$h_{t-1}$$ = previous hidden step
+    - $$j$$ = input $$x$$의 $$j$$번째 element를 의미
+    - 새로운 input을 고려했을 때, previous hidden state를 얼마나 잊을지를 결정
+
+- update gate
+    - $$z_{j}$$ = $$\sigma ([W_{z} x]_{j} + [U_{z} h_{t-1}]_{j})$$
+    - 새로운 정보를 previous hidden state에 얼마나 반영하여 current hidden state를 생성할지 결정
+
+- hidden state
+    - $$h_{j}^{t}$$ = $$z_{j} h_{j}^{t-1} + (1-z_{j}) \widetilde{h_{j}^{t}}$$
+    - $$\widetilde{h_{j}^{t}}$$ = $$\phi ([Wx]_{j} + [U(r \odot h_{t-1})]_{j})$$
+    - reset gate를 통해서 previous hidden state를 어느정도 지우고, 그 결과와 update gate를 통해서 current hidden state 생성
 
 -----
 
