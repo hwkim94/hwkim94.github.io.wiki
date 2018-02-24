@@ -81,6 +81,39 @@ W_{a}[h_{t};\overline{h_{s}}] & concat
 
 ## 4.2 Local Attention
 ![local](https://files.slack.com/files-pri/T1J7SCHU7-F9EQNA287/local.png?pub_secret=6f6957e761)
+- Global attention의 경우 모든 source word에 대한 align vector를 구해줘야하므로, 비효율적이며 긴 문장을 다룰 때는 비현실적이다.
+
+### 4.2.1 soft & hard attention
+- local attention은 soft attention과 hard attention의 단점을 극복한 attention 방식
+- soft attention 
+    - global attention과 유사
+    - 모든 단어에 대하여 'soft'하게 align 계산, 즉, 관계성을 '약하게' 파악
+- hard attention
+    - 특정 부분에 'hard'하게 align 계산, 즉, 특정부분에 대한 관계성을 '강하게' 파악
+    - 본래 개념이 제시되었던 image분야에서는 특정부분을 잘라낸다는 것은 window만큼 자르므로 비연속적이어서 미분불가능
+    - ex) 32x32x3 image를 4x4x3 image로 잘라내면 잘린 단면에서 바로 옆에 있던 vector와 절단됨 
+- **hard attention은 미분 불가능하다는 단점이 있지만, local attention에서는 window size를 작게 잡아 연속한 context의 일부에만 focus해서 계산비용이 줄어 global attention의 단점을 극복하며 동시에 미분가능하다.**
+
+### 4.2.2 aligned position
+- 각 time step마다 aligned position $$p_{t}$$를 generate
+    - align vector를 계산할 window의 위치를 결정
+    - context vector는 $$[p_{t}-D, p_{t}+D]$$ 범위에서 결정되며, $$D$$는 empirically selected
+- global attention에서는 source sentence의 길이에 따라 $$a_{t}$$의 size가 정해졌지만, local attention의 경우 window의 size D가 결정되므로 $$a_{t}$$도 fixed 2D-size vector가 됨
+
+- monotonic alignment 
+    - $$p_{t}$$ = $$t$$
+    - 점진적으로 window의 size를 뒤로 옮김
+    - $$a_{t}$$는 global attention처럼 window size에 있는 각각의 source들의 연관성으로 계산됨
+
+- predictive alignment
+    - $$p_{t}$$ = $$S \cdot sigmoid(v_{p}^{T} tanh(W_{p} h_{t}))$$
+    - $$W_{P}, v_{p}$$는 모델과 함께 학습되는 parameter, $$S$$ = source length
+    - target과 관계가 있는 position을 예측하여 그 부분에서 alignment 계산
+    - 따라서 alignment $$a_{t}$$가 $$p_{t}$$주변과 관련이 있을 것이라고 추정되므로, $$p_{t}$$를 중심으로 gaussian distribution을 고려함
+    - $$a_{t}$$ = $$align(h_{t}, \overline{h_{s}}) exp(- \frac{{(s-p_{t})}^{2}}{2 {\sigma}^{2}})$$
+    - $${\sigma}$$ = $$D/2$$, $$s$$ = $$p_{t}$$를 중심으로 하는 window 내의 위치
+    - 즉, $$p_{t}$$와 가까울수록 관계성이 높을 것이라고 예상하여, $$p_{t}$$와 가까우면 gaussian distribution값 커져 $$a_{t}$$ 값이 커지고, $$p_{t}$$와 멀면 $$a_{t}$$의 크기를 줄여줬다.
+
 ## 4.3 Input-feeding Approach
 ![input-feeding](https://files.slack.com/files-pri/T1J7SCHU7-F9DP3ECE6/input_feeding.png?pub_secret=d9c200db28)
 
