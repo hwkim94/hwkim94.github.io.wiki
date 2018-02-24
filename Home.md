@@ -115,12 +115,12 @@
   <tr>
     <td>15</td>
     <td>Seq2Seq[1] Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation(2014)</td>
-    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Learning-Phrase-Representations-using-RNN-Encoder-Decoder-for-Statistical-Machine-Translation(2014)">review</a></td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Learning-Phrase-Representations-using-RNN-Encoder-for-Statistical-Machine-Translation(2014)">review</a></td>
     <td><a href="https://arxiv.org/abs/1406.1078">paper</a></td>
   </tr>
 
   <tr>
-    <td>14</td>
+    <td>16</td>
     <td>Seq2Seq[2] Sequence to Sequence Learning with Neural Networks(2014)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Sequence-to-Sequence-Learning-with-Neural-Networks(2014)">review</a></td>
     <td><a href="https://arxiv.org/abs/1409.3215">paper</a></td>
