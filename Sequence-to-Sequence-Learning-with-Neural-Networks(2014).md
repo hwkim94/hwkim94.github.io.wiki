@@ -28,7 +28,7 @@
     - RNN를 통하여 input sentence를 fixed size vector로 만들어 정보를 압축하고, 다른 RNN으로 output sequence를 만듦
     - RNN은 long-term-dependency 문제가 있기 때문에, LSTM 사용
 
-- 조건부 확률 $$p(y \mid x)$$ = $$\prod_{t=1}^{T'} p(y_{t} \mid v, y_{1}, \cdots , y_{t-1})$$를 최대화하는 것을 목적
+- 조건부 확률 $$p(y \mid x)$$ = $$\prod_{t=1}^{T'} p(y_{t} \mid v, y_{1}, \cdots , y_{t-1})$$를 계산
     - $$x$$ = input sequence, $$y$$ = output sequence
     - input sequence $$x$$가 주어졌을 때, output sequence $$y$$가 나올 확률을 높이는 방향으로 학습
     - $$p(y \mid x)$$는 각각의 t-th time step에서 $$y_{t}$$가 나올 확률들의 곱으로 표현됨
@@ -46,6 +46,15 @@
 - 160,000개의 frequent word를 input으로 사용하고, 80,000개의 frequent word를 output으로 사용
 
 ## 4.2 Decoding and Rescoring
+- soruce sentence $$S$$가 주어졌을 때, 올바른 문장 $$T$$를 출력할 log probablity를 최대화하는 방향으로 학습
+    - $$\frac{1}{\mid S \mid} \sum_{s=1}^{\mid S \mid} log p(T \mid S)$$ .
+
+- 학습이 끝나면, 가장 가능성이 높은 번역을 찾아냄
+    - $$\widehat{T}$$ = $${argmax}_{T} p_{T \mid S}$$ 
+
+- Beam Search를 사용하여 문장을 찾아냄
+    - 가능성이 높은 $$B$$개의 문장만 남겨두는 것
+    - 새로운 input이 들어오면 $$B$$개의 문장으로부터 가능한 문장들을 다시 계산하고, 다시 가능성이 높은 $$B$$개만 남김
 
 ## 4.3 Reversing the Source Sentence
 - 문장을 뒤집어서 넣었을 때가 훨씬 성능이 좋았지만, 그 이유에 대한 명확한 설명은 불가능하다.
@@ -67,20 +76,26 @@
 
 ## 4.6 Experimental Results
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9FJCKZ1V/result1.png?pub_secret=caee511e34)
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9EGTC6EN/result2.png?pub_secret=dcad25ed20)
 
 ## 4.7 Performance on long sentences
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9DT09J80/result3.png?pub_secret=91fba1edf2)
 
 ## 4.8 Model Analysis
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9EGTC6EN/result2.png?pub_secret=dcad25ed20)
+- 문장의 어순에 따라 위치하는 것이 달라짐, 즉, 문장의 어순을 중요하게 학습
 
 -----
 
 # 5. Related Work
+- RNNLM
+- NNLM
+- LSTM-like RNN
+- Encoder-Decoder
 
 -----
 
 # 6. Conclusion
+*"Large deep LSTM, that has a limited vocabulary and that makes almost no assumption about problem structure can outperform a standard SMT-based system whose vocabulary is unlimited on a large-scale MT task"*
 
 -----
 
