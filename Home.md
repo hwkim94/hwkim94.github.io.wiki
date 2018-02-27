@@ -142,7 +142,7 @@
 
   <tr>
     <td>19</td>
-    <td>charLSTM[2] Character Word LSTM Language Models(2017)</td>
+    <td>char-word LSTM[1] Character Word LSTM Language Models(2017)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Character-Word-LSTM-Language-Models(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1704.02813">paper</a></td>
   </tr>
