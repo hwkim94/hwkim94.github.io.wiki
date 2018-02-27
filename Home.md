@@ -134,14 +134,19 @@
   </tr>
 
   <tr>
+    <td>18</td>
+    <td>charLSTM[1] Character Aware Neural Language Model(2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Character-Aware-Neural-Language-Model(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1508.06615">paper</a></td>
+  </tr>
+
+  <tr>
     <td>19</td>
-    <td>char LSTM[2] Character Word LSTM Language Models(2017)</td>
+    <td>charLSTM[2] Character Word LSTM Language Models(2017)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Character-Word-LSTM-Language-Models(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1704.02813">paper</a></td>
   </tr>
 </table>
-
-
 
 <table>
   <tr>
