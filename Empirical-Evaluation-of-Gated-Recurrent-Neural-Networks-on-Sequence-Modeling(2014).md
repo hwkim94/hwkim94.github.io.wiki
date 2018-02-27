@@ -22,7 +22,7 @@
     - **즉, 오래된 정보를 잘 전달해준다고 해줄 수 있음**
     - 다른 관점에서 보면 gradient를 잘 전달해주므로 vanishing gradient 문제 해결
 
-## 4.1 LSTM
+## 4.1 [LSTM](https://hwkim94.github.io/deeplearning/rnn/lstm/nlp/paperreview/2018/02/21/LSTM1.html)
 ![lstm](https://files.slack.com/files-pri/T1J7SCHU7-F9F7APJKW/lstm.png?pub_secret=0ea3a2a4eb)
 ![Formula](https://files.slack.com/files-pri/T1J7SCHU7-F9BNRBP5J/math2.png?pub_secret=252df47e14)
 - $${f_{t}}$$ = forget gate 
@@ -44,9 +44,33 @@
 - $$\odot$$ = element-wise product
 
 ## 4.2 GRU
-![gru](https://files.slack.com/files-pri/T1J7SCHU7-F9EJ51TPA/gru.png?pub_secret=3144a658b4)
-![formula](https://files.slack.com/files-pri/T1J7SCHU7-F9EJC122C/formula.png?pub_secret=82e223b12f)
+![gru](https://files.slack.com/files-pri/T1J7SCHU7-F9EMD08KT/total.png?pub_secret=64db233713)
+- LSTM의 gate들을 재구성
 
+- $$z_{t}$$ = update gate
+    - 새로운 정보를 어떻게 구성할지를 결정하는 의미
+    - 새로운 input $$x_{t}$$와 previous hidden state를 고려하여 새로운 정보를 얼마나 current hidden state에 반영할지를 결정
+    - $$z_{t}$$는 생성된 새로운 정보 $$\widetilde{h_{t}}$$에 곱해져  얼마나 반영될지 결정
+    - $$1 - z_{t}$$는 과거의 정보 $$h_{t-1}$$에 곱해져 얼마나 반영될지 결정
+    - LSTM의 input gate와 forget gate의 역할을 합친 형태
+
+- $$r_{t}$$ = reset gate
+    - 새로운 정보를 형성하는데, 과거의 정보를 얼마나 반영하게 될지를 결정하는 의미
+    - 새로운 input $$x_{t}$$과 과거의 정보 $$h_{t-1}$$를 고려했을 때, 과거의 정보 $$h_{t-1}$$를 얼마나 잊을지를 결정
+    - 과거의 정보 $$h_{t-1}$$에 곱해져 얼마나 지워지는지 결정
+    - LSTM의 forget gate와 비슷하지만 다른 역할
+
+- $$\widetilde{h_{t}}$$ = temporal hidden state
+    - 새로운 정보를 의미
+    - 과거의 정보 $$h_{t-1}$$를 reset gate $$r_{t}$$에 통과시켜 정보를 지우고, 새로운 input $$x_{t}$$과 연산하여 새로운 정보
+ $$\widetilde{h_{t}}$$를 생성
+
+- $${h_{t}}$$ = current hidden state
+    - 새로운 정보 $$\widetilde{h_{t}}$$와 이전의 정보 $$h_{t-1}$$를 update gate $$z_{t}$$를 통해 각각 얼마나 반영할지 결정
+    - LSTM의 cell state와 hidden state가 합쳐져있는 형태
+
+- $$\sigma$$ = sigmoid
+    - sigmoid는 0~1 범위의 값을 출력하므로 각 gate에서 얼마나 영향을 줄지를 결정
 
 
 ## 4.3 Discussion
@@ -57,6 +81,7 @@
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9G3HPHE2/result1.png?pub_secret=6eb810fa1d)
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9FBGPXFF/result2.png?pub_secret=fa364fca40)
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9F51S1MZ/result3.png?pub_secret=27f919bf0b)
+
 ## 5.1 Tasks and Datasets
 ## 5.2 Models
 
