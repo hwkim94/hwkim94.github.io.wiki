@@ -45,7 +45,7 @@
 
 ## 4.2 GRU
 ![gru](https://files.slack.com/files-pri/T1J7SCHU7-F9EMD08KT/total.png?pub_secret=64db233713)
-- LSTM의 gate들을 재구성
+- LSTM의 gate들을 재구성하여 간단해진 architecture
 
 - $$z_{t}$$ = update gate
     - 새로운 정보를 어떻게 구성할지를 결정하는 의미
@@ -55,13 +55,13 @@
     - LSTM의 input gate와 forget gate의 역할을 합친 형태
 
 - $$r_{t}$$ = reset gate
-    - 새로운 정보를 형성하는데, 과거의 정보를 얼마나 반영하게 될지를 결정하는 의미
+    - 과거의 정보를 t-th time step에서 만들어지는 정보에 얼마나 반영할지만 고려하는 의미, 이전의 기억을 지우는 역할을 하지는 않음
     - 새로운 input $$x_{t}$$과 과거의 정보 $$h_{t-1}$$를 고려했을 때, 과거의 정보 $$h_{t-1}$$를 얼마나 잊을지를 결정
     - 과거의 정보 $$h_{t-1}$$에 곱해져 얼마나 지워지는지 결정
-    - LSTM의 forget gate와 비슷하지만 다른 역할
+    - LSTM의 forget gate와 비슷해보이지만, 새로운 정보 $$\widetilde{h_{t}}$$ 구성에만 영향을 미친다는 점에서 다른 역할 
 
 - $$\widetilde{h_{t}}$$ = temporal hidden state
-    - 새로운 정보를 의미
+    - t-th time step에 형성된 새로운 정보를 의미
     - 과거의 정보 $$h_{t-1}$$를 reset gate $$r_{t}$$에 통과시켜 정보를 지우고, 새로운 input $$x_{t}$$과 연산하여 새로운 정보
  $$\widetilde{h_{t}}$$를 생성
 
@@ -74,24 +74,48 @@
 
 
 ## 4.3 Discussion
+### 4.3.1 RNN vs LSTM, GRU
+- RNN
+    - 현재 가지고 있는 content(정보)를 계속 activation을 통해 계속 변형
+    - $$\widetilde{h_{t}}$$가 따로 존재하지 않음, 즉, 새로운 input $$x_{t}$$를 그대로 받아들임
+
+- LSTM, GRU
+    - 현재 가지고 있는 content(정보)는 건들지 않고, 새로운 content(정보)를 만들어 더해줌. 따라서 과거의 정보가 activation을 통해 바뀌지 않으므로 장기기억을 더 잘한다고 볼 수 있으며, 이전의 content에 직접적으로 연산을 해주지 않으므로 shortcut path를 형성하여 gradient를 잘 전달할 수 있음 
+    - 새로운 input $$x_{t}$$과 과거의 정보 $$h_{t-1}$$을 고려하여 새로운 정보 $$\widetilde{h_{t}}$$를 구성함. 이것은 과거의 정보가 영향을 미친다는 철학을 반영
+
+### 4.3.2 LSTM vs GRU
+- LSTM
+    - output gate를 통하여 현재 가지고 있는 정보를 다음 time step에 얼마나 노출시킬지 조절
+    - 이전의 정보를 얼마나 잊을지(forget gate)와 새로운 정보를 얼마나 받아들일지(input gate)가 독립적으로 분리
+
+- GRU
+    - 현재 가지고 있는 모든 정보를 다음 time step에 노출시킴
+    - 기억의 망각과 갱신이 update gate를 통하여 한 번에 처리됨. 즉, GRU는 과거의 정보를 잊는 것과 새로운 정보를 받아들이는 것은 동시에 발생하는 일이며, 독립적인 작업이 아니라는 철학을 반영
 
 -----
 
 # 5. Experiments Setting
-![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9G3HPHE2/result1.png?pub_secret=6eb810fa1d)
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9FBGPXFF/result2.png?pub_secret=fa364fca40)
-![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9F51S1MZ/result3.png?pub_secret=27f919bf0b)
 
 ## 5.1 Tasks and Datasets
+- log likelihood를 최대화하는 방향으로 학습
+    - $$max \frac{1}{N} \sum_{n=1}^{N} log (p(y \mid x))$$ . 
+    - 모든 training set에 대하여 올바를 결과를 도출할 확률을 최대화
+- polyphonic music modeling을 위한 dataset 사용
+    - Nottingham, JSB Chorales, MuseData and Piano-midi
+
 ## 5.2 Models
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9G3HPHE2/result1.png?pub_secret=6eb810fa1d)
 
 -----
 
 # 6. Results and Analysis
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9FBGPXFF/result2.png?pub_secret=fa364fca40)
+- 성능은 비슷하지만, 연산량과 연산속도 차원에서 architecture가 더 간단해진 GRU가 더 우수하다.
 
 -----
 
 # 7. Conclusion
+일반적인 RNN에 비하여 gated unit은 훨씬 성능이 좋지만, LSTM과 GRU 중에서 어떤 것이 훨씬 뛰어나다고는 말 할 수 없다. 
 
 -----
 
