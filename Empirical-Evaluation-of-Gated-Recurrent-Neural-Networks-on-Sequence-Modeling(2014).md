@@ -1,0 +1,3 @@
+- [https://arxiv.org/abs/1412.3555](https://arxiv.org/abs/1412.3555)
+- [http://colah.github.io/posts/2015-08-Understanding-LSTMs/](http://colah.github.io/posts/2015-08-Understanding-LSTMs/)
+- [https://jamiekang.github.io/2017/04/23/learning-phrase-representations-using-rnn-encoder-decoder/](https://jamiekang.github.io/2017/04/23/learning-phrase-representations-using-rnn-encoder-decoder/)
