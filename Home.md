@@ -135,7 +135,7 @@
 
   <tr>
     <td>18</td>
-    <td>charLSTM[1] Character Aware Neural Language Model(2016)</td>
+    <td>charCNN[2] Character Aware Neural Language Model(2016)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Character-Aware-Neural-Language-Model(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1508.06615">paper</a></td>
   </tr>
