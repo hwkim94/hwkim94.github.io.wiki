@@ -1,9 +1,15 @@
 # 1. Abstract
+- word-char CNN은 Perplexity가 낮을 뿐만 아니라, parameter의 수도 적다는 장점이 있다.
+- character information은 word의 구조적 유사성을 알려주기 때문에 OOV(out-of-vocabulary)를 다룰 때에도 유리하다.
+- word embedding과 char embedding을 합치는 방식  
 
 -----
 
 # 2. Introduction
-
+- 기존 NN based Language Model의 단점
+    - 학습을 시키는데는 많은 양의 데이터가 필요하기 때문에, infrequent word에 대해서는 성능이 좋지 않다.
+    - 단어의 구조를 살펴볼 수 없다.
+- subword information을 반영하는 것이 중요하다.
 -----
 
 # 3. Related Work
