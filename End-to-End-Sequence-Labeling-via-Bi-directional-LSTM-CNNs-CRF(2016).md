@@ -1,0 +1,3 @@
+- [https://arxiv.org/abs/1603.01354](https://arxiv.org/abs/1603.01354)
+- [https://zzozzolev.github.io/2016/lstm/cnn/crf/sequence-labeling/End-to-end-Sequence-Labeling-via-Bi-directional-LSTM-CNNs-CRF/](https://zzozzolev.github.io/2016/lstm/cnn/crf/sequence-labeling/End-to-end-Sequence-Labeling-via-Bi-directional-LSTM-CNNs-CRF/)
+- Ybigta deepNLP-study
