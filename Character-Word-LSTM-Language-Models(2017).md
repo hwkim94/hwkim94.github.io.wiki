@@ -78,10 +78,34 @@
     - 대/소문자 구별하는 것과 하지 않는 것에 대하여 성능비교
 
 ## 5.2 Baseline models
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9G6V3BMG/result1.png?pub_secret=7cbc42c947)
+- parameter를 줄이면서도 성능을 높일 수 있는지 확인하기 위하여 2개의 비교 모델을 만들었음
+    - 같은 hidden unit을 가진 LSTM, parameter가 더 많게 됨(small model의 경우 200개, large model의 경우 650개의 hidden unit)
+    - 비슷한 수의 parameter를 가진 LSTM(small model의 경우 175개, large model의 경우 475개의 hidden unit)
+
 ## 5.3 English
+### 5.3.1 Baseline model vs CW-LSTM model
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9H8L74MD/result2.png?pub_secret=7d7c8028f8)
+![result4](https://files.slack.com/files-pri/T1J7SCHU7-F9H8NK807/result4.png?pub_secret=b7b6bf08a4)
+- 비슷한 수의 unit을 가진 2-layer LSTM과는 성능이 비슷했다.
+- 비슷한 수의 parameter를 가진 2-layer LSTM보다는 성능이 좋았다. 
+- **character를 너무 많이 넣는 것은 word embedding의 정보를 줄이기 때문에 오히려 성능이 좋지 않음**
+    - word embedding size가 char embedding size보다 커야함
+
+### 5.3.2 Forward-order char vs Backward-order char vs Both-order char
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9H2LR686/result3.png?pub_secret=4a3972ed76)
+- **처음과 끝 3자리씩 넣어주는 Both-order가 성능이 제일 좋다.**
+- Backward-order가 Forward-order보다 성능이 조금 더 좋다.
+
 ## 5.4 Dutch
+
+
 ## 5.5 Random CW models
+
+
 ## 5.6 Sharing weights
+
+
 ## 5.7 Dealing with out-of-vocabulary words
 
 -----
