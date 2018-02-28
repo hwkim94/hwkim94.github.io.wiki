@@ -98,19 +98,32 @@
 - Backward-order가 Forward-order보다 성능이 조금 더 좋다.
 
 ## 5.4 Dutch
-
+![result5](https://files.slack.com/files-pri/T1J7SCHU7-F9G6KBH44/result5.png?pub_secret=a321c16316)
+- 형태소가 많으므로 character structure를 넣어주는 것이 유리
+- 영어에서 보다 더 좋은 성능을 보여줌
+- 중요한 정보가 어미에 많이 있으므로, Backward-order가 더 성능이 좋음
 
 ## 5.5 Random CW models
-
+![result6](https://files.slack.com/files-pri/T1J7SCHU7-F9FLGDB1P/result6.png?pub_secret=59d34df7ec)
+- 성능이 좋은 이유가 정말 character 정보를 넣어줘서인지 조사하기 위하여 character embedding 자리에 random noise를 넣어줌
+- **Baseline보다 성능이 안좋아짐, 즉, character 정보를 넣어주는 것이 subword structure를 반영할 수 있어서 성능이 좋음**
 
 ## 5.6 Sharing weights
-
+![result7](https://files.slack.com/files-pri/T1J7SCHU7-F9FLHSM7T/result7.png?pub_secret=22dc1ef0e2)
+- weight sharing을 하지않은 것이 성능이 더 좋다.
+    - character가 위치에 따라서 가지는 의미가 다르다는 것을 학습 가능
 
 ## 5.7 Dealing with out-of-vocabulary words
+- OOV를 실제 단어로 matching시킬 확률이 증가
 
 -----
 
 # 6. Conclusion and Future work
+- character의 정보를 반영하여 성능이 좋았졌다.
+- embedding 방식을 바꾸어 parameter수를 많이 줄였다.
+- character embedding size가 너무 크지않도록 조절해야한다.
+- 언어에 따라 character를 넣어주는 순서를 바꿔야한다.
+- character는 위치에 따라 다른 정보를 가지므로, 각각 embedding해야 한다.
 
 -----
 
