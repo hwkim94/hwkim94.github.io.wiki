@@ -160,6 +160,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/A-Persona-Based-Neural-Conversation-Model(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1603.06155">paper</a></td>
   </tr>
+
+  <tr>
+    <td>22</td>
+    <td>SRU[1] Training RNNs as Fast as CNNs(2017)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Training-RNNs-as-Fast-as-CNNs(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1709.02755">paper</a></td>
+  </tr>
 </table>
 
 
