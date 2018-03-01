@@ -44,12 +44,25 @@ LSTM 2개를 사용하여 seqeuence를 forward, backward 방향으로 각각 넣
     - 실제로 예측할 때는, $$Y(x)$$ 중에서 가장 확률이 큰 것을 선택
 
 ## 3.4 BLSTM-CNN-CRF
+![model](https://files.slack.com/files-pri/T1J7SCHU7-F9GHUET6X/model.png?pub_secret=1585e74268)
+- input $$x$$를 word embedding과 charCNN을 통한 embedding을 concatenate하여 vector 생성
+- 위에서 생성된 vector를 BLSTM에 넣어준 후, 새로운 vector를 생성
+- CRF에서는 이전에 뭐가 나왔는지 고려하여 각각의 경우마다 존재하는 $$W_{y_{i-1}, y_{i}}$$를 vector에 곱해서 모든 가능한 경우의 수에 대한 확률을 구한 후, 가장 가능성이 큰 것을 출력
 
 -----
 
 # 4. NN Training
 ## 4.1 Parameter Initialization
+### 4.1.1 Word Embedding
+- 100dim-GloVe, 300dim-Word2Vec, 50dim-Senna에 대해서 실험
+### 4.1.2 Char Embedding
+- 30dim-Uniformed sampled vector from range &&[-\sqrt\frac{3}{dim},+\sqrt\frac{3}{dim}]&&
+### 4.1.3 Weight Matrices and Bias Vectors
+- Uniformly sampled from range $$[-\sqrt\frac{3}{dim},+\sqrt\frac{3}{dim}]$$
+
 ## 4.2 Optimization Algorithm
+
+
 ## 4.3 Tuning Hyper-Parameter
 
 -----
