@@ -123,15 +123,25 @@ V_{i,j}\end{bmatrix}$$
 
 # 7. Experiments
 ## 7.1 Evaluation
+- BLEU score
+- Perplexity
+
 ## 7.2 Baseline
+![base](https://files.slack.com/files-pri/T1J7SCHU7-F9GUATZAR/base.png?pub_secret=e22c94d464)
+
 ## 7.3 Results
+- ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9GMVDQ83/result1.png?pub_secret=876fa7e86e)
+- ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9GMVE7C3/result2.png?pub_secret=17f6f9080f)
+
 ## 7.4 Qualitative Analysis
 ### 7.4.1 Diverse Responses by Different Speakers
 ### 7.4.2 Human Evaluation
+- persona model이 대답에 있어서 조금 더 안정적
 
 -----
 
 # 8. Conclusion
+- speaker의 정보를 같이 담으므로 일반적인 대화의 정보를 어느정도 손실 가능
 
 -----
 
