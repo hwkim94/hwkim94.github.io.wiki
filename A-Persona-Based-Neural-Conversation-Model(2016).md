@@ -130,11 +130,19 @@ V_{i,j}\end{bmatrix}$$
 ![base](https://files.slack.com/files-pri/T1J7SCHU7-F9GUATZAR/base.png?pub_secret=e22c94d464)
 
 ## 7.3 Results
+### 7.3.1 Twitter
 - ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9GMVDQ83/result1.png?pub_secret=876fa7e86e)
+
+### 7.3.2 TV series
 - ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9GMVE7C3/result2.png?pub_secret=17f6f9080f)
 
 ## 7.4 Qualitative Analysis
 ### 7.4.1 Diverse Responses by Different Speakers
+#### 7.4.1.1 Speaker Model
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9HM04V7G/result3.png?pub_secret=4c1c28e29f)
+#### 7.4.1.2 Speaker-Addressee Model
+![result4](https://files.slack.com/files-pri/T1J7SCHU7-F9GNJ2EBV/result4.png?pub_secret=70bb629f80)
+
 ### 7.4.2 Human Evaluation
 - persona model이 대답에 있어서 조금 더 안정적
 
