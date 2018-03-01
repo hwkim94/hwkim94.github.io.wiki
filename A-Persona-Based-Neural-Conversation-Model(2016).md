@@ -33,6 +33,33 @@
 - $$V$$ = vocabulary size
 - $$K$$ = embedding size
 ## 5.2 Speaker Model
+![model](https://files.slack.com/files-pri/T1J7SCHU7-F9HK1P0NA/model.png?pub_secret=5492b3efe4)
+- respondent가 하나인 모델, 즉, 사람이 질문하면 컴퓨터가 대답을 하는 모델
+- respondent의 age, gender, personal information 등의 정보를 enconding한 speaker $$i$$'s encoding vector $$v_{i}$$를 사용
+    - respondent의 대답 내용과 스타일에 영향을 주게 됨
+- **training set에 없더라도 정보를 추론할 수 있음**
+    - 비슷한 speaker끼리 cluster를 형성하므로
+
+
+1. 질문 부분
+    - message $$M$$을 LSTM에 넣어 질문에 대한 hidden state 생성
+    - 질문이 끝나는 EOS부분부터 $$v_{i}$$를 넣어줌
+
+2. 대답 부분
+    - previous hidden state로 인해 생겨난 target과 speaker embedding $$v_{i}$$를 current time step에 넣어줌
+    - 즉, previous hidden state $$h_{t-1}$$, current input $$y_{t-1}$$, speaker embedding $$v_{i}$$를 사용하여 current target $$y_{t}$$를 만들어냄 
+    - $$v_{i}$$는 speaker $$i$$가 등장하는 모든 대화에서 공유됨
+    - 따라서, 아래의 방식으로 학습된 $$v_{i}$$를 제공한다면, $$v_{i}$$의 정보를 파악할 수 있음
+
+3. 학습 부분
+    - $$v_{i}$$도 back propagation으로 같이 학습됨
+    - **직접 encoding을 시키지는 않았지만, 학습과정에서 정보들이 $$v_{i}$$에 포함되게 됨**
+    - **따라서, age, gender, personal information 등 비슷한 특성을 가진 speaker끼리 cluster를 구성**
+    - **따라서, 직접적인 정보가 주어지지 않았더라도, cluster에 있는 다른 speaker의 정보로부터 추론 가능**
+    - ex) speaker $$i$$의 거주지 정보가 training set에는 없지만, British로 거주지에 대해 질문하는 상황
+    - ex) $$v_{i}$$ 주변에는 British 대화 정보를 포함하여 여러 정보들이 비슷한 speaker들로 cluster가 구성되어있음
+    - ex) 주변 speaker와 비슷한 vector를 가지므로, 다른 speaker들이 거주지 정보가 어느정도 $$v_{i}$$에 녹아들게 됨
+
 ## 5.3 Speaker-Addressee Model
 ## 5.4 Decoding and Reranking
 
