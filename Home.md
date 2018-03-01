@@ -156,8 +156,8 @@
 
   <tr>
     <td>21</td>
-    <td>BLSTM-CNN-CRF[1] Character Word LSTM Language Models(2016)</td>
-    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/End-to-End-Sequence-Labeling-via-Bi-directional-LSTM-CNNs-CRF(2016)">review</a></td>
+    <td>Seq2Seq[3] A Persona Based Neural Conversation Model(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/A-Persona-Based-Neural-Conversation-Model(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1603.06155">paper</a></td>
   </tr>
 </table>
