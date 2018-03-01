@@ -1,0 +1,2 @@
+- [https://arxiv.org/abs/1603.06155](https://arxiv.org/abs/1603.06155)
+- Ybigta deepNLP-study
