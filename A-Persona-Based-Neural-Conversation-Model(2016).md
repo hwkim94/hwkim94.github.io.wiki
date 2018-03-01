@@ -40,6 +40,22 @@
 - **training set에 없더라도 정보를 추론할 수 있음**
     - 비슷한 speaker끼리 cluster를 형성하므로
 
+0. model
+    - $$\begin{bmatrix}
+i_{t}\\ 
+f_{t}\\ 
+o_{t}\\
+g_{t}\end{bmatrix}$$ = $$\begin{bmatrix}
+\sigma\\ 
+\sigma\\ 
+\sigma\\
+tanh\end{bmatrix} W \cdot \begin{bmatrix}
+h_{t-1}\\ 
+x_{t}\\ 
+v_{i}\end{bmatrix}$$
+
+    - $$c_{t}$$ = $$f_{t} \cdot c_{t-1} + i_{t} \cdot g_{t}$$
+    - $$h_{t}$$ = $$o_{t} \cdot tanh(c_{t})$$
 
 1. 질문 부분
     - message $$M$$을 LSTM에 넣어 질문에 대한 hidden state 생성
