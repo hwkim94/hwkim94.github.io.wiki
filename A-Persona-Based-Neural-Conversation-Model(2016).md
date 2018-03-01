@@ -77,14 +77,47 @@ v_{i}\end{bmatrix}$$
     - ex) 주변 speaker와 비슷한 vector를 가지므로, 다른 speaker들이 거주지 정보가 어느정도 $$v_{i}$$에 녹아들게 됨
 
 ## 5.3 Speaker-Addressee Model
+- 질문한 사람에 따라서 대답이 달라짐
+- $$V_{i,j}$$ = $$tanh(W_{1}v_{i} + W_{2}v_{j})$$
+    - $$v_{i}$$와 $$v_{j}$$의 선형 결합으로 interactive representation $$V_{i,j}$$를 만듦
+
+0. model
+    - $$\begin{bmatrix}
+i_{t}\\ 
+f_{t}\\ 
+o_{t}\\
+g_{t}\end{bmatrix}$$ = $$\begin{bmatrix}
+\sigma\\ 
+\sigma\\ 
+\sigma\\
+tanh\end{bmatrix} W \cdot \begin{bmatrix}
+h_{t-1}\\ 
+x_{t}\\ 
+V_{i,j}\end{bmatrix}$$
+
+    - $$c_{t}$$ = $$f_{t} \cdot c_{t-1} + i_{t} \cdot g_{t}$$
+    - $$h_{t}$$ = $$o_{t} \cdot tanh(c_{t})$$
+
 ## 5.4 Decoding and Reranking
+### 5.4.1 Decoding
+- Beam search 사용
+    - 각 time step마다 가장 가능성 있는 B개의 target에서 확장하며, 다시 그 중에서 확률이 가장 높은 B개만 추려내는 것
+
+### 5.4.2 Reranking
+- 'I don't know'문제를 막기위해서 실행
+- Beam search 과정에서 가능성 높은 B개를 Reranking
+- $$log(p(R \mid M,v)) + \lambda log(p(M \mid R)) + \gamma \mid R \mid$$ .
+    - $$p(R \mid M,v)$$ = 질문 $$M$$과 응답자 $$v$$가 주어졌을 때, 대답 $$R$$이 나올 확률
+    - $$p(M \mid R)$$ = 대답 $$R$$이 나왔을 때, 질문 $$M$$이 나올 확률
+    - $$\mid R \mid$$ = 응답의 길이
+
 
 -----
 
 # 6. Dataset
-## 6.1 Twitter Persona Dataset
-## 6.2 Twitter Sordoni Dataset
-## 6.3 Television Series Transcripts
+- Twitter Persona Dataset
+- Twitter Sordoni Dataset
+- Television Series Transcripts
 
 -----
 
