@@ -50,7 +50,9 @@ QRNN은 CNN과 RNN의 장점을 섞어놓은 Architecture이다. CNN처럼 time 
 ## 3.2 Variants
 ### 3.2.1 Regularization
 - zone out 기법 사용
-    -
+    - RNN구조의 Regularization 방법
+    - dropout은 Bernoulli확률로 connection을 끊어 network의 일부만 학습시키는 방식이지만, zone out에서는 Bernoulli확률로 전체적인 network를 학습을 시키지 않음
+
 ### 3.2.2 Densely-Connected Layer
 - DenseNet 기법 사용하여 QRNN layer를 쌓았음
     - DenseNet이란, skip connection을 사용한다는 점에서 resNet과 비슷하지만 resNet은 바로 전의 layer를 'add' 해준다. 하지만, DenseNet에서는 이전까지의 모든 layer를 concat해주는 방식으로 정보를 보존한다.
