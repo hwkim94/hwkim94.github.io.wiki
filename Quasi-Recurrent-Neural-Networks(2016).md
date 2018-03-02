@@ -12,6 +12,9 @@ QRNN은 CNN과 RNN의 장점을 섞어놓은 Architecture이다. CNN처럼 time 
 ## 3.1 Architecture
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9GPA11MX/model.png?pub_secret=b489acf16b)
 - QRNN의 layer는 convolution, pooling layer의 subcomponent로 구성
+    - convolution layer에서는 masked convolution을 사용하여 previous input을 반영하여 current information 형성
+    - pooling layer에서는 hidden state를 만들어 previous hidden state가 current hidden state에 영향을 미치도록 함
+    - 이때, masked convolution을 사용하였으므로 previous information만 current information에 영향을 미치게 됨 
 
 - input
     - $$X \in R^{T \times n}$$ = $$(x_{1}, x_{2}, \cdots , x_{T})$$
