@@ -48,22 +48,38 @@ QRNN은 CNN과 RNN의 장점을 섞어놓은 Architecture이다. CNN처럼 time 
 
 
 ## 3.2 Variants
+### 3.2.1 Regularization
+### 3.2.2 Densely-Connected Layer
+### 3.3.3 Encoder-Decoder Model 
 ![model2](https://files.slack.com/files-pri/T1J7SCHU7-F9H9F3QFN/model2.png?pub_secret=aa348b6c08)
 
 -----
 
 # 4. Experiment
 ## 4.1 Sentiment Classification
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9H854HS7/result1.png?pub_secret=5087573514)
+- 성능은 비슷했지만, 속도가 3배 이상 빨랐음
+
 ## 4.2 Language Modeling
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9H854XA7/result2.png?pub_secret=a40f8db85e)
+- 더 적은 parameter로 비슷한 성능을 낼 수 있다.
+- zoneout이 있으면 overfitting을 방지해준다.
+
 ## 4.3 Character-level Neural Machine Translation
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9JCLD6T1/result3.png?pub_secret=7a731263cb)
+- 같은 조건의 LSTM보다 성능이 좋다.
 
 -----
 
 # 5. Related Work
+- T-RNN, T-LSTM, T-GRU
+- ByteNet
+- CNN
 
 -----
 
 # 6. Conclusion
+QRNN은 문맥 이해와 병렬 처리 2가지 장점을 모두 가졌으며, LSTM과 견줄정도로 성능이 좋다.
 
 -----
 
