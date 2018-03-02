@@ -9,10 +9,42 @@ QRNN은 CNN과 RNN의 장점을 섞어놓은 Architecture이다. CNN처럼 time 
 -----
 
 # 3. Model
+## 3.1 Architecture
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9GPA11MX/model.png?pub_secret=b489acf16b)
+- QRNN의 layer는 convolution, pooling layer의 subcomponent로 구성
+
+- input
+    - $$X \in R^{T \times n}$$ = $$(x_{1}, x_{2}, \cdots , x_{T})$$
+    - $$X \in R^{T \times n}$$ = $$(x_{1}, x_{2}, \cdots , x_{T})$$ 
+    - $$n$$-dimensional vector $$T$$개로 구성된 sequence
+
+- masked convolution
+    - $$z_{t}$$ = $$tanh(W_{z}^{1}x_{t-k+1} + W_{z}^{2}x_{t-k+2} + \cdots + W_{z}^{k}x_{t})$$
+    - $$f_{t}$$ = $$\sigma (W_{f}^{1}x_{t-k+1} + W_{f}^{2}x_{t-k+2} + \cdots + W_{f}^{k}x_{t})$$
+    - $$o_{t}$$ = $$\sigma (W_{o}^{1}x_{t-k+1} + W_{o}^{2}x_{t-k+2} + \cdots + W_{o}^{k}x_{t})$$
+    - $$Z \in R^{T \times m}$$ = $$tanh(W_{z} \ast X)$$ 
+    - $$F$$ = $$\sigma (W_{f} \ast X)$$ 
+    - $$O$$ = $$\sigma (W_{o} \ast X)$$ 
+    - $$\ast$$ = masked pooling
+    - $$W_{z}, W_{f}, W_{o} \in R^{k \times n \times m}$$ .
+    - $$m$$개의 $$k$$-width filter
+    - 미래의 token을 예측해야하므로 미래의 정보에 의존해서는 안됨 
+    - 따라서, t-th time step에서는 t-th element이전만 볼 수 있게 해야함
+    - 만약 filter width = $$k$$라면, $$x_{t-k+1}, \cdots , x_{t}$$까지만 convolution하는 것
+
+- f-pooling 
+    - $$h_{t}$$ = $$f_{t} \odot h_{t-1} + (1- f_{t}) \odot z_{t}$$
+
+- fo-pooling
+    - $$c_{t}$$ = $$f_{t} \odot c_{t-1} + (1- f_{t}) \odot z_{t}$$
+    - $$h_{t}$$ = $$o_{t} \odot c_{t}$$
+
+- ifo-pooling
+    - $$c_{t}$$ = $$f_{t} \odot c_{t-1} + i_{t} \odot z_{t}$$
+    - $$h_{t}$$ = $$o_{t} \odot c_{t}$$
 
 
-## 3.1 Variants
+## 3.2 Variants
 ![model2](https://files.slack.com/files-pri/T1J7SCHU7-F9H9F3QFN/model2.png?pub_secret=aa348b6c08)
 
 -----
