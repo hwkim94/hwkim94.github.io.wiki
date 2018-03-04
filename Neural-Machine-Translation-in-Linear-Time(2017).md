@@ -1,9 +1,11 @@
 # 1. Abstract
 - 1-D CNN
-- Encoder위에 Decoder가 오려져있는 형태 
+    - 병렬처리가 가능해짐
+- Encoder위에 Decoder가 올려져있는 형태 
     - Encoder의 각 time step의 hidden layer가 바로 Decoder에 반영됨
     - 따라서, Encoder에서 fixed sized representation으로 만들지 않아도 됨
     - 즉, input sequence의 길이에 따라서 representation의 길이가 달라지므로 resolution을 보존할 수 있음
+    - input/target 사이의 거리가 짧아지므로 정보의 손실도 적으며, propagation에 유리
 - Dynamic Unfolding을 사용하여 input과 target의 길이가 다른 sequence를 다룸
 - Dilation을 사용하여 receptive field를 넓힘 
 - linear time내에 처리되며, memorization이 필요 없음
@@ -25,18 +27,36 @@
 -----
 
 # 3. Neural Translation Model
-## 3.1 Desiderata
+- distribution $$p(t \mid s)$$ = $$\prod_{i=0}^{N} p(t_{i} \mid t_{1}, \cdots , t_{i-1}, s)$$을 예측
+- distribution은 $$s$$가 주어졌을 때, $$t$$로 번역할 확률을 의미
+- $$p(t_{i} \mid t_{1}, \cdots , t_{i-1}, s)$$는 long-term dependency를 포함
+
+## 3.1 Desiderata(필요조건)
+- 연산시간이 input/target sequence에 대하여 linear해야함
+    - 병렬처리로 시간을 단축할 수 있다.
+- source representation의 size가 source sequence에 linear해야함
+    - 즉, source sequence가 길어지면, source representation도 길어져 정보를 보존할 수 있어야함   
+    - resolution preserving
+- input과 target의 distance가 짧아야함
+    - forward/backward signal이 전달되는 경로가 짧아야함
+    - propagation signal이 더 전달이 잘되므로 학습에 유리
+    - 정보손실이 적어지므로 long-term dependency 학습에 유리
 
 -----
 
 # 4. ByteNet
 ## 4.1 Encoder-Decoder Stacking
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2E56/model.png?pub_secret=02aa10b9fe)
+
 ## 4.2 Dynamic Unfolding
 ![dynamic](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z8ZDK/du.png?pub_secret=672271f4fc)
+
 ## 4.3 Input Embedding Tensor
+
 ## 4.4 Masked One-dimensional Convolutions
+
 ## 4.5 Dilation
+
 ## 4.6 Residual Blocks
 ![residual](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z98A1/res.png?pub_secret=8f47f54f49)
 
