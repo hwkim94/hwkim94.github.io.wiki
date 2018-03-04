@@ -31,16 +31,21 @@
 
 # 4. ByteNet
 ## 4.1 Encoder-Decoder Stacking
+![model](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2E56/model.png?pub_secret=02aa10b9fe)
 ## 4.2 Dynamic Unfolding
+![dynamic](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z8ZDK/du.png?pub_secret=672271f4fc)
 ## 4.3 Input Embedding Tensor
 ## 4.4 Masked One-dimensional Convolutions
 ## 4.5 Dilation
 ## 4.6 Residual Blocks
+![residual](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z98A1/res.png?pub_secret=8f47f54f49)
 
 -----
 
 # 5. Model Comparison
 ## 5.1 Recurrent ByteNets
+![recurrent](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2LGY/rnn.png?pub_secret=a169c04994)
+
 ## 5.2 Comparison of Properties
 
 -----
