@@ -72,7 +72,11 @@
 
 
 ## 4.3 Input Embedding Tensor
-- target sequence $$t$$ = $$t_{0}, \cdots, t_{n}$$개의   
+- Autoregressive하므로 이전 단계의 token을 다음 단계 token에 넣어줌
+- target sequence $$t$$ = $$t_{0}, \cdots, t_{n}$$개 중에서 $$t_{0}, \cdots, t_{n-1}$$을 look-up table을 통해서 embedding
+- $$t_{1}, \cdots, t_{n}$$이 prediction의 target
+- embedding 결과를 concatenate하여 $$n \times 2d$$ tensor로 만든다.
+
 
 ## 4.4 Masked One-dimensional Convolutions
 - decoding과정에서 미래의 정보는 가리고 convolution을 하는 것
@@ -84,6 +88,11 @@
 
 ## 4.6 Residual Blocks
 ![residual](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z98A1/res.png?pub_secret=8f47f54f49)
+- 1x1 convolution 사용
+- batch normalization 사용
+- 용도에 따라 구성을 변형
+    - Machine Translation에는 ReLU 사용
+    - Language Modeling에는 Multiplicative Unit 사용
 
 -----
 
