@@ -6,7 +6,7 @@
     - 따라서, Encoder에서 fixed sized representation으로 만들지 않아도 됨
     - 즉, input sequence의 길이에 따라서 representation의 길이가 달라지므로 resolution을 보존할 수 있음
     - input/target 사이의 거리가 짧아지므로 정보의 손실도 적으며, propagation에 유리
-- Dynamic Unfolding을 사용하여 input과 target의 길이가 다른 sequence를 다룸
+- Dynamic Unfolding을 사용하여 input과 target의 길이에 따라 representation size을 조절
 - Dilation을 사용하여 receptive field를 넓힘 
 - linear time내에 처리되며, memorization이 필요 없음
 
@@ -56,10 +56,17 @@
 
 ## 4.2 Dynamic Unfolding
 ![dynamic](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z8ZDK/du.png?pub_secret=672271f4fc)
-- Dynamic Unfolding 을 사용하여 input과 target의 길이가 다를 경우, resolution을 보존하면서도 효과적으로 정보를 전달
-- Encoder위에 Decoder를 바로 쌓을 경우, input과 target의 길이가 다르면 encoding결과가 제대로 반영 안될 수도 있음
-- Dynamicsource$$\widehat{t}$$의
-- $$\widehat{t}$$ = $$a \mid s \mid + b$$
+- Desiderata
+    - 대부분의 경우 target sequence size $$\mid t \mid$$보다 길어야함
+    - computation이 너무 증가해서는 안됨
+    - resolution preserving
+
+- Dynamic Unfolding
+    - $$\widehat{t}$$ = $$a \mid s \mid + b$$
+    - source length $$\mid s \mid$$에 linear하게 representation의 길이 $$\widehat{t}$$를 설정
+    - input sequence의 길이가 달라짐에 따라, source representation의 길이도 조절
+    - 즉, 정보량에 비례하여 representation 길이를 설정하게 해주기 때문에, 다양한 길이에 대처가 가능
+    - 논문에서는 English보다 German이 평균적으로 1.2배 길기 때문에 $$a$$=1.2, $$b$$=0 사용 
 
 
 ## 4.3 Input Embedding Tensor
