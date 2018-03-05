@@ -111,10 +111,14 @@
 -----
 
 # 6. Character Prediction
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9JE37N90/result2.png?pub_secret=7a4f7e216d)
 
 -----
 
 # 7. Character-Level Machine Translation
+- [result3](https://files.slack.com/files-pri/T1J7SCHU7-F9JDCDA1J/result3.png?pub_secret=0d7329a3a2)
+- [result4](https://files.slack.com/files-pri/T1J7SCHU7-F9KFLAF4P/result4.png?pub_secret=c7a8382f13)
+- [result5](https://files.slack.com/files-pri/T1J7SCHU7-F9HT8KR0R/result5.png?pub_secret=65b7ae8123)
 
 -----
 
