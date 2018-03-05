@@ -99,8 +99,14 @@
 # 5. Model Comparison
 ## 5.1 Recurrent ByteNets
 ![recurrent](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2LGY/rnn.png?pub_secret=a169c04994)
+- CNN 대신 RNN을 사용하여 Encoder-Decoder를 구성가능
+    - Decoder만 RNN으로 바꾸거나, Encoder와 Decoder모두 RNN구조로 바꿀 수 있음
 
 ## 5.2 Comparison of Properties
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9K93QGNA/result1.png?pub_secret=f0befa7f3d)
+- $$Net_{S}, Net_{T}$$ = Encoder, Decoder
+- $$RP$$ = resolution preserving
+- $$Path_{S}, Path_{T}$$ = Encoder, Decoder에서 input token과 output token의 최단거리
 
 -----
 
