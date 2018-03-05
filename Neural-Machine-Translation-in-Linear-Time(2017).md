@@ -66,14 +66,21 @@
     - source length $$\mid s \mid$$에 linear하게 representation의 길이 $$\widehat{t}$$를 설정
     - input sequence의 길이가 달라짐에 따라, source representation의 길이도 조절
     - 즉, 정보량에 비례하여 representation 길이를 설정하게 해주기 때문에, 다양한 길이에 대처가 가능
+    - Decoder에서는 EOS가 나올 때 까지 generating
+    - 만약 $$t$$가 $$\widehat{t}$$보다 길이가 길 경우, 그 부분과 상응하는 representation은 zero vector로 생성되고, 이전 target의 정보만 사용하여 generating
     - 논문에서는 English보다 German이 평균적으로 1.2배 길기 때문에 $$a$$=1.2, $$b$$=0 사용 
 
 
 ## 4.3 Input Embedding Tensor
+- target sequence $$t$$ = $$t_{0}, \cdots, t_{n}$$개의   
 
 ## 4.4 Masked One-dimensional Convolutions
+- decoding과정에서 미래의 정보는 가리고 convolution을 하는 것
+    - 이미 generating된 것이 무엇인지 파악하고 다음 token을 만들어야하므로 Masked-CNN 사용
 
 ## 4.5 Dilation
+![dilation](https://files.slack.com/files-pri/T1J7SCHU7-F9JA00PEF/di.png?pub_secret=613b51ef2a)
+- 바로 인접한 input에 filter를 적용하는 것이 아니라, 일정한 간격으로 건너뛰며 filter를 적용하는 것
 
 ## 4.6 Residual Blocks
 ![residual](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z98A1/res.png?pub_secret=8f47f54f49)
@@ -104,4 +111,5 @@ byteNet은 linear한 시간내에 연산을 할 수 있으며, memorization이 �
 # 9. Reference
 - [https://arxiv.org/abs/1610.10099](https://arxiv.org/abs/1610.10099)
 - [https://kakalabblog.wordpress.com/2017/07/11/bytenet-neural-machine-translation-in-linear-time/](https://kakalabblog.wordpress.com/2017/07/11/bytenet-neural-machine-translation-in-linear-time/)
+- [http://iamyoonkim.tistory.com/18](http://iamyoonkim.tistory.com/18)
 - Ybigta deepNLP-study
