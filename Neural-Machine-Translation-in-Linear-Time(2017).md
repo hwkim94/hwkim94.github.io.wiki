@@ -47,9 +47,20 @@
 # 4. ByteNet
 ## 4.1 Encoder-Decoder Stacking
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2E56/model.png?pub_secret=02aa10b9fe)
+- Encoder 위에 바로 Decoder가 있는 형태
+- source sequence가 fixed size representation으로 표현되지 않음
+    - 각 input sequence를 구성하는 각 element의 encoding결과가 바로 Decoder로 반영되어 target을 출력  
+    - 이전의 Encoder-Decoder에서는 input sequence를 모두 입력받은 후, fixed size vector로 표현되어 Decoder에 반영
+- Encoder : 1-D convolutional layer, dilation
+- Decoder : masked 1-D convolution layer, dilation
 
 ## 4.2 Dynamic Unfolding
 ![dynamic](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z8ZDK/du.png?pub_secret=672271f4fc)
+- Dynamic Unfolding 을 사용하여 input과 target의 길이가 다를 경우, resolution을 보존하면서도 효과적으로 정보를 전달
+- Encoder위에 Decoder를 바로 쌓을 경우, input과 target의 길이가 다르면 encoding결과가 제대로 반영 안될 수도 있음
+- Dynamicsource$$\widehat{t}$$의
+- $$\widehat{t}$$ = $$a \mid s \mid + b$$
+
 
 ## 4.3 Input Embedding Tensor
 
