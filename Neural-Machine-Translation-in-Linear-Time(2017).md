@@ -1,4 +1,4 @@
-# 1. Abstract
+## 1. Abstract
 - 1-D CNN
     - 병렬처리가 가능해짐
 - Encoder위에 Decoder가 올려져있는 형태 
@@ -12,7 +12,7 @@
 
 -----
 
-# 2. Introduction
+## 2. Introduction
 - 이전 NLP모델들은 input sequence가 길어지면 시간이 super linear하게 증가한다는 단점이 있다.
 - Mechanism
     - Encoder위에 Decoder를 쌓는 방식
@@ -26,12 +26,12 @@
 
 -----
 
-# 3. Neural Translation Model
+## 3. Neural Translation Model
 - distribution $$p(t \mid s)$$ = $$\prod_{i=0}^{N} p(t_{i} \mid t_{1}, \cdots , t_{i-1}, s)$$을 예측
 - distribution은 $$s$$가 주어졌을 때, $$t$$로 번역할 확률을 의미
 - $$p(t_{i} \mid t_{1}, \cdots , t_{i-1}, s)$$는 long-term dependency를 포함
 
-## 3.1 Desiderata(필요조건)
+# 3.1 Desiderata(필요조건)
 - 연산시간이 input/target sequence에 대하여 linear해야함
     - 병렬처리로 시간을 단축할 수 있다.
 - source representation의 size가 source sequence에 linear해야함
@@ -44,17 +44,27 @@
 
 -----
 
-# 4. ByteNet
-## 4.1 Encoder-Decoder Stacking
+## 4. ByteNet
+# 4.1 Encoder-Decoder Stacking
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2E56/model.png?pub_secret=02aa10b9fe)
 - Encoder 위에 바로 Decoder가 있는 형태
 - source sequence가 fixed size representation으로 표현되지 않음
     - 각 input sequence를 구성하는 각 element의 encoding결과가 바로 Decoder로 반영되어 target을 출력  
     - 이전의 Encoder-Decoder에서는 input sequence를 모두 입력받은 후, fixed size vector로 표현되어 Decoder에 반영
-- Encoder : 1-D convolutional layer, dilation
-- Decoder : masked 1-D convolution layer, dilation
 
-## 4.2 Dynamic Unfolding
+- Encoder 
+    - 1-D convolutional layer, dilation
+    - ex) 위의 그림에서는 $$1 \times 3$$ filter 적용, 1-st layer이후부터는 dilation 적용
+    - ex) 1st-layer의 경우, $$s_{1,i}$$ = $$s_{i-1} \ast w_{1,1} + s_{i} \ast w_{1,2} + s_{i+1} \ast w_{1,3}$$의 형식
+    - ex) 2nd-layer의 경우, $$s_{2,i}$$ = $$s_{1,i-2} \ast w_{2,1} + s_{1,i} \ast w_{2,2} + s_{1,i+2} \ast w_{2,3}$$의 형식
+    - ex) 3rd-layer의 경우, $$s_{3,i}$$ = $$s_{2,i-4} \ast w_{3,1} + s_{2,i} \ast w_{3,2} + s_{1,i+4} \ast w_{3,3}$$의 형식
+    - ex) $$s_{l,i}$$ = l-layer에서의 i번째 token, $$w_{l,j}$$ = l-layer에서의 j번째 weight
+- Decoder
+    - masked 1-D convolution layer, dilation
+    - Encoder와는 다르게 convolution을 할때에는 뒤의 토큰을 반영하지 않음
+    - 즉, $$i$$-th token을 convolution할 때는 $$i$$-th token 이전의 element들로만 convolution
+
+# 4.2 Dynamic Unfolding
 ![dynamic](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z8ZDK/du.png?pub_secret=672271f4fc)
 - Desiderata
     - 대부분의 경우 target sequence size $$\mid t \mid$$보다 길어야함
@@ -71,22 +81,23 @@
     - 논문에서는 English보다 German이 평균적으로 1.2배 길기 때문에 $$a$$=1.2, $$b$$=0 사용 
 
 
-## 4.3 Input Embedding Tensor
-- Autoregressive하므로 이전 단계의 token을 다음 단계 token에 넣어줌
+# 4.3 Input Embedding Tensor
+- Autoregressive하므로 이전 학습의 token을 다음 학습의 input으로 넣어줌
 - target sequence $$t$$ = $$t_{0}, \cdots, t_{n}$$개 중에서 $$t_{0}, \cdots, t_{n-1}$$을 look-up table을 통해서 embedding
 - $$t_{1}, \cdots, t_{n}$$이 prediction의 target
-- embedding 결과를 concatenate하여 $$n \times 2d$$ tensor로 만든다.
+- Encoder의 결과와 이전 target token의 embedding 결과를 concatenate하여 $$n \times 2d$$ tensor로 만든다.
 
 
-## 4.4 Masked One-dimensional Convolutions
+# 4.4 Masked One-dimensional Convolutions
 - decoding과정에서 미래의 정보는 가리고 convolution을 하는 것
     - 이미 generating된 것이 무엇인지 파악하고 다음 token을 만들어야하므로 Masked-CNN 사용
 
-## 4.5 Dilation
+# 4.5 Dilation
 ![dilation](https://files.slack.com/files-pri/T1J7SCHU7-F9JA00PEF/di.png?pub_secret=613b51ef2a)
 - 바로 인접한 input에 filter를 적용하는 것이 아니라, 일정한 간격으로 건너뛰며 filter를 적용하는 것
+- receptive field가 증가, 즉, 데이터를 넓게 반영할 수 있음
 
-## 4.6 Residual Blocks
+# 4.6 Residual Blocks
 ![residual](https://files.slack.com/files-pri/T1J7SCHU7-F9J9Z98A1/res.png?pub_secret=8f47f54f49)
 - 1x1 convolution 사용
 - batch normalization 사용
@@ -96,13 +107,13 @@
 
 -----
 
-# 5. Model Comparison
-## 5.1 Recurrent ByteNets
+## 5. Model Comparison
+# 5.1 Recurrent ByteNets
 ![recurrent](https://files.slack.com/files-pri/T1J7SCHU7-F9HGM2LGY/rnn.png?pub_secret=a169c04994)
 - CNN 대신 RNN을 사용하여 Encoder-Decoder를 구성가능
     - Decoder만 RNN으로 바꾸거나, Encoder와 Decoder모두 RNN구조로 바꿀 수 있음
 
-## 5.2 Comparison of Properties
+# 5.2 Comparison of Properties
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9K93QGNA/result1.png?pub_secret=f0befa7f3d)
 - $$Net_{S}, Net_{T}$$ = Encoder, Decoder
 - $$RP$$ = resolution preserving
@@ -110,25 +121,25 @@
 
 -----
 
-# 6. Character Prediction
+## 6. Character Prediction
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9JE37N90/result2.png?pub_secret=7a4f7e216d)
 
 -----
 
-# 7. Character-Level Machine Translation
+## 7. Character-Level Machine Translation
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9JDCDA1J/result3.png?pub_secret=0d7329a3a2)
 
-## 7.1 Sample
+# 7.1 Sample
 ![result5](https://files.slack.com/files-pri/T1J7SCHU7-F9HT8KR0R/result5.png?pub_secret=65b7ae8123)
 
 -----
 
-# 8. Conclusion
+## 8. Conclusion
 byteNet은 linear한 시간내에 연산을 할 수 있으며, memorization이 필요없게 만들었으며, sequence내 token들의 signal propagation path를 짧게 만들었다.
 
 -----
 
-# 9. Reference
+## 9. Reference
 - [https://arxiv.org/abs/1610.10099](https://arxiv.org/abs/1610.10099)
 - [https://kakalabblog.wordpress.com/2017/07/11/bytenet-neural-machine-translation-in-linear-time/](https://kakalabblog.wordpress.com/2017/07/11/bytenet-neural-machine-translation-in-linear-time/)
 - [http://iamyoonkim.tistory.com/18](http://iamyoonkim.tistory.com/18)
