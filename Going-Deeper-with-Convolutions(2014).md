@@ -29,19 +29,25 @@ Inception 모듈의 목적은 더 깊은 network를 효율적으로 만드는 �
 -----
 
 # 5. Architectural Details
-![architecure]()
+![architecure](https://files.slack.com/files-pri/T1J7SCHU7-F9MUD8WE7/inception.png?pub_secret=a940b11d99)
 - CNN 기반
     - 모든 unit에 weight를 곱해주는 것이 아니라서 sparse하지만, 국지적으로는 dense한 구조를 사용
 
 -----
 
 # 6. GoogLeNet
-![]
-- global average pooling
-- auxiliary classifier
+![googlenet](https://files.slack.com/files-pri/T1J7SCHU7-F9MF2U1DF/model.png?pub_secret=8313e803d3)
+
+## 6.1 Parameter
+![param](https://files.slack.com/files-pri/T1J7SCHU7-F9MF0FWJV/parameter.png?pub_secret=aa21e6707a)
+## 6.2 Global average pooling
+## 6.3 Auxiliary classifier
+![aux](https://files.slack.com/files-pri/T1J7SCHU7-F9N1278H2/auxilary.png?pub_secret=67548afa3a)
+
 -----
 
 # 7. Training Methodology
+대회를 진행하는 중간중간에 hyperparameter를 계속 수정했기 때문에, 마지막에 사용된 hyperparameter가 최종결과를 만들었다고 할 수 없으므로 값을 어떻게 설정했는지 구체적으로 밝히지 않음
 
 -----
 
