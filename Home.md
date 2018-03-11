@@ -188,6 +188,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Depthwise-Separable-Convolutions-for-Neural-Machine-Translation(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1706.03059">paper</a></td>
   </tr>
+
+  <tr>
+    <td>26</td>
+    <td>Inception[1] DGoing Deeper with Convolutions(2014)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Going-Deeper-with-Convolutions(2014)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1409.4842">paper</a></td>
+  </tr>
 </table>
 
 
