@@ -29,11 +29,16 @@ Inception 모듈의 목적은 더 깊은 network를 효율적으로 만드는 �
 -----
 
 # 5. Architectural Details
+![architecure]()
+- CNN 기반
+    - 모든 unit에 weight를 곱해주는 것이 아니라서 sparse하지만, 국지적으로는 dense한 구조를 사용
 
 -----
 
 # 6. GoogLeNet
-
+![]
+- global average pooling
+- auxiliary classifier
 -----
 
 # 7. Training Methodology
@@ -41,14 +46,21 @@ Inception 모듈의 목적은 더 깊은 network를 효율적으로 만드는 �
 -----
 
 # 8. ILSVRC 2014 Classification Challenge Setup and Results
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9MC1E5BJ/result.png?pub_secret=7f335d4a68)
 
 -----
 
 # 9. ILSVRC 2014 Detection Challenge Setup and Results
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9N1WBG02/result22.png?pub_secret=7b3bc1518a)
 
 -----
 
 # 10. Conclusions
+*"moving to sparser architectures is feasible and useful"*
+
+-----
+
+# 11. Reference
 - [https://arxiv.org/abs/1409.4842](https://arxiv.org/abs/1409.4842)
 - [https://norman3.github.io/papers/docs/google_inception](https://norman3.github.io/papers/docs/google_inception)
 - [https://laonple.blog.me/220686328027](https://laonple.blog.me/220686328027)
