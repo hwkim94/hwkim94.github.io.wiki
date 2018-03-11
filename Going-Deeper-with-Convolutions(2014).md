@@ -30,8 +30,20 @@ Inception 모듈의 목적은 더 깊은 network를 효율적으로 만드는 �
 
 # 5. Architectural Details
 ![architecure](https://files.slack.com/files-pri/T1J7SCHU7-F9MUD8WE7/inception.png?pub_secret=a940b11d99)
-- CNN 기반
+- CNN
     - 모든 unit에 weight를 곱해주는 것이 아니라서 sparse하지만, 국지적으로는 dense한 구조를 사용
+- size of filter
+    - filter의 크기가 너무커지면, 여러 정보가 한 곳으로 다 모이기 때문에 특징을 잘 잡아낼 수 없음
+    - 이미지의 크기가 빠르게 줄어들게 됨
+    - 따라서 1x1, 3x3, 5x5 convolution만 사용
+- 1x1 convolution
+    - 연산량을 효과적으로 줄이기 위하여 사용
+    - 1x1 convolution을 하게 되면 같은 filter의 결과로 나타내져 있는 height, width에 펼쳐진 정보(주변 정보)는 고려하지 않고, 한 지점에 대한 여러 filter들의 정보만(feature-map)을 고려하게 됨
+    - 따라서 차원을 줄이면서 그 정보들을 통합하는 역할을 함
+    - ex) 이미지의 경우 한 픽셀에 RGB형태로 세가지 feature-map이 있는데, 1x1 convolution을 통해 한 개 혹은 두 개의 feature-map으로 줄여줌    
+
+- Activation
+    - ReLU
 
 -----
 
@@ -40,9 +52,25 @@ Inception 모듈의 목적은 더 깊은 network를 효율적으로 만드는 �
 
 ## 6.1 Parameter
 ![param](https://files.slack.com/files-pri/T1J7SCHU7-F9MF0FWJV/parameter.png?pub_secret=aa21e6707a)
-## 6.2 Global average pooling
+- 모든 3x3, 5x5 convolution 이전에 1x1 convolution을 해줘서 dimension을 줄임
+- 5x5 convolution이 3x3 convolution보다 훨씩 적음
+    - 5x5 convolution의 연산량이 많기 때문에 이를 줄여주기 위해서 적게 사용
+    - 이미지의 크기가 크지 않으므로, 3x3 convolution이 더 세밀한 정보를 많이 파악할 수 있어서 유리
+
+## 6.2 Average pooling
+- parameter의 수를 효과적으로 줄이기 위해 사용
+    - **마지막 Fully-connected는 많은 비중의 parameter를 차지하기 때문에 연산량도 많고, overfitting의 위험성도 존재**
+- 이미 vector들이 본래의 data에 대한 충분한 정보(feature)를 가지고 있기 때문에, average pooling을 사용해도 정보의 손실 없이 vector를 구성할 수 있음
+- 최종단에서 Fully-connected 이전에 사용
+
 ## 6.3 Auxiliary classifier
 ![aux](https://files.slack.com/files-pri/T1J7SCHU7-F9N1278H2/auxilary.png?pub_secret=67548afa3a)
+- vanishing gradient를 해결하기 위하여 존재
+- 망이 깊어질수록, input layer쪽에는 gradient가 전달되지 않으므로, 중간중간에 classifier를 설치하여 gradient를 갱신
+    - **학습과정에서 propagation될때, 최종적인 gradient가 해당 layer를 지나면서 이곳의 gradient가 더해짐**
+    - 하지만, 제일 중요한 것은 최종의 결과이므로, 0.3을 곱해서 사용
+- regularization효과도 있음
+- 학습이 끝나면 제거
 
 -----
 
