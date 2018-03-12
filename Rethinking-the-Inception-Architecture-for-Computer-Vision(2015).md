@@ -1,5 +1,6 @@
 # 1. Abstract
-**convolution을 factorizing(분해)하여 더 효율적인 Network를 구성**
+- **convolution을 factorizing(분해)하여 더 효율적인 Network를 구성**
+- Inception 모듈을 개선하여 Inception-v2, Inception-v3 제시
 
 -----
 
