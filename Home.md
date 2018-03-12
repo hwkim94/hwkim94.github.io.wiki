@@ -195,6 +195,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Going-Deeper-with-Convolutions(2014)">review</a></td>
     <td><a href="https://arxiv.org/abs/1409.4842">paper</a></td>
   </tr>
+
+  <tr>
+    <td>27</td>
+    <td>Inception[2] Rethinking the Inception Architecture for Computer Vision(2015)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Rethinking-the-Inception-Architecture-for-Computer-Vision(2015)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1512.00567">paper</a></td>
+  </tr>
 </table>
 
 
