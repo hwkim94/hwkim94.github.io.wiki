@@ -38,7 +38,7 @@
     - 더 빠른 학습이 가능
     - 절약된 컴퓨터 자원은 모델의 성능을 더 높이는 것에 사용 될 수 있음
 
-# 4.1 Factorization into smaller convolutions
+## 4.1 Factorization into smaller convolutions
 ![5x5](https://files.slack.com/files-pri/T1J7SCHU7-F9NEWEP50/model.png?pub_secret=6f41126c70)
 - 5x5, 7x7 convolution은 computation의 관점에서 expensive하지만, layer의 feature를 쉽게 찾아낼 수 있다는 장점이 있음
     - filter의 size를 무작정 줄이게 된다면 연산량은 줄어들지만, 정보의 expressiveness(표현성)을 잃게 됨
@@ -48,17 +48,17 @@
     - ex) 5x5 convolution의 연산량 = 25
     - ex) consecutive 3x3 convolution의 연산량 = 9+9 = 18
 
-# 4.2 Spatial Factorization into Asymmetric Convolutions
+## 4.2 Spatial Factorization into Asymmetric Convolutions
 ![model2](https://files.slack.com/files-pri/T1J7SCHU7-F9MUCS7FB/model2.png?pub_secret=a3380adfaf)
 - **nxn convolution은 1xn, nx1 convolution으로 표현가능**
     - n=7일 때가 가장 성능이 좋았음
     - ex) 3x3 convolution은 1x3, 3x1 convolution으로 표현
 
-# 4.3 Result of Factorization
-## 4.3.1 Result of Factorization
+## 4.3 Result of Factorization
+### 4.3.1 Result of Factorization
 ![i1](https://files.slack.com/files-pri/T1J7SCHU7-F9NF53MNG/inin.png?pub_secret=5b142f90f7)
 
-## 4.3.2 Result of Asymmetric Convolutions
+### 4.3.2 Result of Asymmetric Convolutions
 ![i2](https://files.slack.com/files-pri/T1J7SCHU7-F9NFZ0S5Q/ininin.png?pub_secret=6a013e05f2)
 
 -----
