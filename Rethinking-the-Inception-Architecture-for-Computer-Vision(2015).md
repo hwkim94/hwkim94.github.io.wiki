@@ -104,7 +104,17 @@
 
 -----
 
-# 9. Training Methodology
+# 9. Inception-v3
+- 구조는 Inception-v2와 같음
+- 여러가지의 Inception-v2 실험 중, 성능이 좋은 것을 Inception-v3라고 지칭
+    - RMSProp
+    - Label Smoothing
+    - 7x7 convolution Factorization
+    - BN-auxiliary
+
+-----
+
+# 10. Training Methodology
 - 100 epoch
 - batch size 32
 - RMSProp
@@ -112,22 +122,25 @@
 
 -----
 
-# 10. Performance on Lower Resolution Input
+# 11. Performance on Lower Resolution Input
+![rsln](https://files.slack.com/files-pri/T1J7SCHU7-F9NG8TDSQ/a.png?pub_secret=4089a13014)
+- receptive field, 즉, resolution에 상관없이 Network의 computation cost가 비슷하다면 비슷한 결과를 가져옴
+- 따라서, resolution에 따라서 Network의 size를 줄이게 되면 성능이 안좋아짐
 
 -----
 
-# 11. Experimental Results and Comparisons
+# 12. Experimental Results and Comparisons
 ![result](https://files.slack.com/files-pri/T1J7SCHU7-F9NLAPSMT/result.png?pub_secret=6fac087c46)
 
 -----
 
-# 12. Conclusions
+# 13. Conclusions
 - *Factorizing convolutions and aggressive dimension reductions inside neural network can result in networks with relatively low computational cost while maintaining high quality*
 - * The combinationof lower parameter count and additional regularization with batch-normalized auxiliary classifiers and label-smoothing allows for training high quality networks on relatively modest sized training sets*
 
 -----
 
-# 13. Reference
+# 14. Reference
 - [https://arxiv.org/abs/1512.00567](https://arxiv.org/abs/1512.00567)
 - [https://norman3.github.io/papers/docs/google_inception](https://norman3.github.io/papers/docs/google_inception)
 - [https://laonple.blog.me/220686328027](https://laonple.blog.me/220686328027)
