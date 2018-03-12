@@ -105,6 +105,10 @@
 -----
 
 # 9. Training Methodology
+- 100 epoch
+- batch size 32
+- RMSProp
+- learning rate 0.045
 
 -----
 
@@ -117,6 +121,8 @@
 -----
 
 # 12. Conclusions
+- *Factorizing convolutions and aggressive dimension reductions inside neural network can result in networks with relatively low computational cost while maintaining high quality*
+- * The combinationof lower parameter count and additional regularization with batch-normalized auxiliary classifiers and label-smoothing allows for training high quality networks on relatively modest sized training sets*
 
 -----
 
