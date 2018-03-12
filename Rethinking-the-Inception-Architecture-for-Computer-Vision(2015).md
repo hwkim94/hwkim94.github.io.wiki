@@ -22,7 +22,7 @@
     - 뿐만 아니라, 학습도 빠르게 해주는 효과가 있다.
 
 3. Spatial aggregation can be done over lower dimensional embeddings without much or any loss in representational power.
-    - embedding을 공간에 표현하는 것은 정보의 손실 없이도낮은 차원의 embedding으로도 가능하다.
+    - 한 embedding을 낮은 차원의 embedding으로도 공간적 통합을 하는 것은 정보의 손실이 거의 없다.
     - 차원을 축소하더라도, 인접한 unit과의 상관관계는 소실되지 않음. 즉, 정보전달에 큰 영향이 없음
     - 차원의 감소는 학습을 빠르게 한다.
 
@@ -32,7 +32,15 @@
 -----
 
 # 4. Factorizing Convolutions with Large Filter Size
+- GoogLeNet의 좋은 결과는 dimension reduction의 영향이 크다.
+    - 3x3, 5x5 convolution 이전에 1x1 convolution을 통한 dimension reduction
+- parameter의 수를 줄여 computational cost를 줄임
+    - 더 빠른 학습이 가능
+    - 절약된 컴퓨터 자원은 모델의 성능을 더 높이는 것에 사용 될 수 있음
+
 # 4.1 Factorization into smaller convolutions
+
+
 # 4.2 Spatial Factorization into Asymmetric Convolutions
 
 -----
