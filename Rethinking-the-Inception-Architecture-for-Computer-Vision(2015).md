@@ -101,6 +101,9 @@
 -----
 
 # 8. Model Regularization via Label Smoothing
+- target을 one-hot encoding을 하지않고, 1이 아닌 곳에 noise $$\epsilon$$를 추가해줘서 regularization
+    - target = $$(\epsilon, \epsilon, \cdots , 1 - (n-1)\epsilon, \cdots , \epsilon)$$
+    - loss값이 극단적으로 커지지 않도록 해주는 역할 
 
 -----
 
