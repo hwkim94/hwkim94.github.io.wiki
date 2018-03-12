@@ -39,17 +39,49 @@
     - 절약된 컴퓨터 자원은 모델의 성능을 더 높이는 것에 사용 될 수 있음
 
 # 4.1 Factorization into smaller convolutions
-
+![5x5](https://files.slack.com/files-pri/T1J7SCHU7-F9NEWEP50/model.png?pub_secret=6f41126c70)
+- 5x5, 7x7 convolution은 computation의 관점에서 expensive하지만, layer의 feature를 쉽게 찾아낼 수 있다는 장점이 있음
+    - filter의 size를 무작정 줄이게 된다면 연산량은 줄어들지만, 정보의 expressiveness(표현성)을 잃게 됨
+- **크기가 큰 convolution은 작은 형태의 convolution 여러 개로 나눌 수 있음(factorization)**
+    - 정보의 표현성은 같은데, 연산량이 줄어들게 되므로 효율적
+    - ex) 5x5 convolution은 2개의 연속된 3x3 convolution으로 나타낼 수 있음 
+    - ex) 5x5 convolution의 연산량 = 25
+    - ex) consecutive 3x3 convolution의 연산량 = 9+9 = 18
 
 # 4.2 Spatial Factorization into Asymmetric Convolutions
+![model2](https://files.slack.com/files-pri/T1J7SCHU7-F9MUCS7FB/model2.png?pub_secret=a3380adfaf)
+- **nxn convolution은 1xn, nx1 convolution으로 표현가능**
+    - n=7일 때가 가장 성능이 좋았음
+    - ex) 3x3 convolution은 1x3, 3x1 convolution으로 표현
+
+# 4.3 Result of Factorization
+## 4.3.1 Result of Factorization
+![i1](https://files.slack.com/files-pri/T1J7SCHU7-F9NF53MNG/inin.png?pub_secret=5b142f90f7)
+
+## 4.3.2 Result of Asymmetric Convolutions
+![i2](https://files.slack.com/files-pri/T1J7SCHU7-F9NFZ0S5Q/ininin.png?pub_secret=6a013e05f2)
 
 -----
 
 # 5. Utility of Auxiliary Classifiers
+![ac](https://files.slack.com/files-pri/T1J7SCHU7-F9MS44DMW/clas.png?pub_secret=926678c8c7)
+- 실험 결과, 제일 하단의 Auxiliary Classifier는 학습에 영향을 주지 않는다는 것을 발견하였기 때문에 모델에서 제거
+- Auxiliary Classifiers는 regularization 역할을 수행
 
 -----
 
 # 6. Efficient Grid Size Reduction
+![grid](https://files.slack.com/files-pri/T1J7SCHU7-F9NKM99BP/grid.png?pub_secret=5b3fe42e31)
+- 일반적으로 CNN에서는 Grid size를 줄이기 위하여 pooling을 사용
+- Pooling을 Inception보다 먼저 할 경우
+    - pooling을 통해 width와 height가 줄었다가, Inception을 통해 depth가 늘어나므로 bottleneck 형성
+- Inception을 Pooling보다 먼저 할 경우
+    - grid를 줄이지 않은 채 연산을 하므로, 연산량이 많아지게 됨
+- 따라서, Inception과 Pooling을 병렬적으로 연산한 후 concatenate
+    - 차원의 수를 맞춰줘야 하므로 Inception에서 stride=2 convolution 사용
+
+## 6.1 Result of Grid Size Reduction
+![rgird](https://files.slack.com/files-pri/T1J7SCHU7-F9MS7BQM6/rgrid.png?pub_secret=04ede128f6)
 
 -----
 
