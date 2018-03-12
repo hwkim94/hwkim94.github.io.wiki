@@ -87,6 +87,16 @@
 -----
 
 # 7. Inception-v2
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F9NGCMVH8/inceptionv2-ar.png?pub_secret=f760132107)
+![param](https://files.slack.com/files-pri/T1J7SCHU7-F9MVBJZA5/inceptionv2.png?pub_secret=4f2b9b1a80)
+
+## 7.1 Paramters
+![param](https://files.slack.com/files-pri/T1J7SCHU7-F9MVBJZA5/inceptionv2.png?pub_secret=4f2b9b1a80)
+- 7x7 convolution을 3x3 convolution으로 factorization
+
+## 7.2 Inception module
+![archi](https://files.slack.com/files-pri/T1J7SCHU7-F9PJ15SVD/modules.png?pub_secret=cad160e68e)
+- 3종류의 Inception module 사용
 
 -----
 
