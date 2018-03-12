@@ -103,6 +103,13 @@
 # 8. Model Regularization via Label Smoothing
 - target을 one-hot encoding을 하지않고, 1이 아닌 곳에 noise $$\epsilon$$를 추가해줘서 regularization
     - target = $$(\epsilon, \epsilon, \cdots , 1 - (n-1)\epsilon, \cdots , \epsilon)$$
+    - loss $$H(q',p)$$ = $$( 1-\epsilon )H(q,p) + \epsilon H(u,p)$$ 
+    - $$q'(k)$$=$$( 1-\epsilon )q(k) + \epsilon u(k)$$
+    - $$u(k)$$ = 고정된 k의 확률분포 = noise 역할 = uniform 1/K
+    - $$p$$=logit, $$k$$ = target vector의 k-th element
+    - one-hot encoding의 경우 0 혹은 1 밖에 없으므로, 정답이 틀릴 경우 penalty가 아주 크게 됨
+    - 즉, q는 x가 input으로 주어졌을 때 결과의 확률분포를 의미하는데, 이 값을 조금 줄여주고 모든 확률분포에 noise를 더해줘서 정답의 확률은 낮춰주고, 오답의 확률은 높혀줘 정답을 틀려도 penalty를 조금만 주도록 설계
+    - 확률분포의 그래프를 생각해보면, 전체적으로 $$1-\epsilon$$의 비율만큼 줄어들게 되는데, 높은 확률을 가질 수록 많이 줄어들게 된다. 즉, 확률분포의 그래프가 조금 평평해지게 된다.
     - loss값이 극단적으로 커지지 않도록 해주는 역할 
 
 -----
