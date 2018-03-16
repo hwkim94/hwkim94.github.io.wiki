@@ -22,16 +22,26 @@
 - 여태까지는 메모리 문제때문에 subnetwork로 분리되어 각각 학습되었음
     - 각 subnetwork의 연산량과 속도를 맞추기 각 layer에 위하여 filter수를 변경해줬어야 했음
 - Tensorflow 덕분에 모델을 따로 나누지 않고 학습 가능
-    - 따라서 같은 grid크기를 가지는 모듈로 이루어진 획일적인 모델 구성이 가능해짐
+    - 따라서 같은 grid크기를 가지는 module로 이루어진 획일적인 model 구성이 가능해짐
 
 ## 4.1 Residual Inception Blocks
+- resNet을 적용하며 기존의 Inception module을 간단하게 변형
+    - **모든 Inception block은 1x1 convolution으로 시작하여 연산량을 감소시킴**
+    - **마지막에 1x1 conolution을 통하여 depth를 늘려줌(Reduction을 통해 차원이 줄어들었기 때문)**
+- 마지막 layer를 제외하고는 Batch Normalization을 사용하지 않음
+    - BN은 많은 자원을 소모하므로 제거하고, 대신에 더 많은 Inception Block을 추가해줌
+
 ## 4.2 Scaling of the Residuals
+![scale](https://files.slack.com/files-pri/T1J7SCHU7-F9SB2TW87/scale.png?pub_secret=6184d6aba1)
+- filter의 수가 너무 많기 때문에 residual(잔차)들이 불안정해져 avg pooling 결과가 0으로 나오는 현상 발생
+    - residual을 0.1~0.3 수준으로 rescale을 해주면 안정적으로 학습이 가능
 
 -----
 
 # 5. Inception-v4
 ![v4](https://files.slack.com/files-pri/T1J7SCHU7-F9S7324MV/v4.png?pub_secret=c8f11f404a)
 - **Inception모듈에서는 차원의 변화가 없으며 Reduction모듈에서 차원이 줄어들게 됨**
+    - Reduction module은 pooling과 convolution은 병렬 연산의 concatenation
 - **stem부분의 architecture가 변화**
 
 ## 5.1 Stem
