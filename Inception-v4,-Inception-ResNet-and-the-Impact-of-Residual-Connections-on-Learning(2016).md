@@ -49,18 +49,40 @@
 
 ## 5.3 Reduction
 ![reduction](https://files.slack.com/files-pri/T1J7SCHU7-F9S7G3Q87/reduction.png?pub_secret=42241d29bf)
+- pooling과 convolution의 병렬 연산으로 차원을 감소
 
 -----
-
-
-
-
 
 # 6. Inception-resNet
 - Inception-v3 + resNet = Inception-resNet-v1
 - Inception-v4 + resNet = Inception-resNet-v2
+- Inception 모듈에 resNet을 적용한 것
 
+## 6.1 Inception-resNet-v1
+![rv1](https://files.slack.com/files-pri/T1J7SCHU7-F9R7Q12F6/rv1.png?pub_secret=5f7e3f2779)
 
+### 6.1.1 Stem
+![rv1stem](https://files.slack.com/files-pri/T1J7SCHU7-F9R5PBPPV/rv1stem.png?pub_secret=c03866034f)
+- 기존의 Stem을 아주 조금 변형
+    - 7x7 convolution의 분해
+
+### 6.1.2 Inception-resNet-v1 module
+![rv1m](https://files.slack.com/files-pri/T1J7SCHU7-F9S422C4W/rv1a.png?pub_secret=76de3238d6)
+- resNet처럼 shortcut path가 추가됨
+
+### 6.1.2 Reduction
+![rv1r](https://files.slack.com/files-pri/T1J7SCHU7-F9S421622/rv1ra.png?pub_secret=621c154a06)
+
+## 6.2 Inception-resNet-v2
+### 6.1.1 Stem
+- Inception-v4의 Stem을 사용
+
+### 6.1.2 Inception-resNet-v2 module
+![rv1m](https://files.slack.com/files-pri/T1J7SCHU7-F9S422C4W/rv1a.png?pub_secret=76de3238d6)
+- resNet처럼 shortcut path가 추가됨
+
+### 6.1.2 Reduction
+![rv1r](https://files.slack.com/files-pri/T1J7SCHU7-F9S421622/rv1ra.png?pub_secret=621c154a06)
 
 
 -----
