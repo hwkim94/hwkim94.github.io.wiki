@@ -202,6 +202,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Rethinking-the-Inception-Architecture-for-Computer-Vision(2015)">review</a></td>
     <td><a href="https://arxiv.org/abs/1512.00567">paper</a></td>
   </tr>
+
+  <tr>
+    <td>28</td>
+    <td>Inception[3] Inception v4, Inception ResNet and the Impact of Residual Connections on Learning(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Inception-v4,-Inception-ResNet-and-the-Impact-of-Residual-Connections-on-Learning(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1602.07261">paper</a></td>
+  </tr>
 </table>
 
 
