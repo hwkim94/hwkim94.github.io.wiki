@@ -56,34 +56,39 @@
 # 6. Inception-resNet
 - Inception-v3 + resNet = Inception-resNet-v1
 - Inception-v4 + resNet = Inception-resNet-v2
-- Inception 모듈에 resNet을 적용한 것
+- Inception module에 resNet을 적용
+- Reduction 적용
 
 ## 6.1 Inception-resNet-v1
 ![rv1](https://files.slack.com/files-pri/T1J7SCHU7-F9R7Q12F6/rv1.png?pub_secret=5f7e3f2779)
 
 ### 6.1.1 Stem
 ![rv1stem](https://files.slack.com/files-pri/T1J7SCHU7-F9R5PBPPV/rv1stem.png?pub_secret=c03866034f)
-- 기존의 Stem을 아주 조금 변형
+- 기존(Inception-v1 ~ Inception-v3)의 Stem을 아주 조금 변형
     - 7x7 convolution의 분해
 
 ### 6.1.2 Inception-resNet-v1 module
 ![rv1m](https://files.slack.com/files-pri/T1J7SCHU7-F9S422C4W/rv1a.png?pub_secret=76de3238d6)
+- Inception module이 조금 더 간단한 구조로 변형됨
 - resNet처럼 shortcut path가 추가됨
 
 ### 6.1.2 Reduction
 ![rv1r](https://files.slack.com/files-pri/T1J7SCHU7-F9S421622/rv1ra.png?pub_secret=621c154a06)
+- Inception-v3에는 없던 Reduction을 추가
+- Reduction-A는 Inception-v4와 동일하게 사용됨
 
 ## 6.2 Inception-resNet-v2
+- 전체적인 Architecture는 Inception-resNet-v1과 동일하며, 그 구성요소가 변형됨
+    - Stem의 변형
+    - Inception module의 변형
 ### 6.1.1 Stem
 - Inception-v4의 Stem을 사용
 
 ### 6.1.2 Inception-resNet-v2 module
-![rv1m](https://files.slack.com/files-pri/T1J7SCHU7-F9S422C4W/rv1a.png?pub_secret=76de3238d6)
-- resNet처럼 shortcut path가 추가됨
+- Inception-resNet-v1 module과 동일한 Architecture을 가졌고, filter의 수만 변경
 
 ### 6.1.2 Reduction
-![rv1r](https://files.slack.com/files-pri/T1J7SCHU7-F9S421622/rv1ra.png?pub_secret=621c154a06)
-
+- Inception-resNet-v1과 동일한 Reduction사용
 
 -----
 
