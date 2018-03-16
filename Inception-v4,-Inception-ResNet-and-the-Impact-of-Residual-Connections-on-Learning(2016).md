@@ -1,34 +1,82 @@
 # 1. Abstract
+- Inception은 비교적 적은 연산비용으로 좋은 성능을 발휘한다.
+- resNet을 사용하여 Inception의 학습속도를 증가시킬 수 있다.
 
 -----
 
 # 2. Introduction
+- resNet과 Inception을 통합하여 Inception-resNet 모델 제시
+- Inception모듈도 발전시켜 Inception-v4모델 제시
 
 -----
 
 # 3. Related Work
+![res](https://files.slack.com/files-pri/T1J7SCHU7-F9R5M8JR0/resnet.png?pub_secret=bff03f6bfa)
+- [resNet](https://hwkim94.github.io/deeplearning/cnn/resnet/paperreview/2018/02/10/resNet1.html)
+- [Inception-v3](https://hwkim94.github.io/deeplearning/cnn/inception/paperreview/2018/03/13/Inception2.html)
 
 -----
 
 # 4. Architectural Choices
 ## 4.1 Pure Inception blocks
-## 4.2 Residual Inception Blocks
-## 4.3 Scaling of the Residuals
+- 여태까지는 메모리 문제때문에 subnetwork로 분리되어 각각 학습되었음
+    - 각 subnetwork의 연산량과 속도를 맞추기 각 layer에 위하여 filter수를 변경해줬어야 했음
+- Tensorflow 덕분에 모델을 따로 나누지 않고 학습 가능
+    - 따라서 같은 grid크기를 가지는 모듈로 이루어진 획일적인 모델 구성이 가능해짐
+
+## 4.1 Residual Inception Blocks
+## 4.2 Scaling of the Residuals
 
 -----
 
-# 5. Training Methodology
+# 5. Inception-v4
+![v4](https://files.slack.com/files-pri/T1J7SCHU7-F9S7324MV/v4.png?pub_secret=c8f11f404a)
+- **Inception모듈에서는 차원의 변화가 없으며 Reduction모듈에서 차원이 줄어들게 됨**
+- **stem부분의 architecture가 변화**
+
+## 5.1 Stem
+![stem](https://files.slack.com/files-pri/T1J7SCHU7-F9S12M19C/stem.png?pub_secret=da59b82017)
+- 7x7 convoltion을 3개의 3x3 convolution으로 분해
+- 차원을 줄이기 위하여 pooling과 2-stride convolution을 병렬처리
+- 1x1 convolution을 통하여 차원을 줄여준 후 convolution
+- nxn convolution을 1xn, nx1 convolution으로 분해
+
+## 5.2 Inception-v4 module
+![module](https://files.slack.com/files-pri/T1J7SCHU7-F9S7G4UAK/v4-module.png?pub_secret=66ac11032e)
+- Inception module에서는 차원이 감소하지 않음, 즉 input과 output의 차원이 같음
+- Inception-v3와 거의 유사
+    - 8x8 grid module에서만 3x3 모듈이 분해가 됨
+
+## 5.3 Reduction
+![reduction](https://files.slack.com/files-pri/T1J7SCHU7-F9S7G3Q87/reduction.png?pub_secret=42241d29bf)
 
 -----
 
-# 6. Experimental Results
+
+
+
+
+# 6. Inception-resNet
+- Inception-v3 + resNet = Inception-resNet-v1
+- Inception-v4 + resNet = Inception-resNet-v2
+
+
+
 
 -----
 
-# 7. Conclusions
+# 7. Training Methodology
 
 -----
 
-# 8. Reference
+# 8. Experimental Results
+
+-----
+
+# 9. Conclusions
+
+-----
+
+# 10. Reference
 - [https://arxiv.org/abs/1602.07261](https://arxiv.org/abs/1602.07261)
 - [https://norman3.github.io/papers/docs/google_inception](https://norman3.github.io/papers/docs/google_inception)
