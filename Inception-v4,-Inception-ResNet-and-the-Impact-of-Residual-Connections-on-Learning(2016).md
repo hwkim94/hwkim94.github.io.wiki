@@ -77,10 +77,12 @@
 - Inception-v3에는 없던 Reduction을 추가
 - Reduction-A는 Inception-v4와 동일하게 사용됨
 
+
 ## 6.2 Inception-resNet-v2
 - 전체적인 Architecture는 Inception-resNet-v1과 동일하며, 그 구성요소가 변형됨
     - Stem의 변형
-    - Inception module의 변형
+    - Inception module의 filter수 변경
+
 ### 6.1.1 Stem
 - Inception-v4의 Stem을 사용
 
@@ -93,14 +95,19 @@
 -----
 
 # 7. Training Methodology
+- RMSProp
+- learning rate = 0.045
 
 -----
 
 # 8. Experimental Results
+![result](https://files.slack.com/files-pri/T1J7SCHU7-F9R99C22E/result1.png?pub_secret=88134df814)
+- 학습속도도 빠르며, 성능도 개선되었다.
 
 -----
 
 # 9. Conclusions
+**Inception에 resNet을 적용하여 학습속도를 단축시킬 수 있으며, 성능도 개선 되었다**
 
 -----
 
