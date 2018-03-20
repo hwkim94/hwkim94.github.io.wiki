@@ -84,9 +84,34 @@
     - user가 자율적으로 RAM에 저장하는 우선순위 등 strategy를 짤 수 있음
 
 ### 3.2.1 Example: Console Log Mining
+![example](https://files.slack.com/files-pri/T1J7SCHU7-F9SSLLR99/example.png?pub_secret=264e864687)
+- 만약 hdfs에서 발생한 error를 spark로 찾는 작업이라면, 위와 같은 과정을 통해서 찾을 수 있다.
+- persist()를 통해서 RDD를 memory에 올려두면, hdfs의 error를 찾는 작업뿐만 아니라, 다른 작업도 빠르게 실행할 수 있다.
+- collect()를 실행하기 전까지는 transformation연산이므로 lineage에 logging만 하고, collect()를 통한 action연산을 실행해야 실제로 RAM으로 data를 불러와서 작업을 수행함
+ 
 
 ## 3.3 Advantages of the RDD Model
+![advantage](https://files.slack.com/files-pri/T1J7SCHU7-F9TQT2LES/advantage.png?pub_secret=0efa30f3ea)
+- coarse-grained transformation
+- read-only
+    - fault-tolerant
+    - lineage를 통해 데이터를 복구
+    - data의 checkpoint를 일일히 확인하지 않아도 되므로 overhead가 발생하지 않음
+    - 문제가 생겼을 경우, 해당부분만 다른 nodes들에서 병렬연산하여 다시 연산할 수 있으므로 전체적인 프로그램을 다시 실행할 필요가 없음
+    - slow node(straggler)의 task를 copy하여 다른 node에서 처리가 가능하므로 어느정도 완화 가능. 즉, read-only이기 때문에 처리해야하는 RDD는 변하지 않아서 task를 그냥 copy해와도 다른 node에서 그대로 처리가 가능
+
+- 
+
 ## 3.4 Applications Not Suitable for RDDs
+- RDD는 dataset의 모든 element들에 같은 연산이 적용될 때 효율적
+    - lineage에 transformation 연산들을 저장해두면, 문제가 생겼을 때 모든 data를 logging하지 않아도 되므로 복구하기 쉬움
+- shared state에 asynchronous fine-grained update하는 작업에는 부적합
+    - 이러한 작업은 logging을 update하거나, data checkpointing하는 system에 더 적합
+    - 비동기적이므로 따로 처리할 수는 있지만, 계속 작업상태를 공유해야하므로 네트워크를 통해 정보가 이동하는 양이 많아지면 비효율적
+    - ex) web application, web crawler
+- data locality에 따라서 runtime이 schedule됨
+    - lineage를 통하여 planning이 가능
+- RAM이 부족하더라도 Disk에 저장되어 처리가 되므로 최소한 기존의 시스템들과 비슷한 성능을 가질 수 있음
 
 -----
 
@@ -138,4 +163,5 @@
 - [https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf](https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf)
 - [http://egloos.zum.com/kwon37xi/v/1419790](http://egloos.zum.com/kwon37xi/v/1419790)
 - [https://www.slideshare.net/yongho/rdd-paper-review?qid=4a433eb3-47fc-41bc-b750-a4b3f33c8100&v=&b=&from_search=1](https://www.slideshare.net/yongho/rdd-paper-review?qid=4a433eb3-47fc-41bc-b750-a4b3f33c8100&v=&b=&from_search=1)
+- [https://opentutorials.org/course/2136/11884](https://opentutorials.org/course/2136/11884)
 - Ybigta Data-Engineering Team
