@@ -29,7 +29,7 @@
     - 작업을 control하여 data placement(RDD를 통한 작업)을 최적화
     - Spark에 RDD를 구현
 
-1. fault tolerant
+## 2.1 fault tolerant
 - 기존의 fault-tolerant 방식은 저장소에 replicate하거나, 다른 컴퓨터에 data update를 logging하는 것
     - cluster network를 통해 많은 데이터가 이동해야하므로 비용이 비쌈
 - **lineage(계보)를 작성하여 해결**
