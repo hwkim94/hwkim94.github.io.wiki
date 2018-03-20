@@ -41,7 +41,48 @@
 
 # 3. RDD
 ## 3.1 RDD Abstraction
+- read-only
+    - 수정이 불가능
+    - 다른 RDD부터 만들거나, stable storage에서 불러와야 함
+
+- RDD는 항상 data를 materialize(구체화)할 필요 없음
+    - 'lineage'를 통하여 어떻게 RDD가 생성되는지에 대한 정보만 충분히 가지고 있으면 됨
+    - 문제가 생기면, lineage에 정보를 가져와 다시 RDD를 만들면 되기 때문 
+
+- **transformation**
+    - 다른 RDD를 변형하여, 새로운 RDD를 만드는 것
+    - **실제로 data를 만드는 것이 아니라 lineage에만 logging함**
+    - lineage에 logging하는 것은 pipeline을 만드는 과정
+    - map, filter, join 연산 등
+
+- user는 RDD를 통하여 persistence와 partitioning
+    - persistence : 재사용할 RDD를 지정하여 memory에 보관가능
+    - partitioning : 각 recode(data)의 key를 기준으로 partition하여 cluster로 분배할 수 있음
+    
 ## 3.2 Spark Programming Interface
+- Spark에서 RDD는 하나의 객체의 형태로 dataset을 표현
+    - transformation 연산은 이 객체의 method
+
+- 처음에는 stable storage에 있는 data에 transformation연산을 통해 RDD를 정의
+    - 이후부터는 RDD로부터 새로운 RDD를 만들어낼 수 있음
+
+- **action**
+    - lineage에 logging된 transformation연산들을 통하여 만들어진 RDD의 값을 반환하는 연산
+    - **즉, lineage에 쓰여있는 transformation 연산들을 실제로 실행하여 실제 data를 만들어내는 연산**
+    - **action연산이 발생하기 전까지의 RDD는 그저 lineage에 logging만 되어 있으므로 실제 데이터라고 할 수 없음**
+    - 따라서 action연산을 통하여 RDD를 실제로 사용할 수 있음
+    - count, collect, save 연산 등
+
+- **lazy execution**
+    - Spark는 transformation연산들을 통해 만들어진 RDD를 마지막 action을 통하여서 실제 값을 계산
+    - 즉, RDD를 연산하는 것을 미루다가 마지막에 한번에 연산하는 것이므로 lazy하다고 할 수 있음
+    - 하지만, 어떻게 만들어지는지 lineage를 통하여 계보가 그려졌으므로 'Execution plan'을 만들 수 있음
+    - 따라서 연산의 순서나 자원의 상황을 고려하여 효율적으로 작업을 재구성하거나 배치할 수 있음
+
+- 어떤 RDD를 재사용할지 설정해둬 효율적으로 데이터를 사용할 수 있음
+- 기본적으로 RDD는 RAM에 저장되지만, 용량이 부족하면 Disk로 보내짐
+    - user가 자율적으로 RAM에 저장하는 우선순위 등 strategy를 짤 수 있음
+
 ### 3.2.1 Example: Console Log Mining
 
 ## 3.3 Advantages of the RDD Model
