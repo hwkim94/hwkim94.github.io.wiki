@@ -4,13 +4,15 @@
     - **in-memory computation** 
     - **fault-tolerant**
 
-- in-memory computation
+1. in-memory computation
     - memory에서 iterative algorithm과 interactive data mining tool을 효율적으로 빠르게 처리
-- fault-tolerant
+2. fault-tolerant
     - coarse-grained transformation기반의 restricted form(read-only) 제공
     - *coarse-grained* : 어떠한 프로세스의 각 단계의 실행여부를 세세하게 파악하지 않고, '그냥' 작업을 진행시키는 것
     - *fine-grained* : 프로세스의 각 단계마다 실행여부와 다음 단계를 지시하는 것
     - ex) fine-grained : 한 개의 작업을 시키고, 끝났는지 확인하고, 끝났다면 다음 작업을 지시 
+
+-----
 
 # 2. Introduction
 - 기존 분산처리의 문제점
@@ -21,10 +23,78 @@
     - ex) iterative algorithm(machine learning), interactive data mining(같은 data의 subset을 계속 불러내는 것)
 
 - RDD
-    - 작업에 상관없이 data를 재사용(중간 결과들을 memory에 저장)
+    - 보다 많은 작업에서 data를 재사용(중간 결과들을 memory에 저장)
     - 병렬 연산
     - fault-tolerant
+    - 작업을 control하여 data placement(RDD를 통한 작업)을 최적화
+    - Spark에 RDD를 구현
 
-# Reference
+1. fault tolerant
+- 기존의 fault-tolerant 방식은 저장소에 replicate하거나, 다른 컴퓨터에 data update를 logging하는 것
+    - cluster network를 통해 많은 데이터가 이동해야하므로 비용이 비쌈
+- **lineage(계보)를 작성하여 해결**
+    - coarse-grained transformation
+    - 실제 data의 변화를 logging하는 것이 아니라, dataset에 적용되는 연산들을 logging하는 것
+    - 만약 RDD에 문제가 생겨도, 이 데이터가 어떻게 연산되어 생성됐는지 알 수 있다면 금방 다시 만들 수 있음 
+
+-----
+
+# 3. RDD
+## 3.1 RDD Abstraction
+## 3.2 Spark Programming Interface
+### 3.2.1 Example: Console Log Mining
+
+## 3.3 Advantages of the RDD Model
+## 3.4 Applications Not Suitable for RDDs
+
+-----
+
+# 4. Spark Programming Interface
+## 4.1 RDD Operations in Spark
+## 4.2 Example Applications
+### 4.2.1 Logistic Regression
+### 4.2.2 PageRank
+
+-----
+
+# 5. Representing RDDs
+
+-----
+
+# 6. Implementation
+## 6.1 Job Scheduling
+## 6.2 Interpreter Integration
+## 6.3 Memory Management
+## 6.4 Support for Checkpointing
+
+-----
+
+# 7. Evaluation
+## 7.1 Iterative Machine Learning Applications
+## 7.2 PageRank
+## 7.3 Fault Recovery
+## 7.4 Behavior with Insufficient Memory
+## 7.5 User Applications Built with Spark
+## 7.6 Interactive Data Mining
+
+-----
+
+# 8. Discussion
+## 8.1 Expressing Existing Programming Models
+## 8.2 Leveraging RDDs for Debugging
+
+-----
+
+# 9. Related Work
+
+-----
+
+# 10. Conclusion
+
+-----
+
+# 11. Reference
 - [https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf](https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf)
 - [http://egloos.zum.com/kwon37xi/v/1419790](http://egloos.zum.com/kwon37xi/v/1419790)
+- [https://www.slideshare.net/yongho/rdd-paper-review?qid=4a433eb3-47fc-41bc-b750-a4b3f33c8100&v=&b=&from_search=1](https://www.slideshare.net/yongho/rdd-paper-review?qid=4a433eb3-47fc-41bc-b750-a4b3f33c8100&v=&b=&from_search=1)
+- Ybigta Data-Engineering Team
