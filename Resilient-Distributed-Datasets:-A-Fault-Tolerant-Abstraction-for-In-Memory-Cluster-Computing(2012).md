@@ -16,7 +16,7 @@
 - 기존 분산처리의 문제점
     - 많은 framework들이 cluster의 자원을 사용하게 해주지만, memory를 사용하지는 않음
     - 중간 과정에 놓여있는 data를 'reuse'할 때 비효율적 
-    - 왜냐하면, 모든 실행결과를 external stable storage에 저장하므로 많은 CPU시간을 소모
+    - 왜냐하면, 모든 실행결과를 external stable storage에 저장하므로 data replication, disk I/O, 직렬화 등 작업으로 많은 CPU시간을 소모
     - 이 문제를 해결하기 위한 다양한 framework가 있었지만, 특정 작업(loop of MapReduce)에 대해서만 memory를 사용
     - ex) iterative algorithm(machine learning), interactive data mining(같은 data의 subset을 계속 불러내는 것)
 
