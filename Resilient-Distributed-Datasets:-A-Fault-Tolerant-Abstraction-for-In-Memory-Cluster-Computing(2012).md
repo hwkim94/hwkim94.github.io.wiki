@@ -53,10 +53,10 @@
     - 다른 RDD를 변형하여, 새로운 RDD를 만드는 것
     - **실제로 data를 만드는 것이 아니라 lineage에만 logging함**
     - lineage에 logging하는 것은 pipeline을 만드는 과정
-    - map, filter, join 연산 등
+    - map(), filter(), join() 연산 등
 
 - user는 RDD를 통하여 persistence와 partitioning
-    - persistence : 재사용할 RDD를 지정하여 memory에 보관가능
+    - persistence : 재사용할 RDD를 지정하여 memory에 보관가능, persist() 사용
     - partitioning : 각 recode(data)의 key를 기준으로 partition하여 cluster로 분배할 수 있음
     
 ## 3.2 Spark Programming Interface
@@ -71,7 +71,7 @@
     - **즉, lineage에 쓰여있는 transformation 연산들을 실제로 실행하여 실제 data를 만들어내는 연산**
     - **action연산이 발생하기 전까지의 RDD는 그저 lineage에 logging만 되어 있으므로 실제 데이터라고 할 수 없음**
     - 따라서 action연산을 통하여 RDD를 실제로 사용할 수 있음
-    - count, collect, save 연산 등
+    - count(), collect(), save() 연산 등
 
 - **lazy execution**
     - Spark는 transformation연산들을 통해 만들어진 RDD를 마지막 action을 통하여서 실제 값을 계산
@@ -86,7 +86,7 @@
 ### 3.2.1 Example: Console Log Mining
 ![example](https://files.slack.com/files-pri/T1J7SCHU7-F9SSLLR99/example.png?pub_secret=264e864687)
 - 만약 hdfs에서 발생한 error를 spark로 찾는 작업이라면, 위와 같은 과정을 통해서 찾을 수 있다.
-- persist()를 통해서 RDD를 memory에 올려두면, hdfs의 error를 찾는 작업뿐만 아니라, 다른 작업도 빠르게 실행할 수 있다.
+- persist()를 통해서 RDD를 memory에 계속 올려두면, hdfs의 error를 찾는 작업뿐만 아니라, 다른 작업도 빠르게 실행할 수 있다.
 - collect()를 실행하기 전까지는 transformation연산이므로 lineage에 logging만 하고, collect()를 통한 action연산을 실행해야 실제로 RAM으로 data를 불러와서 작업을 수행함
  
 
