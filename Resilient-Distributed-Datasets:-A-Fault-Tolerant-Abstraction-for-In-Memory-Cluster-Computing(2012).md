@@ -100,7 +100,9 @@
     - 문제가 생겼을 경우, 해당부분만 다른 nodes들에서 병렬연산하여 다시 연산할 수 있으므로 전체적인 프로그램을 다시 실행할 필요가 없음
     - slow node(straggler)의 task를 copy하여 다른 node에서 처리가 가능하므로 어느정도 완화 가능. 즉, read-only이기 때문에 처리해야하는 RDD는 변하지 않아서 task를 그냥 copy해와도 다른 node에서 그대로 처리가 가능
 
-- 
+- data locality에 따라서 runtime이 schedule됨
+    - lineage를 통하여 planning이 가능
+- RAM이 부족하더라도 Disk에 저장되어 처리가 되므로 최소한 기존의 시스템들과 비슷한 성능을 가질 수 있음
 
 ## 3.4 Applications Not Suitable for RDDs
 - RDD는 dataset의 모든 element들에 같은 연산이 적용될 때 효율적
@@ -109,9 +111,6 @@
     - 이러한 작업은 logging을 update하거나, data checkpointing하는 system에 더 적합
     - 비동기적이므로 따로 처리할 수는 있지만, 계속 작업상태를 공유해야하므로 네트워크를 통해 정보가 이동하는 양이 많아지면 비효율적
     - ex) web application, web crawler
-- data locality에 따라서 runtime이 schedule됨
-    - lineage를 통하여 planning이 가능
-- RAM이 부족하더라도 Disk에 저장되어 처리가 되므로 최소한 기존의 시스템들과 비슷한 성능을 가질 수 있음
 
 -----
 
