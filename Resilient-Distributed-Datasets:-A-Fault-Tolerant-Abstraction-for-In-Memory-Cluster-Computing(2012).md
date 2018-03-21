@@ -188,11 +188,11 @@
     - Spark는 Hadoop의 input plugin API를 통해 Hadoop의 input source를 모두 사용 가능
 
 ## 6.1 Job Scheduling
-![schedule]
+![schedule](https://files.slack.com/files-pri/T1J7SCHU7-F9TPFQD1A/schedule.png?pub_secret=80b71c7d96)
 - graph 형태의 RDD representation 사용
 - memory에 RDD가 계속 있을 수 있다는 점이 기존의 scheduler에 추가됨
 - action이 실행되면 scheduler가 lineage의 graph를 검사하여 실행단계를 나눔
-    - narrow dependency로 구성된 pipeline을 최대한 많이 만듦
+    - **narrow dependency로 구성된 pipeline을 최대한 많이 만듦**
     - shuffle이 발생하는 부분 or 이미 계산된 partition가 합쳐지는 부분을 기준으로 stage를 구분
     - scheduler는 target RDD가 만들어질 때까지 missing partition이 있는지 확인
 
@@ -200,18 +200,41 @@
 - data의 locality(위치)를 고려하여 task 할당
     - 만약 어떤 task가 특정 node의 memory에 있는 partition을 사용해야한다면, 그 node로 task를 보냄 
     - RDD가 특정 node의 memory가 아니라 HDFS에 있는 file처럼 기본위치에서 제공되는 경우, 해당 partition으로 작업을 보냄
-- fault recovery를 더 쉽게 하기위하여 wide dependency의 intermediate record(중간결과)를 구체화하여 실제 값을 node에 저장해둠 
+- **fault recovery를 더 쉽게 하기위하여 wide dependency의 intermediate record(중간결과)를 구체화하여 실제 값을 node에 저장** 
 - 한 node에 할당된 task가 실패할 경우, 다른 node로 보내짐
 - 만약 특정 stage가 실패할 경우, 없어진 partition을 다시 연산하여 생성 
 
 ## 6.2 Interpreter Integration
+![og](https://files.slack.com/files-pri/T1J7SCHU7-F9TMXD727/og.png?pub_secret=c10938dcfd)
+- Scala는 compile하여 JVM에서 실행하는 형식
+- Class shipping
+    - HTTP를 통하여 Worker node가 JVM에서 생성된 bytecode를 가져옴
 
+- Modified code generation
+    - object graph를 따라서 해당 값을 찾아내는 것이 아니라, 해당 값이 tracked된 채로 Worker에게 제공
 
 ## 6.3 Memory Management
+- Spark가 제공하는 in-memory persistent RDD의 장점
+    - 빠르게 접근 가능
+    - memory공간이 한정되어 있을 때 더 효율적으로 사용가능
+    - RAM에 저장하기에는 크기가 크지만, 재계산 비용이 많이 드는 RDD에 유리 
+
+- **LRU eviction policy**
+    - 제한된 memory자원을 효율적으로 사용하기 위하여 RDD에 적용
+    - **만약 새로운 RDD가 만들어졌는데 momory가 부족하다면, 가장 조금 접근된 RDD를 축출**
+    - user가 직접 RDD에 persistence priority를 부여 가능
 
 
 ## 6.4 Support for Checkpointing
+- lineage가 fault recovery에 좋은 성능을 보이지만, lineage가 길어지면 많은 시간을 소모하게 됨
+- **따라서, 어떤 RDD에 대해서는 stable storage에 저장하여 checkpoint를 만드는 것이 더 효율적**
+    - 특히, wide dependency를 많이 가지는 lineage에 유리 
+    - scheduler가 알아서 설정을 해주지만, user가 replicate()로 checkpoint user가 직접 생성가능
+    - **read-only이기 때문에 data가 변경되지 않으므로 checkpoint를 형성하는 동안 작업이 멈추지 않아도 됨**
+    - ex) PageRank Algorithm 
 
+- narrow dependency가 있는 pipeline의 경우는 stable storage에 저장하지 않는 것이 더 효율적
+    - 병렬연산이 가능하므로 RDD를 replicate하는 것보다 새롭게 연산하는 것이 더 빠름
 
 -----
 
