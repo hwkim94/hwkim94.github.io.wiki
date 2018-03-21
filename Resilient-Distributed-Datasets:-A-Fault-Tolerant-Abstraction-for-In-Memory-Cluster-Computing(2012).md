@@ -151,10 +151,18 @@
 -----
 
 # 9. Related Work
+- Cluster Programming Models
+- Caching Systems
+- Lineage
+- Relational Databases
 
 -----
 
 # 10. Conclusion
+- RDD
+    - efficient, general purpose
+    - lineage를 통한 fault-tolerant
+    - iterative한 작업에 적절
 
 -----
 
