@@ -183,10 +183,35 @@
 -----
 
 # 6. Implementation
+- Mesos cluster manager 위에서 system 작동
+    - Hadoop, MPI 등 다른 application들과 resource와 공유
+    - Spark는 Hadoop의 input plugin API를 통해 Hadoop의 input source를 모두 사용 가능
+
 ## 6.1 Job Scheduling
+![schedule]
+- graph 형태의 RDD representation 사용
+- memory에 RDD가 계속 있을 수 있다는 점이 기존의 scheduler에 추가됨
+- action이 실행되면 scheduler가 lineage의 graph를 검사하여 실행단계를 나눔
+    - narrow dependency로 구성된 pipeline을 최대한 많이 만듦
+    - shuffle이 발생하는 부분 or 이미 계산된 partition가 합쳐지는 부분을 기준으로 stage를 구분
+    - scheduler는 target RDD가 만들어질 때까지 missing partition이 있는지 확인
+
+- lazy execution 사용
+- data의 locality(위치)를 고려하여 task 할당
+    - 만약 어떤 task가 특정 node의 memory에 있는 partition을 사용해야한다면, 그 node로 task를 보냄 
+    - RDD가 특정 node의 memory가 아니라 HDFS에 있는 file처럼 기본위치에서 제공되는 경우, 해당 partition으로 작업을 보냄
+- fault recovery를 더 쉽게 하기위하여 wide dependency의 intermediate record(중간결과)를 구체화하여 실제 값을 node에 저장해둠 
+- 한 node에 할당된 task가 실패할 경우, 다른 node로 보내짐
+- 만약 특정 stage가 실패할 경우, 없어진 partition을 다시 연산하여 생성 
+
 ## 6.2 Interpreter Integration
+
+
 ## 6.3 Memory Management
+
+
 ## 6.4 Support for Checkpointing
+
 
 -----
 
