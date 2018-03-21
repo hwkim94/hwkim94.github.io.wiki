@@ -152,6 +152,33 @@
 -----
 
 # 5. Representing RDDs
+## 5.1 **graph-based representation for RDD**
+![interface](https://files.slack.com/files-pri/T1J7SCHU7-F9T4BP97A/interface.png?pub_secret=e8d85ddd1c)
+- 많은 transformation 중에서 lineage(계보)를 tracking(추적)하는 것을 해결하기 위하여 제시
+- RDD의 graph를 그려서 해결
+- scheduler에 추가되는 다른 logic이 필요 없음
+- 5개의 정보를 노출하는 공통 interface를 통해 각 RDD를 표현
+    - partitions, dependencies of parent RDD, function, metadata about its partitioning scheme and data placement
+
+## 5.3 dependency
+![dependency](https://files.slack.com/files-pri/T1J7SCHU7-F9T7E3TPB/dependency.png?pub_secret=597dddfed0)
+- RDD간의 dependency를 어떻게 표현할지를 해결
+
+- **narrow dependency**
+    - 하나의 parent RDD의 partition이 딱 하나의 child RDD의 partition에 의해 사용됨
+    - 즉, 하나의 partition of child RDD에는 하나의 partition of parent RDD 
+    - pipeline이 하나의 node내에서만 그려짐
+    - recover하기 위해서 오직 하나의 parent partition이 필요하므로 더 효율적, 따라서 복구하기 위해서는 하나의 node만 작동
+    - ex) map()
+
+- **wide dependency**
+    - 많은 parent RDD의 partition이 하나의 childe RDD의 partition을 만들기 위해 사용됨
+    - 즉, 하나의 partition of child RDD에 많은 partition of parent RDDs
+    - 여러 partition의 data가 필요하므로 shuffle이 발생
+    - recover하기 위해서 많은 parent partition이 필요, 따라서 복구하기 위해서 많은 node들이 작동
+    - ex) join()
+
+- 만약 input file이 HDFS에서 불러진다면, 각 block마다 하나의 partition을 return
 
 -----
 
