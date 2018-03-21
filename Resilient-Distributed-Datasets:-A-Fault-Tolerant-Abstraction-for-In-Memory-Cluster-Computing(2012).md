@@ -31,7 +31,7 @@
 
 ## 2.1 fault tolerant
 - 기존의 fault-tolerant 방식은 저장소에 replicate하거나, 다른 컴퓨터에 data update를 logging하는 것
-    - cluster network를 통해 많은 데이터가 이동해야하므로 비용이 비쌈
+    - cluster network를 통해 많은 데이터가 이동해야하므로 많은 자원을 소모
 - **lineage(계보)를 작성하여 해결**
     - coarse-grained transformation
     - 실제 data의 변화를 logging하는 것이 아니라, dataset에 적용되는 연산들을 logging하는 것
@@ -41,7 +41,7 @@
 
 # 3. RDD
 ## 3.1 RDD Abstraction
-- read-only
+- **read-only**
     - 수정이 불가능
     - 다른 RDD부터 만들거나, stable storage에서 불러와야 함
 
@@ -55,7 +55,7 @@
     - lineage에 logging하는 것은 pipeline을 만드는 과정
     - map(), filter(), join() 연산 등
 
-- user는 RDD를 통하여 persistence와 partitioning
+- user는 RDD를 통하여 persistence와 partitioning 가능
     - persistence : 재사용할 RDD를 지정하여 memory에 보관가능, persist() 사용
     - partitioning : 각 recode(data)의 key를 기준으로 partition하여 cluster로 분배할 수 있음
     
@@ -95,8 +95,9 @@
 - coarse-grained transformation
 - read-only
     - fault-tolerant
+    - data가 수정되지 않으므로 어떻게 만들어졌는지 알면 복구가 가능
     - lineage를 통해 데이터를 복구
-    - data의 checkpoint를 일일히 확인하지 않아도 되므로 overhead가 발생하지 않음
+    - data가 update되지 않아서 data의 checkpoint를 일일히 확인하지 않아도되며, 따라서 overhead가 발생하지 않음
     - 문제가 생겼을 경우, 해당부분만 다른 nodes들에서 병렬연산하여 다시 연산할 수 있으므로 전체적인 프로그램을 다시 실행할 필요가 없음
     - slow node(straggler)의 task를 copy하여 다른 node에서 처리가 가능하므로 어느정도 완화 가능. 즉, read-only이기 때문에 처리해야하는 RDD는 변하지 않아서 task를 그냥 copy해와도 다른 node에서 그대로 처리가 가능
 
@@ -115,10 +116,38 @@
 -----
 
 # 4. Spark Programming Interface
+![spark](https://files.slack.com/files-pri/T1J7SCHU7-F9UHD4S3Y/sprk.png?pub_secret=9b2876a7cf)
+- Scala, Java, Python을 지원하는 Spark를 통해 RDD구현
+    - 함수형 언어가 필요
+- Driver & Worker
+    - Driver에서는 transformation을 통한 RDD 생성, action을 통한 RDD 실현을 지시 by coding
+    - 해당 code는 lineage에 tracked됨
+    - Worker는 이 명령을 받아서 data를 RAM으로 불러온 후, 작업을 수행
+
 ## 4.1 RDD Operations in Spark
+![operation](https://files.slack.com/files-pri/T1J7SCHU7-F9T37FP7A/oper.png?pub_secret=d680bce812)
+- transformation
+    - define new RDD
+    - lazy operation
+
+- action
+    - launch computation
+    - return value
+    - write data to external storage
+
+- persist 
+    - RDD를 RAM에 저장하여 계속 사용
+
 ## 4.2 Example Applications
+- 많은 Machine Learning Algorithm이 iterative한 특징을 가지고 있으므로, RDD가 적합
+    - ex) gradient descent
+
 ### 4.2.1 Logistic Regression
+![lr](https://files.slack.com/files-pri/T1J7SCHU7-F9T3GN0UQ/lr.png?pub_secret=c1a0a4a717)
+
+
 ### 4.2.2 PageRank
+![pr](https://files.slack.com/files-pri/T1J7SCHU7-F9T6K7SP3/pr.png?pub_secret=899a21d828)
 
 -----
 
