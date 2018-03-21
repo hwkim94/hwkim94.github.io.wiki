@@ -257,7 +257,16 @@
 
 # 8. Discussion
 ## 8.1 Expressing Existing Programming Models
+- 다른 cluster program보다 성능이 월등히 좋음
+- RDD에 restriction을 주는 것은 application들에게 영향을 별로 주지 않음
+    - 비록 read-only와 coarse-grained하게 RDD가 생성되지만, 본질적으로 많은 data에 같은 연산을 적용한다는 것은 변하지 않음
+    - immutable하지만, 덕분에 하나의 RDD로부터 여러 RDD를 만들 수 있다는 장점이 있음
+
 ## 8.2 Leveraging RDDs for Debugging
+- 처음에 lineage는 RDD가 fault-tolerant하기 위하여 design되었지만 debugging하는 것에도 기여
+- lineage를 tracking하여 RDD를 reconstruct하거나, 부분적으로 재계산하여 debugging할 수 있음
+    - 이전에는 계속 전체 Distributed system을 실행하며 debugging
+    - graph가 logging되는 것이므로 overhead의 우려가 없음
 
 -----
 
