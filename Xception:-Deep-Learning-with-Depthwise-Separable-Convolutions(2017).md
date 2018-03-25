@@ -33,32 +33,65 @@
 -----
 
 # 3. Prior work
+- VGG Net
+- Incpetion
+- Depthwise separable convolution
+- Residual connection
 
 -----
 
 # 4. The Xception architecture
+![xception](https://files.slack.com/files-pri/T1J7SCHU7-F9WPTBAS3/xception.png?pub_secret=6d2ad2b76a)
+- resNet의 shortcut path가 적용된 Xception module을 쌓은 model
 
 -----
 
 # 5.Experimental evaluation
 ## 5.1 The JFT dataset
+- google의 dataset
+- Inception의 경우, ImageNet에 맞게 tuning이 되어있으므로, JFT dataset으로 공정하게 비교 가능
+
 ## 5.2 Optimization configuration
+- ImageNet와 JFT에 다른 configuration
+- Xception의 경우 Inception과 다르게 hyperparameter를 정교하게 tuning하지 않음
+
 ## 5.3 Regularization configuration
+- Weight decay
+- Dropout
+- Auxiliary loss tower
+    - Xception에서는 사용하지 않음
+
 ## 5.4 Training infrastructure
+- GPU를 통한 병렬처리
+    - synchronous gradient descent
+
 ## 5.5 Comparison with Inception V3
 ### 5.5.1 Classification performance
+![result](https://files.slack.com/files-pri/T1J7SCHU7-F9WJ285C6/r1.png?pub_secret=4036eb38c7)
+- Xception이 더 좋은 성능을 보여줌
+
 ### 5.5.2 Size and speed
+![Xception](https://files.slack.com/files-pri/T1J7SCHU7-F9VP86AKC/size.png?pub_secret=4ec87cab8d)
+- 비슷한 parameter의 수를 가졌음에도 Xception이 더 좋은 성능
+
 ## 5.6 Effect of the residual connections
-## 5.7 Effect of an intermediate activation after pointwise  convolutions
+![res](https://files.slack.com/files-pri/T1J7SCHU7-F9VMFBE5A/resnet.png?pub_secret=41da8b541d)
+- resNet을 적용해주는 것이 더 빠르게 수렴하며, 더 좋은 성능
+
+## 5.7 Effect of an intermediate activation after pointwise convolutions
+![activation](https://files.slack.com/files-pri/T1J7SCHU7-F9V6YMTH7/activation.png?pub_secret=4dc08cbbd8)
+- **pointwise convolution과 depthwise convolution 사이에 nonlinear activation을 넣어주는 것이 더 좋은 성능**
 
 -----
 
 # 6. Future directions
+- 현재는 실험적으로 depthwise separable convolution이 regular convolution보다 더 좋은 성능을 보여주지만, 다른 구조가 있는지 더 연구해봐야 함
 
 -----
 
 # 7. Conclusions
-
+- depthwise separable convolution에 더 가까운 convolution이 적용된 Xcpetion이 regular convolution에 가까운 Inception보다 더 좋은 성능을 보여준다.
+ 
 -----
 
 # 8. References
