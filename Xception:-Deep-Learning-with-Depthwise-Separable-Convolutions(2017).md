@@ -2,7 +2,7 @@
 - Inception은 regular convolution과 depthwise separable convolution은 중간 단계
 - Xception vs depthwise separable convolution
     - depthwise separable convolution : depthwise convolution -> pointwise convolution
-    - Xception : pointwise convolution -> nonlinear operation -> depthwise convolution
+    - **Xception : pointwise convolution -> nonlinear operation -> depthwise convolution**
     - depthwise convolution : filter의 depth = 1, 즉, spatial방향으로만 convolution
     - pointwise convolution : filter의 width&height = 1, 즉, channel방향으로만 convolution
     - 따라서, depthwise convolution은 공간 방향의 정보를 취합하는 것이고, pointwise convolution은 깊이 방향의 정보를 취합하는 것
@@ -28,7 +28,7 @@
 
 - 결국, Xception module은 depthwise separable convolution은 유사
     - 차이점 : depthwise convolution & pointwise convolution의 순서와 nonlinear operation의 존재유무
-    - Xception의 경우 각 convolution이 담당하는 depth가 줄어들었기 때문에 depthwise convolution에 가까워졌을 뿐만 아니라, 덕분에 처음에 수행되는 1x1 convolution의 역할이 더 구분됨. 즉, spartial 방향의 연산과 channel 방향의 연산이 Inception보다 독립적으로 수행됨 
+    - **Xception의 경우 각 convolution이 담당하는 depth가 줄어들었기 때문에 depthwise convolution에 가까워졌을 뿐만 아니라, 덕분에 처음에 수행되는 1x1 convolution의 역할이 더 구분됨. 즉, Inception보다 cross-channel correlation과 spatial correlation을 더 독립적으로 연산**
 
 -----
 
