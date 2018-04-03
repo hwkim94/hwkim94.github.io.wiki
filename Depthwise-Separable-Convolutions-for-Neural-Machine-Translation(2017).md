@@ -160,13 +160,15 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
 - IOMixer
     - $$IOMixer(i,o)$$ = $$ConvStep(W, [AttnModule(i,o); o])$$
     - encoding된 source vector와 여태까지 생성된 output의 attention을 구하여 encoded vector에 pointwise product해주므로, 각 time step마다 encoding 된 vector의 중요한 부분이 강조된다.
-    - attended&encoded vector와 여태까지의 output이 concat되어 다음 output을 생성할 feature가 만들어진다. 
-
-- $$AttnConvModule(x, source)$$ = $$ConvModule(x) + AttnModule(source, x)$$
+    - attended&encoded vector와 여태까지의 output이 concat되어 다음 output을 생성할 feature가 만들어진다.
+ 
+- AttnConvModule
+    - $$AttnConvModule(x, source)$$ = $$ConvModule(x) + AttnModule(source, x)$$
     - 현재의 정보와 관련 있는 source를 attention을 통하여 강조하여 이것을 현재 정보에 더해주는 방식으로 중요한 부분 강조
     - 현재의 정보란, $$x$$를 의미하는 것으로, Decoder에서 $$IOMixer$$의 결과를 의미한다.
 
-- $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
+- Decoder
+    - $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
     - 기본적인 Seq2Seq 모델처럼 encoded vector를 처음 한번만 사용하는 것이 아니라, 각 time step마다 계속 사용
     - source와 여태까지의 output의 정보를 종합하여 새로운 output을 만들어 줌 
 
