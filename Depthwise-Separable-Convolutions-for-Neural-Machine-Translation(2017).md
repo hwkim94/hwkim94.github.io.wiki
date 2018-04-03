@@ -15,7 +15,40 @@
 -----
 
 # 3. Contribution
+- Depthwise separable convolution with residual connection
+    - parameter를 효과적으로 줄임
+    - channel과 space를 따로 연산
+- Super-separable convolution
+    - Sub-separable convolution(grouped convolution)의 변형
+- dilation기법 삭제
+    - convolution의 window를 크게 만들어서 삭제
+
 ## 3.1 Separable convolutions and grouped convolutions
+- regular convolution
+    - $$Conv(W,y)_{(i,j)}$$ = $$sigma_{w,h,d = 0}^{W,H,D} W_{(w,h,d)} \cdot y_{(i+w,j+h,d)}$$
+    - **filter의 크기 = $$W \times H \times D$$**
+
+- pointwise convolution
+    - $$PointwiseConv(W,y)_{(i,j)}$$ = $$sigma_{d = 0}^{D} W_{d} \cdot y_{(i,j,d)}$$
+    - 1x1 convolution
+    - $$y_{(i,j,1)} ~ y_{(i,j,D)}$$의 정보를 합침, 즉, 모든 channel의 정보만 연산
+    - **filter의 크기 = $$1 \times 1 \times D$$**
+
+- depthwise convolution
+    - $$DepthwiseConv(W,y)_{(i,j)}$$ = $$sigma_{w,h = 0}^{W,H} W_{(w,h)} \cdot y_{(i+w,j+h)}$$
+    - channel과는 독립적인 spatial한 convolution
+    - d-th channel의 y_{(i,j,d)}~y_{(i+w,j+h,d)}의 정보를 합침, 즉, 한 channel내의 spatial한 정보만 연산 
+    - **filter의 크기 = $$W \times H \times 1$$**
+
+- depthwise separable convolution 
+    - $$DepthwiseSepConv(W_{p}, W_{d}. y)_{(i,j)}$$ = $$PointwiseConv(W_{p}, DepthwiseConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
+    - depthwise convolution을 한 후, pointwise convolution
+    - spatial feature combination step과 channel combination step의 분리
+    - 같은 channel내의 feature끼리는 highly correlated 되어 있지만, 각 channel끼리는 다른 filter를 적용했으므로 독립적이다. 따라서, 각 channel의 feature를 연산한 후 각 channel간의 정보를 나중에 합쳐야한다. 하지만 기존의 convolution은 이 두 개를 한 번에 처리해야 했으므로 inefficient하며 feature의 특성을 제대로 반영할 수 없다. 
+    - **filter의 크기 = $$W \times H  + D$$**
+
+- sub-separable convolution(grouped convolution)
+    - 
 ## 3.2 Super-separable convolutions
 ## 3.3 Filter dilation and convolution window size
 
