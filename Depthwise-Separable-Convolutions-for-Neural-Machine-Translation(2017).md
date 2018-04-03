@@ -62,10 +62,10 @@
 ## 3.3 Parameter count comparison across convolution types
 <table>
   <tr>
-      <th colspan="4">Parameter count comparison across convolution types</th>
+      <th colspan="3">Parameter count comparison across convolution types</th>
   </tr>
   <tr>
-      <th>n = filter width&height, c = input&output channel, g = number of group</th>
+      <th colspan="3">n = filter width&height, c = input&output channel, g = number of group</th>
   </tr>
   <tr>
     <th>Convolution</th>
