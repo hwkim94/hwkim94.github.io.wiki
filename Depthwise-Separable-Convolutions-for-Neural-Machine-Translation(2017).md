@@ -69,26 +69,26 @@
 
   <tr>
     <td>regular</td>
-    <td>$$W \times H  \times D$$</td>
-    <td>$$(n^{2} \times c) \times c</td>   
+    <td align="center">$$W \times H  \times D$$</td>
+    <td align="center">$$(n^{2} \times c) \times c$$</td>   
   </tr>
 
   <tr>
     <td>depthwise separable</td>
-    <td>$$W \times H  + D$$</td>
-    <td>$$(n^{2} + c) \times c$$</td>   
+    <td align="center">$$W \times H  + D$$</td>
+    <td align="center">$$(n^{2} + c) \times c$$</td>   
   </tr>
 
   <tr>
     <td>g-sub-separable</td>
-    <td>$$\frac{W \times H \times D}{g}$$</td>
-    <td>$$(n^{2} \times \frac{c}{g}) \times c$$</td>   
+    <td align="center">$$\frac{W \times H \times D}{g}$$</td>
+    <td align="center">$$(n^{2} \times \frac{c}{g}) \times c$$</td>   
   </tr>
 
   <tr>
     <td>g-super-separable</td>
-    <td>$$W \times H + \frac{D}{g}$$</td>
-    <td>$$(n^{2} + \frac{c}{g}) \times c$$</td>   
+    <td align="center">$$W \times H + \frac{D}{g}$$</td>
+    <td align="center">$$(n^{2} + \frac{c}{g}) \times c$$</td>   
   </tr>
   <tr>
       <th colspan="3">$$n$$ = filter width&height, $$c$$ = input&output channel, $$g$$ = number of group</th>
