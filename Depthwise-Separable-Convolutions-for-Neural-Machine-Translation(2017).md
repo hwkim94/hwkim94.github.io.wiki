@@ -107,7 +107,7 @@
 - 해결책 by increasing window size
     - 애초에 dilation은 receptive field를 넓히기 위해 고안 된 것
     - 따라서, convolution의 window를 넓혀주면 unequal convolutional coverage 문제가 사라짐
-    - 그동안은 parameter 수의 증가가 문제가 되었지만, depthwise separable convolution을 통해 parameter가 많이 감소했으므로, window 크기를 증가시켜도 parameter의 수가 크게 문제되지 않음
+    - **그동안은 parameter 수의 증가가 문제가 되었지만, depthwise separable convolution을 통해 parameter가 많이 감소했으므로, window 크기를 증가시켜도 parameter의 수가 크게 문제되지 않음**
 
 -----
 
@@ -150,7 +150,20 @@
 - Long term dependency
     - Long term dependency를 가지는 경우 NMT에서 좋은 성능을 보여줌
     - auto-regressive model은 바로 전에 생성된 output뿐만 아니라 이전의 모든 output에 의존하므로 long term dependency가 높은 편
-    - sliceNet은 window를 넓혀 recpetive field의 크기를 증가시켜 long term dependency를 높임
+    - **sliceNet은 window를 넓혀 recpetive field의 크기를 증가시켜 long term dependency를 높임**
+
+- InputEncoder
+    - $$InputEncoder(x)$$ = $${ConvModule}^{6}(x+timing)$$
+- IOMixer
+    - $$IOMixer(i,o)$$ = $$ConvStep(W, [attention(i,o); o])$$
+- AttnConvModule
+    - $$AttnConvModule(x, source)$$ = $$ConvModule(x) + attention(source, x)$$
+- Decoder
+    - $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
+
+- Model Architecture
+    - $$mix$$ = $$$IOMixer(InputEncoder(input), OutputEmbedding(output))$$
+    - $$output$$ = $$Decoder(mix)$$
 
 -----
 
