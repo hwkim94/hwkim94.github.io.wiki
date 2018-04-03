@@ -113,9 +113,27 @@
 
 # 4. SliceNet Architecture
 ![slicenet](https://files.slack.com/files-pri/T1J7SCHU7-F9ZDGF0D6/slicenet.png?pub_secret=d62cb4e460)
+- input과 output을 다른 NN에서 embedding 한 후, decoding 하기 전에 concatenate하는 방식으로 auto-regressive한 모델을 만듦
 
 ## 4.1 Convolutional modules
+- Convolution step
+    - $$ConvStep(W, x)$$ = $$LN(SeparableConv(W, ReLU(x)))$$
+    - ReLU -> Depthwise separable convolution -> Layer Norm의 순서로 구성
+- Convolution module
+    - $$hidden1(x)$$ = $$ConvStep(W_{1}, x)$$
+    - $$hidden2(x)$$ = $$x + ConvStep(W_{2}, x)$$
+    - $$hidden3(x)$$ = $$ConvStep(W_{3}, hidden2(x))$$
+    - $$hidden4(x)$$ =  $$x + ConvStep(W_{4}, hidden3(x))$$
+    - $$ConvModule(x)$$ = $$Dropout(hidden4(x), dropout_rate)$$
+    - $$ConvModule^{k}(x)$$ = k-stacked $$ConvModule(x)$$
+    - Convolution step과 resNet으로 구성
+
+
+
 ## 4.3 Attention modules
+
+
+
 ## 4.4 Autoregressive structure
 
 -----
