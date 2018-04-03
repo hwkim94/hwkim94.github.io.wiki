@@ -8,7 +8,8 @@
 
 # 2. Introduction
 - auto-regressive convolution model
-    - RNN과 같이 순차적으로 처리하지 않아도, 넓은 범위의 time을 고려할 수가 있음
+    - 여태까지 예측한 것을 사용하여 다음에 나올 것을 예측하는 모델 
+    - RNN과 같이 순차적으로 처리하지 않아도, 한 번에넓은 범위의 time을 고려할 수가 있음
     - 하지만, convolution을 위한 parameter증가와 연산량의 증가가 문제가 됨
     - 이를 해결하기 위하여 Depthwise separable convolution 사용
 
@@ -26,19 +27,16 @@
 ## 3.1 Separable convolutions and grouped convolutions
 - regular convolution
     - $$Conv(W,y)_{(i,j)}$$ = $$\sum_{w,h,d = 0}^{W,H,D} W_{(w,h,d)} \cdot y_{(i+w,j+h,d)}$$
-    - **filter의 크기 = $$W \times H \times D$$**
 
 - pointwise convolution
     - $$PointConv(W,y)_{(i,j)}$$ = $$\sum_{d = 0}^{D} W_{d} \cdot y_{(i,j,d)}$$
     - 1x1 convolution
     - $$y_{(i,j,1)}$$ ~ $$y_{(i,j,D)}$$의 정보를 합침, 즉, 모든 channel의 정보만 연산
-    - **filter의 크기 = $$1 \times 1 \times D$$**
 
 - depthwise convolution
     - $$DepthConv(W,y)_{(i,j,k)}$$ = $$\sum_{w,h = 0}^{W,H} W_{(w,h)} \cdot y_{(i+w,j+h,k)}$$
     - channel과는 독립적인 spatial한 convolution
     - d-th channel의 $$y_{(i,j,d)}$$ ~ $$y_{(i+w,j+h,d)}$$의 정보를 합침, 즉, 한 channel내의 spatial한 정보만 연산 
-    - **filter의 크기 = $$W \times H \times 1$$**
 
 - depthwise separable convolution 
     - $$DepthwiseSepConv(W_{p}, W_{d}, y)_{(i,j)}$$ = $$PointConv(W_{p}, 
@@ -46,19 +44,16 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
     - depthwise convolution을 한 후, pointwise convolution
     - spatial feature combination step과 channel combination step의 분리
     - 같은 channel내의 feature끼리는 highly correlated 되어 있지만, 각 channel끼리는 다른 filter를 적용했으므로 독립적이다. 따라서, 각 channel의 feature를 연산한 후 각 channel간의 정보를 나중에 합쳐야한다. 하지만 기존의 convolution은 이 두 개를 한 번에 처리해야 했으므로 inefficient하며 feature의 특성을 제대로 반영할 수 없다. 
-    - **filter의 크기 = $$W \times H  + D$$**
 
 - sub-separable convolution(grouped convolution)
     - $$SubSepConv(W,y)_{(i,j,k)}$$ = $$\sum_{w,h,d = 0}^{W,H,\frac{D}{g}} W_{(w,h,d)} \cdot y_{(i+w,j+h,kg+d)}$$
     - input tensor의 channel을 g등분한 후, 각각에 대하여 regular convolution을 하고, 다시 concatenation
     - regular convolution과 depthwise separable convolution의 중간에 위치
-    - **filter의 크기 = $$\frac{W \times H \times D}{g}$$**
 
 ## 3.2 Super-separable convolutions
 - super-separable convolution
     - $$SuperSepConv(W_{p}, W_{d}, y)_{(i,j,k)}$$ = $$DepthwiseSepConv(W_{p}^{k}, W_{d}^{k}, y[i,j,kg:(k+1)g])_{(i,j)}$$
     - input tensor의 channel을 g등분한 후, 각각에 대하여 depthwise separable convolution을 하고, 다시 concatenation
-    - **filter의 크기 = $$W \times H + \frac{D}{g}$$**
 
 ## 3.3 Parameter count comparison across convolution types
 <table>
@@ -156,24 +151,17 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
     - **sliceNet은 window를 넓혀 recpetive field의 크기를 증가시켜 long term dependency를 높임**
 
 ### 4.3.1 Architecture component
-- InputEncoder
-    - $$InputEncoder(x)$$ = $${ConvModule}^{6}(x+timing)$$
-    - input의 위치 정보가 더해진다.
-
-- IOMixer
-    - $$IOMixer(i,o)$$ = $$ConvStep(W, [AttnModule(i,o); o])$$
-    - $$AttnModule(i,o)$$은 $$o$$와 관련있는 $$i$$의 element들이 attention을 통해 강조된 것이된다.
-    - $$AttnModule(i,o)$$과 $$o$$를 concat했으므로, attended된 input과 output의 정보가 합쳐진다.
-
-- AttnConvModule
-    - $$AttnConvModule(x, source)$$ = $$ConvModule(x) + AttnModule(source, x)$$
-
-- Decoder
-    - $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
+- $$InputEncoder(x)$$ = $${ConvModule}^{6}(x+timing)$$
+- $$IOMixer(i,o)$$ = $$ConvStep(W, [AttnModule(i,o); o])$$
+- $$AttnConvModule(x, source)$$ = $$ConvModule(x) + AttnModule(source, x)$$
+- $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
 
 ### 4.3.2 Model Architecture
 - $$mix_{i}$$ = $$IOMixer(InputEncoder(input), OutputEmbedding(output_{0:i}))$$
 - $$output$$ = $$Decoder(mix)$$
+
+### 4.3.3 Model Explanation
+- 
 
 -----
 
