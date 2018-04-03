@@ -57,16 +57,64 @@
 - super-separable convolution
     - $$SuperSepConv(W_{p}, W_{d}, y)_{(i,j,k)}$$ = $$DepthwiseSepConv(W_{p}^{k}, W_{d}^{k}, y[i,j,kg:(k+1)g])_{(i,j)}$$
     - input tensor의 channel을 g등분한 후, 각각에 대하여 depthwise separable convolution을 하고, 다시 concatenation
-    - **filter의 크기 = $$W \times H + frac{D}{g}$$**
+    - **filter의 크기 = $$W \times H + \frac{D}{g}$$**
 
 ## 3.3 Parameter count comparison across convolution types
+<table>
+  <tr>
+      <th colspan="4">Parameter count comparison across convolution types</th>
+      <th>n = filter width&height, c = input&output channel, g = number of group</th>
+  </tr>
+  <tr>
+    <th>Convolution</th>
+    <th>Filter Size</th>
+    <th>Number of Parameters</th>
+  </tr>
 
+  <tr>
+    <td>regular</td>
+    <td>$$W \times H  \times D$$</td>
+    <td>$$(n^{2} \times c) \times c</td>   
+  </tr>
+
+  <tr>
+    <td>depthwise separable</td>
+    <td>$$W \times H  + D$$</td>
+    <td>$$(n^{2} + c) \times c$$</td>   
+  </tr>
+
+  <tr>
+    <td>g-sub-separable</td>
+    <td>$$\frac{W \times H \times D}{g}$$</td>
+    <td>$$(n^{2} \times \frac{c}{g}) \times c</td>   
+  </tr>
+
+  <tr>
+    <td>g-super-separable</td>
+    <td>$$W \times H + \frac{D}{g}$$</td>
+    <td>$$(n^{2} + \frac{c}{g}) \times c$$</td>   
+  </tr>
+</table>
 
 ## 3.4 Filter dilation and convolution window size
+- dilation 
+    - convolution의 receptive field를 parameter의 증가 없이 넓혀주기 위하여 사용
+    - 주로 auto-regressive convolution model에서 사용
+
+- dilation의 단점
+    - dilation을 하게되면, checkboard artifacts와 같이 특정 부분만 여러번 연산되는 문제가 발생한다.
+    - 따라서, 적게 포함 되는 부분은 상대적으로 중요하지 않게 여겨져 dead zone이 되어버린다.
+
+- 해결책 by increasing window size
+    - 애초에 dilation은 receptive field를 넓히기 위해 고안 된 것
+    - 따라서, convolution의 window를 넓혀주면 unequal convolutional coverage 문제가 사라짐
+    - 그동안은 parameter 수의 증가가 문제가 되었지만, depthwise separable convolution을 통해 parameter가 많이 감소했으므로, window 크기를 증가시켜도 parameter의 수가 크게 문제되지 않음
 
 -----
 
 # 4. SliceNet Architecture
+![slicenet](https://files.slack.com/files-pri/T1J7SCHU7-F9ZDGF0D6/slicenet.png?pub_secret=d62cb4e460)
+
 ## 4.1 Convolutional modules
 ## 4.3 Attention modules
 ## 4.4 Autoregressive structure
@@ -94,4 +142,5 @@
 # 8. Reference
 - [https://arxiv.org/abs/1706.03059](https://arxiv.org/abs/1706.03059)
 - [https://blog.yani.io/filter-group-tutorial/](https://blog.yani.io/filter-group-tutorial/)
+- [https://distill.pub/2016/deconv-checkerboard/?utm_source=mybridge&utm_medium=blog&utm_campaign=read_more](https://distill.pub/2016/deconv-checkerboard/?utm_source=mybridge&utm_medium=blog&utm_campaign=read_more)
 - Ybigta deepNLP-study
