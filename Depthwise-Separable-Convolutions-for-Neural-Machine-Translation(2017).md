@@ -41,7 +41,7 @@
     - **filter의 크기 = $$W \times H \times 1$$**
 
 - depthwise separable convolution 
-    - $$DepthwiseSepConv(W_{p}, W_{d}. y)_{(i,j)}$$ = $$PointwiseConv(W_{p}, DepthwiseConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
+    - $$DepthwiseSepConv(W_{p}, W_{d}, y)_{(i,j)}$$ = $$PointwiseConv(W_{p}, DepthwiseConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
     - depthwise convolution을 한 후, pointwise convolution
     - spatial feature combination step과 channel combination step의 분리
     - 같은 channel내의 feature끼리는 highly correlated 되어 있지만, 각 channel끼리는 다른 filter를 적용했으므로 독립적이다. 따라서, 각 channel의 feature를 연산한 후 각 channel간의 정보를 나중에 합쳐야한다. 하지만 기존의 convolution은 이 두 개를 한 번에 처리해야 했으므로 inefficient하며 feature의 특성을 제대로 반영할 수 없다. 
@@ -54,7 +54,15 @@
     - **filter의 크기 = $$\frac{W \times H \times D}{g}$$**
 
 ## 3.2 Super-separable convolutions
-## 3.3 Filter dilation and convolution window size
+- super-separable convolution
+    - $$SuperSepConv(W_{p}, W_{d}, y)_{(i,j,k)}$$ = $$DepthwiseSepConv(W_{p}^{k}, W_{d}^{k}, y[i,j,kg:(k+1)g])_{(i,j)}$$
+    - input tensor의 channel을 g등분한 후, 각각에 대하여 depthwise separable convolution을 하고, 다시 concatenation
+    - **filter의 크기 = $$W \times H + frac{D}{g}$$**
+
+## 3.3 Parameter count comparison across convolution types
+
+
+## 3.4 Filter dilation and convolution window size
 
 -----
 
