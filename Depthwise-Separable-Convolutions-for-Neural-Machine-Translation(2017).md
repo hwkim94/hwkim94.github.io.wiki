@@ -60,11 +60,11 @@
     - **filter의 크기 = $$W \times H + \frac{D}{g}$$**
 
 ## 3.3 Parameter count comparison across convolution types
-<table align="center">
+<table>
   <tr>
-    <th>Convolution</th>
-    <th>Filter Size</th>
-    <th>Number of Parameters</th>
+    <th align="center">Convolution</th>
+    <th align="center">Filter Size</th>
+    <th align="center">Number of Parameters</th>
   </tr>
 
   <tr>
