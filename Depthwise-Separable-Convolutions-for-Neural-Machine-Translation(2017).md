@@ -176,6 +176,13 @@
 -----
 
 # 6. Experiments
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FA12RPHGW/result1.png?pub_secret=929b53a31a)
+- depthwise separable convolution의 성능이 paramter의 수가 regular convolution보다 적지만, 성능은 훨씬 좋다.
+- sub-separable convolution은 depthwise separable convolution보다 살짝 성능이 안좋다.
+    - group의 크기가 작아질수록 성능이 좋아지는데, 이것은 depthwise separable convolution에 가까워지기 때문이다.
+- dilation의 필요성이 사라졌다.
+    - dilation을 없애고, window의 크기를 키우면 성능이 더 좋아지거나, 최소한 유지된다.
+- super-separable convolution의 성능이 depthwise separable convolution보다 좋다.
 
 -----
 
@@ -183,6 +190,7 @@
 - dilation은 굳이 필요하지 않은 기법이다. 
     - depthwise separable convolution을 통해서 더 넓은 window를 가진 convolution을 사용하면 된다.
 - 모든 regular convolution이 depthwise separable convolution으로 대체되길 기대한다.
+
 -----
 
 # 8. Reference
