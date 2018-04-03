@@ -134,13 +134,15 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
     - $$source$$ shape = [input_length, hidden_size]
     - $$target$$ shape = [output_length, hidden_size]
     - inner product attention
+    - source과 target를 내적한 후 Softmax를 취해주므로, input과 target이 비슷한 것이 1에 가까워진다.
+    - 이 값을 다시 source와 pointwise product하므로 target과 비슷한 source의 element만 남게된다.
 
 - timing
     - $$timing(t, 2d)$$ = $$sin(t/{10000}^{2d/depth})$$
     - $$timing(t, 2d+1)$$ = $$cos(t/{10000}^{2d/depth})$$
     - 위의 sin function, cos function을 concatenate하여 timing vector를 만듦
     - $$timing$$ shape = [k, hidden_size]
-    - positional information을 부여(cos과 sin이 있으면 정확한 위치를 알 수 있으므로)
+    - positional information을 부여(cos과 sin이 있으면 정확한 위치를 알 수 있다.)
 
 - Attention modules
     - $$attention(x)$$ = $$ConvStep(W, x + timing)$$
@@ -153,18 +155,25 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
     - auto-regressive model은 바로 전에 생성된 output뿐만 아니라 이전의 모든 output에 의존하므로 long term dependency가 높은 편
     - **sliceNet은 window를 넓혀 recpetive field의 크기를 증가시켜 long term dependency를 높임**
 
+### 4.3.1 Architecture component
 - InputEncoder
     - $$InputEncoder(x)$$ = $${ConvModule}^{6}(x+timing)$$
+    - input의 위치 정보가 더해진다.
+
 - IOMixer
     - $$IOMixer(i,o)$$ = $$ConvStep(W, [AttnModule(i,o); o])$$
+    - $$AttnModule(i,o)$$은 $$o$$와 관련있는 $$i$$의 element들이 attention을 통해 강조된 것이된다.
+    - $$AttnModule(i,o)$$과 $$o$$를 concat했으므로, attended된 input과 output의 정보가 합쳐진다.
+
 - AttnConvModule
     - $$AttnConvModule(x, source)$$ = $$ConvModule(x) + AttnModule(source, x)$$
+
 - Decoder
     - $$Decoder(x)$$ = $${AttnConvModule}^{4}(x, InputEncoder(source))$$
 
-- Model Architecture
-    - $$mix$$ = $$IOMixer(InputEncoder(input), OutputEmbedding(output))$$
-    - $$output$$ = $$Decoder(mix)$$
+### 4.3.2 Model Architecture
+- $$mix_{i}$$ = $$IOMixer(InputEncoder(input), OutputEmbedding(output_{0:i}))$$
+- $$output$$ = $$Decoder(mix)$$
 
 -----
 
@@ -198,4 +207,5 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
 - [https://arxiv.org/abs/1706.03059](https://arxiv.org/abs/1706.03059)
 - [https://blog.yani.io/filter-group-tutorial/](https://blog.yani.io/filter-group-tutorial/)
 - [https://distill.pub/2016/deconv-checkerboard/?utm_source=mybridge&utm_medium=blog&utm_campaign=read_more](https://distill.pub/2016/deconv-checkerboard/?utm_source=mybridge&utm_medium=blog&utm_campaign=read_more)
+- [https://ratsgo.github.io/generative%20model/2018/01/31/AR/](https://ratsgo.github.io/generative%20model/2018/01/31/AR/)
 - Ybigta deepNLP-study
