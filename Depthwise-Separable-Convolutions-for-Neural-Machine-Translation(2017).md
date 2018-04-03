@@ -128,13 +128,29 @@
     - $$ConvModule^{k}(x)$$ = k-stacked $$ConvModule(x)$$
     - Convolution step과 resNet으로 구성
 
+## 4.2 Attention modules
+- $$Attend(source, target)$$ = $$\frac{1}{\sqrt{hidden_size}} \cdot Sofrmax(target \cdot {source}^{T}) \cdot source$$
+    - $$source$$ shape = [input_length, hidden_size]
+    - $$target$$ shape = [output_length, hidden_size]
+    - inner product attention
 
+- timing
+    - $$timing(t, 2d)$$ = $$sin(t/{10000}^{2d/depth})$$
+    - $$timing(t, 2d+1)$$ = $$cos(t/{10000}^{2d/depth})$$
+    - 위의 sin function, cos function을 concatenate하여 timing vector를 만듦
+    - $$timing$$ shape = [k, hidden_size]
+    - positional information을 부여(cos과 sin이 있으면 정확한 위치를 알 수 있으므로)
 
-## 4.3 Attention modules
+- Attention modules
+    - $$attention1(x)$$ = $$ConvStep(W, x + timing)$$
+    - $$attention(source, target)$$ = $$Attend(source, ConvStep(W, attention1(target)))$$
+    - target에 timing이 더해지므로, source의 각 vector가 어느 곳으로 주로 가는지를 파악할 수 있음
 
-
-
-## 4.4 Autoregressive structure
+## 4.3 Auto-regressive structure
+- Long term dependency
+    - Long term dependency를 가지는 경우 NMT에서 좋은 성능을 보여줌
+    - auto-regressive model은 바로 전에 생성된 output뿐만 아니라 이전의 모든 output에 의존하므로 long term dependency가 높은 편
+    - sliceNet은 window를 넓혀 recpetive field의 크기를 증가시켜 long term dependency를 높임
 
 -----
 
