@@ -216,6 +216,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Depthwise-Separable-Convolutions-for-Neural-Machine-Translation(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1706.03059">paper</a></td>
   </tr>
+
+  <tr>
+    <td>30</td>
+    <td>denseNet[1] Densely Connected Convolutional Networks(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Densely-Connected-Convolutional-Networks(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1608.06993">paper</a></td>
+  </tr>
 </table>
 
 
