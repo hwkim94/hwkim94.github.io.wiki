@@ -8,7 +8,8 @@
 
 # 2. Introduction
 - auto-regressive convolution model
-    - 여태까지 예측한 것을 사용하여 다음에 나올 것을 예측하는 모델. 따라서, RNN처럼 여러 번 모델이 반복되는 구조를 가지게 된다. 단, Encoder 부분은 반복될 필요가 없이 convolution으로 한 번에 처리가 되므로, model은 output의 길이만큼만 반복되면 된다.
+    - 여태까지 예측한 것을 사용하여 다음에 나올 것을 예측하는 모델. 따라서, RNN처럼 여러 번 모델이 반복되는 구조를 가지게 된다. 
+    - **단, Encoder 부분은 반복될 필요가 없이 convolution으로 한 번에 처리가 되므로 decoder 부분에서만 output의 길이만큼만 반복되면 된다.**
     - RNN과 같이 순차적으로 처리하지 않아도, 한 번에넓은 범위의 time을 고려할 수가 있음
     - 하지만, convolution을 위한 parameter증가와 연산량의 증가가 문제가 됨
     - 이를 해결하기 위하여 Depthwise separable convolution 사용
@@ -179,7 +180,7 @@ DepthConv(W_{d}, y)_{(i,j)})_{(i,j)}$$
 
 ### 4.3.3 효과
 - Source Encoding 단계
-    - convolution을 사용하기 때문에 정보를 빠르게 encoding할 수 있다. 즉, RNN처럼 source를 encoding할 때 source length만큼 반복할 필요 없이 한 번만 convolution을 통해 encoding하면 된다.
+    - source를 encoding할 때 RNN처럼 source length만큼 반복할 필요 없이 한 번만 convolution을 통해 encoding하면 된다. 즉, convolution을 사용하기 때문에 정보를 빠르게 encoding할 수 있다.
     - convolution을 통하여 한 번에 넓은 범위의 time을 고려할 수 있어서 long term dependency도 넓다.
     - convolution을 통하여 더 많은 parameter를 사용하므로 source의 정보를 효율적으로 표현할 수 있다.  
     - convolution을 할 때 위치정보 timing를 추가하기 때문에 sequential한 data를 한 번에 처리 가능하다.
