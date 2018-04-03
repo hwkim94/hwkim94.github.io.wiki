@@ -35,7 +35,7 @@
     - **filter의 크기 = $$1 \times 1 \times D$$**
 
 - depthwise convolution
-    - $$DepthwiseConv(W,y)_{(i,j)}$$ = $$sigma_{w,h = 0}^{W,H} W_{(w,h)} \cdot y_{(i+w,j+h)}$$
+    - $$DepthwiseConv(W,y)_{(i,j,k)}$$ = $$sigma_{w,h = 0}^{W,H} W_{(w,h)} \cdot y_{(i+w,j+h,k)}$$
     - channel과는 독립적인 spatial한 convolution
     - d-th channel의 y_{(i,j,d)}~y_{(i+w,j+h,d)}의 정보를 합침, 즉, 한 channel내의 spatial한 정보만 연산 
     - **filter의 크기 = $$W \times H \times 1$$**
@@ -48,7 +48,11 @@
     - **filter의 크기 = $$W \times H  + D$$**
 
 - sub-separable convolution(grouped convolution)
-    - 
+    - $$SupSepConv(W,y)_{(i,j,k)}$$ = $$sigma_{w,h,d = 0}^{W,H,\frac{D}{g}} W_{(w,h,d)} \cdot y_{(i+w,j+h,kg+d)}$$
+    - input tensor의 channel을 g등분한 후, 각각에 대하여 regular convolution을 하고, 다시 concatenation
+    - regular convolution과 depthwise separable convolution의 중간에 위치
+    - **filter의 크기 = $$\frac{W \times H \times D}{g}$$**
+
 ## 3.2 Super-separable convolutions
 ## 3.3 Filter dilation and convolution window size
 
@@ -81,4 +85,5 @@
 
 # 8. Reference
 - [https://arxiv.org/abs/1706.03059](https://arxiv.org/abs/1706.03059)
+- [https://blog.yani.io/filter-group-tutorial/](https://blog.yani.io/filter-group-tutorial/)
 - Ybigta deepNLP-study
