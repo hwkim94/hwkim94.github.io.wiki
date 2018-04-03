@@ -62,10 +62,7 @@
 ## 3.3 Parameter count comparison across convolution types
 <table>
   <tr>
-      <th colspan="3">Parameter count comparison across convolution types</th>
-  </tr>
-  <tr>
-      <th colspan="3">n = filter width&height, c = input&output channel, g = number of group</th>
+      <th colspan="3">**Parameter count comparison across convolution types**</th>
   </tr>
   <tr>
     <th>Convolution</th>
@@ -88,13 +85,16 @@
   <tr>
     <td>g-sub-separable</td>
     <td>$$\frac{W \times H \times D}{g}$$</td>
-    <td>$$(n^{2} \times \frac{c}{g}) \times c</td>   
+    <td>$$(n^{2} \times \frac{c}{g}) \times c$$</td>   
   </tr>
 
   <tr>
     <td>g-super-separable</td>
     <td>$$W \times H + \frac{D}{g}$$</td>
     <td>$$(n^{2} + \frac{c}{g}) \times c$$</td>   
+  </tr>
+  <tr>
+      <th colspan="3">n = filter width&height, c = input&output channel, g = number of group</th>
   </tr>
 </table>
 
