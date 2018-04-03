@@ -1,6 +1,6 @@
 # 1. Abstract
 - Depthwise separable convolution 사용
-    - [Xeption](https://hwkim94.github.io/deeplearning/cnn/inception/xception/paperreview/2018/03/25/Xception1.html)으로 부터 영향을 받음
+    - [Xception](https://hwkim94.github.io/deeplearning/cnn/inception/xception/paperreview/2018/03/25/Xception1.html)으로 부터 영향을 받음
     - parameter와 연산의 수를 줄이지만, 설명력은 높여줌
 - convolution의 window를 증가시키고, [byteNet](https://hwkim94.github.io/deeplearning/bytenet/paperreview/2018/03/05/byteNet1.html)의 dilation을 모델에서 삭제
 
@@ -124,7 +124,7 @@
 -----
 
 # 5. Related Work
-- Xeption
+- Xception
 - byteNet
 - waveNet
 - mobileNet
