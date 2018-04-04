@@ -36,9 +36,6 @@
     - 즉, 더 쉽게 학습이 됨
     - regularizing 효과
 
-
-
-
 -----
 
 # 3. Related Work
@@ -51,6 +48,59 @@
 -----
 
 # 4. DenseNet
+## 4.1 resNet
+- $$x_{l}$$ = $$H_{l}(x_{l-1}) + x_{l-1}$$
+    - $$H_{l}(x)$$ = $$BN(ReLU(Conv(x)))$$
+    - previous layer의 정보가 summation으로 새로운 정보에 더해지므로 정보의 흐름을 방해하게 됨
+
+## 4.2 Dense connectivity
+![]()
+- $$x_{l}$$ = $$H_{l}([x_{0}, \cdots , x_{l-1}])$$
+    - $$H_{l}(x)$$ = $$BN(ReLU(3x3-Conv(x)))$$
+    - 모든 previous layer의 feature map(output)을 concatenate해서 새로운 정보를 만들어줌
+    - summation으로 연결되지 않으므로 정보가 섞이지 않음
+    - 각 layer의 output이 subsequent layer의 input으로 들어가기 때문에 identity function이 없어도 정보가 보존이 됨
+
+## 4.3 composite function
+- $$H_{l}$$은 composite function
+    - BN, ReLU, Conv로 구성
+
+## 4.4 Pooling layers(Transition layer)
+![]()
+- down sampling을 해주기 위해서 Network를 dense block으로 분리
+    - feature map의 차원이 바뀌는 경우에는 down sampling을 해줘야 함
+    - 중간에 down sampling을 해주는 layer를 Transition layer라고 함
+
+- Transition layer
+    - $$T(x)$$ = $$2X2-avgPooling(BN(1x1-Conv(X)))$$
+    - 각 dense block 사이에서 down sampling
+
+## 4.5 Growth rate
+- 각 $$H_{l}$$이 $$k$$개의 feature map을 만든다면, $$l$$-th layer의 input은 $$k_{0} + k \times (l-1)$$개
+    - $$k$$ = growth rate
+    - $$k_{0}$$ = input의 channel
+ 
+- denseNet은 narrow layer
+    - denseNet과 다른 모델의 가장 큰 차이점
+    - k=12와 같이 아주 적은 수의 parameter만 사용해도 성능이 좋음
+
+- 각 layer는 'collective knowledge'를 합치는 역할을 수행
+    - 모든 previous feature map을 concatenate하여 convolution하므로 정보를 합치는 역할
+    - $$k$$가 'growth rate'라고 불릴 수 있는 이유는 $$k$$의 크기를 제한하며 previous layer의 정보를 얼마나 많이 표현하는지를 제어할 수 있기 때문
+
+
+## 4.6 Bottleneck layers
+- denseNet-B
+    - $$H_{l}$$ = $$BN(ReLU(1x1-Conv(BN(ReLU(3x3-Conv(x))))))$$
+    - output은 $$k$$개의 feature map 밖에 되지 않지만, 그에 비해 input은 굉장히 많은 편
+    - 따라서, 먼저 1x1 convolution을 수행하여 연산의 효율성을 높이는 방법을 사용 
+    - 1x1 convolution으로 $$4k$$개의 feature map을 만듦
+
+## 4.7 Compression
+- transition layer에서
+
+
+## 4.8 Implementation Details
 
 -----
 
