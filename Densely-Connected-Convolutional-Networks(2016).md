@@ -85,8 +85,9 @@
     - k=12와 같이 아주 적은 수의 parameter만 사용해도 성능이 좋음
 
 - 각 layer는 'collective knowledge'를 합치는 역할을 수행
+    - 'collective knowledge'라고 불리는 이유는 각 layer에서의 정보를 모두 concatenation을 통해 합치기 때문
     - 모든 previous feature map을 concatenate하여 convolution하므로 정보를 합치는 역할
-    - $$k$$가 'growth rate'라고 불릴 수 있는 이유는 $$k$$의 크기를 제한하며 previous layer의 정보를 얼마나 많이 표현하는지를 제어할 수 있기 때문
+    - **$$k$$가 'growth rate'라고 불릴 수 있는 이유는 $$k$$의 크기를 제한하며 previous layer의 정보를 얼마나 많이 표현하는지를 제어할 수 있기 때문**
 
 
 ## 4.6 Bottleneck layers
@@ -101,6 +102,9 @@
 
 
 ## 4.8 Implementation Details
+- 보통 3개의 dense block으로 architecture 구성
+
+
 
 -----
 
