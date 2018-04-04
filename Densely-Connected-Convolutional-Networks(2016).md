@@ -50,20 +50,20 @@
 # 4. DenseNet
 ## 4.1 resNet
 - $$x_{l}$$ = $$H_{l}(x_{l-1}) + x_{l-1}$$
-    - $$H_{l}(x)$$ = $$BN(ReLU(Conv(x)))$$
+    - $$H_{l}(x)$$ = BN, ReLU, Conv로 구성
     - previous layer의 정보가 summation으로 새로운 정보에 더해지므로 정보의 흐름을 방해하게 됨
 
 ## 4.2 Dense connectivity
 ![]()
 - $$x_{l}$$ = $$H_{l}([x_{0}, \cdots , x_{l-1}])$$
-    - $$H_{l}(x)$$ = $$BN(ReLU(3x3-Conv(x)))$$
+    - $$H_{l}(x)$$ = $$3X3-Conv(ReLU(BN(x)))$$
     - 모든 previous layer의 feature map(output)을 concatenate해서 새로운 정보를 만들어줌
     - summation으로 연결되지 않으므로 정보가 섞이지 않음
     - 각 layer의 output이 subsequent layer의 input으로 들어가기 때문에 identity function이 없어도 정보가 보존이 됨
 
 ## 4.3 composite function
 - $$H_{l}$$은 composite function
-    - BN, ReLU, Conv로 구성
+    - BN, ReLU, Conv의 합성함수
 
 ## 4.4 Pooling layers(Transition layer)
 ![]()
@@ -89,27 +89,36 @@
     - 모든 previous feature map을 concatenate하여 convolution하므로 정보를 합치는 역할
     - **$$k$$가 'growth rate'라고 불릴 수 있는 이유는 $$k$$의 크기를 제한하며 previous layer의 정보를 얼마나 많이 표현하는지를 제어할 수 있기 때문**
 
-
 ## 4.6 Bottleneck layers
 - denseNet-B
-    - $$H_{l}$$ = $$BN(ReLU(1x1-Conv(BN(ReLU(3x3-Conv(x))))))$$
+    - $$H_{l}$$ = $$3X3-Conv(ReLU(BN(1X1-Conv(ReLU(BN(x))))))$$
     - output은 $$k$$개의 feature map 밖에 되지 않지만, 그에 비해 input은 굉장히 많은 편
-    - 따라서, 먼저 1x1 convolution을 수행하여 연산의 효율성을 높이는 방법을 사용 
-    - 1x1 convolution으로 $$4k$$개의 feature map을 만듦
+    - 따라서, 먼저 1x1 convolution을 수행하여 feature map을 줄이는 방식으로 연산의 효율성을 높이는 방법을 사용 
+    - 실험에서는, 1x1 convolution을 통해 $$4k$$개의 feature map으로 줄임
 
 ## 4.7 Compression
-- transition layer에서
+- denseNet-C
+    - transition layer에서도 1x1 convolution을 통해 feature map의 수를 줄여줄 수 있음
+    - dense block에서 총 $$m$$개의 feature map을 가지고 있다면, $$\theta m$$$개로 줄일 수 있음
+    - $$\theta$$ = 1일 경우에는 feature map의 수가 변하지 않으며, $$\theta$$ < 1일 경우는 feature map의 수가 감소
+    - $$\theta$$ < 1일 경우를 denseNet-C라고 명명
+    - 실험에서는, $$\theta$$ = 0.5 사용
 
+- denseNet-BC
+    - - denseNet-C와 denseNet-C의 기법을 모두 사용했을 경우를 지칭
 
 ## 4.8 Implementation Details
+![]()
 - 보통 3개의 dense block으로 architecture 구성
-
-
 
 -----
 
 # 5. Experiment
 ## 5.1 Dataset
+- CIFAR
+- SVHN
+- ImageNet
+
 ## 5.2 Training
 ## 5.3 Classification Results on CIFAR and SVHN
 ## 5.4 Classification Results on ImageNet
