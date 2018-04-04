@@ -179,8 +179,6 @@
 - parameter의 수가 기존의 다른 모델보다 훨씬 적다.
 - parameter의 수가 증가하더라도 성능이 저하되거나 overfitting이 발생하지는 않는다.
  
-
-
 -----
 
 # 8. Reference
