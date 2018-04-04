@@ -54,7 +54,7 @@
     - previous layer의 정보가 summation으로 새로운 정보에 더해지므로 정보의 흐름을 방해하게 됨
 
 ## 4.2 Dense connectivity
-![]()
+![dense](https://files.slack.com/files-pri/T1J7SCHU7-FA089DNN5/dense1.png?pub_secret=5217a542bf)
 - $$x_{l}$$ = $$H_{l}([x_{0}, \cdots , x_{l-1}])$$
     - $$H_{l}(x)$$ = $$3X3-Conv(ReLU(BN(x)))$$
     - 모든 previous layer의 feature map(output)을 concatenate해서 새로운 정보를 만들어줌
@@ -66,7 +66,7 @@
     - BN, ReLU, Conv의 합성함수
 
 ## 4.4 Pooling layers(Transition layer)
-![]()
+![dense2](https://files.slack.com/files-pri/T1J7SCHU7-FA0QD46JE/dense2.png?pub_secret=3272153d65)
 - down sampling을 해주기 위해서 Network를 dense block으로 분리
     - feature map의 차원이 바뀌는 경우에는 down sampling을 해줘야 함
     - 중간에 down sampling을 해주는 layer를 Transition layer라고 함
@@ -108,7 +108,7 @@
     - - denseNet-C와 denseNet-C의 기법을 모두 사용했을 경우를 지칭
 
 ## 4.8 Implementation Details
-![]()
+![param](https://files.slack.com/files-pri/T1J7SCHU7-FA089EGUR/feature.png?pub_secret=e88fef874f)
 - 보통 3개의 dense block으로 architecture 구성
 
 -----
@@ -125,7 +125,7 @@
 - 30~60 epoch
 
 ## 5.3 Classification Results on CIFAR and SVHN
-![result1]()
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FA0MC2PMZ/result.png?pub_secret=2902936234)
 - capacity
     - 모델의 크기가 커질수록 성능이 좋아진다.
     - resNet에서의 overfitting 등 최적화 문제가 없다.
@@ -137,10 +137,11 @@
     - parameter의 수가 적으므로 overfitting의 위험성이 낮다.
 
 ## 5.4 Classification Results on ImageNet
-![result2]()
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FA0QD5334/result2.png?pub_secret=b9b69ca266)
 -----
 
 # 6. Discussion
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-FA0UAQ9LM/result3.png?pub_secret=d609445f39)
 -resnet1001이 성능이 더 좋음
 
 -----
