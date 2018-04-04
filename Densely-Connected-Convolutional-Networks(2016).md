@@ -138,15 +138,48 @@
 
 ## 5.4 Classification Results on ImageNet
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-FA0QD5334/result2.png?pub_secret=b9b69ca266)
+
 -----
 
 # 6. Discussion
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-FA0UAQ9LM/result3.png?pub_secret=d609445f39)
--resnet1001이 성능이 더 좋음
+- Model compactness
+    - 모든 layer가 연결되어있고, feature들을 재사용하므로 굉장히 compact한 모델이다.
+
+- Parameter efficiency
+    - denseNet-BC가 denseNet 중에서 가장 성능이 좋다.
+    - denseNet은 resNet보다 parameter가 더 적지만 성능이 좋다.
+
+- Implicit Deep Supervision
+    - denseNet의 layer는 모두 연결되어있기 때문에 gradient를 전달받을 수 있어서 각 layer에 classifier가 있는 효과를 보여준다.
+
+- Stochastic vs. deterministic connection
+    - resNet-1001의 성능이 denseBC-100 보다 더 좋은 성능을 보여준다.
+    - stochastic depth regularization of residual network의 경우, layer간의 연결을 random하게 끊어줘서 주변의 layer와 direct connection을 만들어주는데, 이것을 반복하는 것은 denseNet의 연결과 비슷한 connectivity를 가지게 한다. 
+    - 즉, random하게 여러 layer와 direct connection을 가지게 되므로 denseNet과 비슷한 효과를 가진다.
+
+- Feature reuse
+![result4](https://files.slack.com/files-pri/T1J7SCHU7-FA0UDPRAR/result4.png?pub_secret=3a847ca2c5)
+- 각 dense block에서 layer의 weight가 적절히 분포
+    - block 앞단의 feature역시 그 block내에서 직접적으로 활용된다는 것을 의미
+
+- transition layer도 weight가 적절히 분포
+    - Network가 전체적으로 정보의 전달이 잘되는 것을 의미
+
+- 두 번째, 세 번째 densce block의 첫 번째 layer의 경우 weight가 거의 없음
+    - denseNet-BC의 경우 정보가 잘 압축되어 있고, 정보를 잘 표현하고 있어서 그대로 유지시키는 것을 의미 
+
+- classification layer의 weight가 비교적 중요도가 떨어져보이는 부분이 많아보임
+    - 하지만, 이것은 classification layer의 경우 마지막으로 생성된 feature map에 집중하는 것을 의미
 
 -----
 
 # 7. Conclusion
+- denseNet은 서로 다른 layer끼리 연결되어 있도록 구성된다.
+- parameter의 수가 기존의 다른 모델보다 훨씬 적다.
+- parameter의 수가 증가하더라도 성능이 저하되거나 overfitting이 발생하지는 않는다.
+ 
+
 
 -----
 
