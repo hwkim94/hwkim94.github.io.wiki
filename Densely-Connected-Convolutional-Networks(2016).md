@@ -120,12 +120,28 @@
 - ImageNet
 
 ## 5.2 Training
-## 5.3 Classification Results on CIFAR and SVHN
-## 5.4 Classification Results on ImageNet
+- SGD
+- learning rate = 0.1
+- 30~60 epoch
 
+## 5.3 Classification Results on CIFAR and SVHN
+![result1]()
+- capacity
+    - 모델의 크기가 커질수록 성능이 좋아진다.
+    - resNet에서의 overfitting 등 최적화 문제가 없다.
+
+- parameter efficiency
+    - parameter가 더 적고, layer의 수가 더 적어도 다른 모델보다 훨씬 성능이 좋다.
+
+- overfitting
+    - parameter의 수가 적으므로 overfitting의 위험성이 낮다.
+
+## 5.4 Classification Results on ImageNet
+![result2]()
 -----
 
 # 6. Discussion
+-resnet1001이 성능이 더 좋음
 
 -----
 
