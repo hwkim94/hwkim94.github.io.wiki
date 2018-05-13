@@ -227,7 +227,7 @@
   <tr>
     <td>31</td>
     <td>waveNet[1] WAVENET: A GENERATIVE MODEL FOR RAW AUDIO(2016)</td>
-    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Densely-Connected-Convolutional-Networks(2016)">review</a></td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/WAVENET:-A-GENERATIVE-MODEL-FOR-RAW-AUDIO(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1609.03499">paper</a></td>
   </tr>
 </table>
