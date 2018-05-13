@@ -1,7 +1,8 @@
 # 1. Abstract
 - WaveNet은 raw audio waveform을 generation하는 neural network
-    - Probabilistic, autoregressive한 모델 
-
+    - probabilistic, autoregressive한 모델
+    - 즉, audio sample의 확률분포는 바로 이전 순간의 조건부로 결정됨
+    - raw audio : 가공되지않은 형태의 압축안된 오디오를 저장하기 위한 컴퓨터 포맷
 -----
 
 # 2. Introduction
