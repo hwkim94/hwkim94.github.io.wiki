@@ -1,4 +1,6 @@
 # 1. Abstract
+- WaveNet은 raw audio waveform을 generation하는 neural network
+    - Probabilistic, autoregressive한 모델 
 
 -----
 
