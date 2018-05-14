@@ -1,0 +1,1 @@
+https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf
