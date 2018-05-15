@@ -237,8 +237,16 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Resilient-Distributed-Datasets:-A-Fault-Tolerant-Abstraction-for-In-Memory-Cluster-Computing(2012)">review</a></td>
     <td><a href="https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf">paper</a></td>
   </tr>
+
+  <tr>
+    <td>33</td>
+    <td>Distributed DL[1] Parallel and Distributed Deep Learning(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Parallel-and-Distributed-Deep-Learning(2016)">review</a></td>
+    <td><a href="https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf">paper</a></td>
+  </tr>
 </table>
 
+https://github.com/hwkim94/hwkim94.github.io/wiki/Parallel-and-Distributed-Deep-Learning(2016)
 
 <table>
   <tr>
