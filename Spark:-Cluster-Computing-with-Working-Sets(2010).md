@@ -64,8 +64,22 @@
 -----
 
 # 5. Implementation
+- RDD는 아래의 interface를 상속받아 생성
+    - getPartitions()
+    - getIterator(partition)
+    - getPreferredLoactions(partition)
 
+## 5.1 Shared Variable
+- Broadcast variable
+    - broadcast variable로 지정이 되면, hdfs 등 file system에 저장됨
+    - 해당 variable을 불러올 때, 우선 value가 cache에 있는지 확인하고, 없으면 file system에서 불러옴
 
+- Accumulator
+    - 각 node에서 task가 끝나면, accumulator의 update 정보를 driver로 전송하고, driver는 이 정보들을 취합 update
+
+## 5.2 Interpreter Integration
+- 초기에는 scala interpreter에 Spark를 얹어두는 식으로 개발
+    - scala가 각 line을 singleton class로 다루는 점을 활용
 
 -----
 
