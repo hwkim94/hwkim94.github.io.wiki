@@ -49,10 +49,10 @@
 - CNN의 한 layer에서 사용되는 filter가 많으므로 filter도 matrix의 형태가 됨
 - 최종적으로 이 matrix들을 multiplication해주면 한 layer에서의 convolution 결과가 나옴
 - ex) kernal size = $$2x2$$이고, stride=1 인 convolution
-    - $$v1 = (image_{1,1}, image_{1,2}, image_{2,1}, image_{2,2})$$
-    - $$v2 = (image_{1,2}, image_{1,3}, image_{2,2}, image_{2,3})$$ ...
-    - $$k1 = (k_{1,1}, k_{1,2}, k_{2,1}, k_{2,2})$$
-    - $$V = \begin{bmatrix} v1\\ v2\\ v3\\ \cdots \end{bmatrix}$$, $$K = \begin{bmatrix} k1 & k2 & k3 & \cdots \end{bmatrix}$$
+    - $$v_1 = (image_{1,1}, image_{1,2}, image_{2,1}, image_{2,2})$$
+    - $$v_2 = (image_{1,2}, image_{1,3}, image_{2,2}, image_{2,3})$$ ...
+    - $$k_1 = (k_{1,1}, k_{1,2}, k_{2,1}, k_{2,2})$$
+    - $$V = \begin{bmatrix} v_1\\ v_2\\ v_3\\ \cdots \end{bmatrix}$$, $$K = \begin{bmatrix} k_1 & k_2 & k_3 & \cdots \end{bmatrix}$$
     - $$convoluion(image)$$ = $$VK$$
 
 ## 4.2 Results
