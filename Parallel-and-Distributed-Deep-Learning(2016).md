@@ -19,6 +19,21 @@
 -----
 
 # 3. Parallel and Distributed Methods
+## 3.1 Local Training 
+- multi-core processing
+    - 아래의 두 가지 방법 존재
+    - 각 레이어에서 여러 이미지를 한 번에 처리
+    - 병렬로 여러 mini-batch의 SGD를 수행
+
+- GPU 사용
+    - matrix multiplication과 같이 intensive computation에 유리
+
+- multi-core processing, GPU 모두 사용
+    - 모든 core가 GPU를 공유하여 intensive computation을 GPU에서 처리
+
+## 3.2 Distributed training
+- Data Parallelism
+- Model Parallelsm
 
 -----
 
