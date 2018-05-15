@@ -226,9 +226,23 @@
 
   <tr>
     <td>31</td>
-    <td>waveNet[1] WAVENET: A GENERATIVE MODEL FOR RAW AUDIO(2016)</td>
-    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/WAVENET:-A-GENERATIVE-MODEL-FOR-RAW-AUDIO(2016)">review</a></td>
-    <td><a href="https://arxiv.org/abs/1609.03499">paper</a></td>
+    <td>Spark[1] Spark: Cluster Computing with Working Sets(2010)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Spark:-Cluster-Computing-with-Working-Sets(2010)">review</a></td>
+    <td><a href="http://static.usenix.org/legacy/events/hotcloud10/tech/full_papers/Zaharia.pdf">paper</a></td>
+  </tr>
+
+  <tr>
+    <td>31</td>
+    <td>Spark[1] Spark: Cluster Computing with Working Sets(2010)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Spark:-Cluster-Computing-with-Working-Sets(2010)">review</a></td>
+    <td><a href="http://static.usenix.org/legacy/events/hotcloud10/tech/full_papers/Zaharia.pdf">paper</a></td>
+  </tr>
+
+  <tr>
+    <td>32</td>
+    <td>Spark[2] Resilient Distributed Datasets: A Fault Tolerant Abstraction for In Memory Cluster Computing(2012)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Resilient-Distributed-Datasets:-A-Fault-Tolerant-Abstraction-for-In-Memory-Cluster-Computing(2012)">review</a></td>
+    <td><a href="https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf">paper</a></td>
   </tr>
 </table>
 
