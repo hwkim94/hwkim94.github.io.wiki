@@ -32,7 +32,12 @@
 
 ## 3.2 Distributed training
 - Data Parallelism
-- Model Parallelsm
+    - data가 너무 큰 경우, 각 node에 분산하여 저장
+    - 즉, 각 node에서 모델을 학습시키고 제일 weight의 평균이나 제일 좋은 모델을 뽑는 방식으로 모델을 최종선택
+
+- Model Parallelism
+    - model이 너무 큰 경우, 각 node마다 처리하는 layer를 분산하여 처리
+    - 즉, 각 node에서 맡은 model의 일부분을 처리한 후 합쳐서 다음 layer를 맡은 node로 넘겨주는 방식
 
 -----
 
