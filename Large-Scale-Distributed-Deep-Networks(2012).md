@@ -37,10 +37,13 @@
 -----
 
 # 4. Model parallelism
+![Model parallelism](https://files.slack.com/files-pri/T1J7SCHU7-FAR4KPHSS/mp.png?pub_secret=12c6aad9a2)
 
 -----
 
 # 5. Distributed optimization algorithms
+![Distributed optimization](https://files.slack.com/files-pri/T1J7SCHU7-FAR4KN6NS/dis.png?pub_secret=fa296ba9be)
+
 ## 5.1 Downpour SGD
 ## 5.2 Sandblaster L-BFGS
 
