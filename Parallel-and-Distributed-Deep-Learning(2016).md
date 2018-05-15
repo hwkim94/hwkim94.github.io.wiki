@@ -1,10 +1,20 @@
 # 1. Abstract
+- 병렬/분산처리 환경에서의 DL 경험적 연구
+- synchronous/asynchronous weight update algorithms 탐구
+    - Parallel SGD, ADMM, Downpour SGD 등
 
 -----
 
 # 2. Introduction
 ## 2.1 Deep Learning
+- DL은 data의 g correlation structures을 비지도학습으로 찾아내는 것에 적합
+    - NLP, Computer Vision에 적합
+
+- data의 정보가 각 layer에 weight의 형태로 분산되어있고, 이 정보들을 합쳐서 원하는 목적을 이루는 형태의 모델
+
 ## 2.2 Need for Parallel and Distributed Algorithms in Deep Learning
+- DL의 경우 parameter가 너무 많아지므로 학습시키는 시간이 너무 오래거림
+    - 따라서, 병렬처리 및 분산처리가 필수적 
 
 -----
 
