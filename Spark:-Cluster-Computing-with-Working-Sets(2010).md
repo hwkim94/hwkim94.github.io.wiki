@@ -1,15 +1,51 @@
 # 1. Abstract
+- **기존의 Hadoop 등 분산처리 framework는 비순환적인 데이터 흐름의 모델에 적합하기 때문에, 여러 operation에 대해 data를 재사용할 경우에는 비효율적(머신러닝 등)**
+
+- Spark
+    - iterative algorithm, interactive data analysis에 효율적으로 대처하기 위한 framework
+    - RDD(resilient distributed dataset) : read-only, fault-tolerant collection of partitioned object
 
 -----
 
 # 2. Introduction
+- 기존의 분산처리 framework는 data를 재사용하는 모델에 비효율적
+    - iterative job : 데이터를 재사용할 때마다 디스크에서 데이터를 불러와야함(머신러닝 등)
+    - interactive analytics : SQL과 유사한 query를 통해 data를 탐색할 때, 각 query마다 데이터를 불러와야 함 
+
+- Spark는 RDD를 통해 위의 단점을 극복
+     - **RDD를 cache에 올려서 재사용할 때 효율적으로 사용가능**
+     - lineage(계보)를 통하여 fault-tolerant : RDD에 문제가 생기면 다시 만들 수 있는 밑그림
 
 -----
 
 # 3. Programming Model
 ## 3.1 Resilient Distributed Datasets(RDDs) 
+- read-only
+    - RDD 자체를 바꾸지 않으므로, RDD를 어떻게 만드는지 방법(lineage)을 알면 항상 만들어낼 수 있음
+
+- lineage
+    - RDD가 굳이 물리적데이터로 존재할 필요 없이, 어떻게 만들어지는지에 대한 정보만 가지고 있어도 됨
+    - 따라서 RDD에 문제가 생겼을 때, 언제든지 새롭게 compute할 수 있음
+
+- RDD를 만드는 방법들
+    - *HDFS*에서 불러오기    
+    - array, list 등 python/scala 등의 언어로 생성된 collection을 RDD로 바꾸는 *parallelizing*
+    - 기존의 RDD에 연산을 통해 새로운 RDD를 만들어내는 *transformation*
+    - *persistence*를 통하여 lazy execution으로 RDD를 구체화하여 cache 혹은 디스크에 올리기
+
 ## 3.2 Parallel Operations
+- reduce(), collect(), foreach() 등의 연산
+- group연산 등을 지원할 예정
+
 ## 3.3 Shared Variables
+- Broadcast Variable
+    - read-only
+    - look-up table과 같은 역할
+    - large-scale data가 여러 연산에서 사용될 경우, 해당 데이터를 모든 node에 공유하여 필요할 때마다 각 node에서 접근
+
+- Accumulator
+    - add-only
+    - driver에서만 접근 가능하며, 각 node의 task를 수집(count 등의 작업)
 
 -----
 
