@@ -68,14 +68,20 @@
 -----
 
 # 6. Results
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FAP7TQFPT/result.png?pub_secret=ec35b6cb99)
 
 -----
 
 # 7. Related Work
+- Distributed Shared Memory
+- Cluster Computing Frameworks
+- Language Integration
+- Lineage
 
 -----
 
 # 8. Discussion and Future Work
+**RDD는 cluster computation환경에서 iterative, interactive computation에 적합하다.**
 
 -----
 
