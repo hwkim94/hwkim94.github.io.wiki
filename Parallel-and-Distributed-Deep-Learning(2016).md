@@ -103,7 +103,15 @@
 
 ### 6.1.2 Alternating Direction Method of Multipliers SGD(ADMM SGD)
 - Algorithm Design
-    - 
+    - 각 node에서 data들로 SGD를 수행하여 각 node에 있는 모델의 weight update
+    - 각 node의 weight를 driver로 보낸 후, driver에서 ADMM algorithm으로 weight update
+    - 모든 node들로 weight 재분배
+
+- ADMM algorithm : 라그랑주 승수법을 활용한 최적화 방식
+    - 각 node에서 update된 weight는 loss function $$f_{k}(x_{k}) = loss_k$$를 성립
+    - 따라서, driver의 weight로 만들어진 loss function $$f$$는 $$f(x_{k}) = loss_k$$를 만족하는 제약조건을 가지게 됨
+    - 즉, $$f(x_{k}) = loss_k$$를 만족하고, 전체 data $$x = \sum{x_{k}}$$에 대하여 loss function의 값 $$f(x)$$를 최소화하는 최적화 문제
+    - 라그랑주 승수법을 통하여 전체 data $$x$$에 대해 loss function $$f(x)$$를 최소화하는 weight를 찾아낼 수 있음
 
 - Parallel SGD의 경우, data를 shuffle하는 과정에서 bottleneck현상이 발생
     - ADMM SGD은 shuffle과정이 없음
@@ -141,3 +149,4 @@
 # 8. Reference
 - [https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf](https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf)
 - [https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=220512373842&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F](https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=220512373842&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)
+- [http://kiss.kstudy.com/thesis/thesis-view.asp?key=3564716](http://kiss.kstudy.com/thesis/thesis-view.asp?key=3564716)
