@@ -86,7 +86,10 @@
 # 6. Data Parallelism
 ![data](https://files.slack.com/files-pri/T1J7SCHU7-FAPS9NR3L/sgd.png?pub_secret=71b1ed88c4)
 
-## 6.1 Synchronous update
+## 6.1 Synchronous(동기화) update
+- 모든 mini-batch의 gradient는 같은 weight를 사용하여 계산됨 
+- 모든 mini-batch의 gradient가 계산될 때까지 기다린 후, gradient의 update 발생(synchronization)
+
 ### 6.1.1 Parallel SGD
 ### 6.1.2 Alternating Direction Method of Multipliers SGD
 
