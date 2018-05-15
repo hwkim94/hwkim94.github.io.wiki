@@ -246,8 +246,6 @@
   </tr>
 </table>
 
-https://github.com/hwkim94/hwkim94.github.io/wiki/Parallel-and-Distributed-Deep-Learning(2016)
-
 <table>
   <tr>
       <th colspan="4">Implementation</th>
