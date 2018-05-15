@@ -1,12 +1,38 @@
 # 1. Abstract
+- TensorFlow의 전신인 DistBelief를 공개한 논문
+- large-scale distributed training을 위한 algorithm 소개
+    - Downpour SGD, Sandblaster L-BFGS
 
 -----
 
 # 2. Introduction
+- DL의 경우 parameter와 data 등 scale이 커지면 accuracy도 높아짐
+- GPU를 사용하면 학습속도가 빨라짐
+    - 하지만, data의 용량이 너무 커서 GPU 혹은 CPU 용량에 적합하지 않아 사용이 불가능할 수도 있음
+    - model의 scale을 낮춰 학습시키는 방법도 있지만, scale을 크게하는 것이 성능이 좋음
+
+- 따라서, cluster환경을 통한 distributed learning을 framework인 DistBelief를 통해 제시
+    - Model Parallelism within(via multi-threading) & across(via message passing) machine
+    - Data Parallelism
+
+- Downpour SGD
+    - asynchronous SGD
+    - Adagrad adaptive learning rates와 결합될 경우, nonconvex optimization에서도 좋은 성능
+
+- L-BFGS
+    - 다양한 종류의 SGD보다 성능이 훨씬 좋거나 비슷
+
+- model의 size가 커질 경우, GPU보다 훨씨 빠름
+- parameter의 개수가 커질 경우, ImageNet에서 state-of-the-art
 
 -----
 
 # 3. Previous work
+- machine learning algorithm
+- convex
+- distributing gradient computation
+- Model Parallelism, Data Parallelism
+- MapReduce, GraphLab
 
 -----
 
@@ -25,6 +51,7 @@
 -----
 
 # 7. Conclusions
+** cluster of machines to train even modestly sized deep networks significantly faster than a GPU**
 
 -----
 
