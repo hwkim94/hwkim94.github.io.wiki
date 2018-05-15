@@ -105,13 +105,11 @@
 ### 6.2.1 Downpour SGD
 - parameter server는 shard(조각)으로 나누어져 있으며, 각 shard마다 담당하는 parameter가 다름 
 - node끼리 묶여 각 group으로 구성하고, 모델의 parameter를 각 group에 복사
-    - group 내에서 각 node마다 담당하는 parameter가 다르도록 Model Parallelism
-
+- group 내에서 각 node마다 담당하는 parameter가 다르도록 Model Parallelism
 - 각 group에 있는 data들을 사용하여 loss를 계산하고, 각 node에서 담당하는 parameter에 대해서만 gradient를 계산
-    - group에 있는 node에서 gradient 계산이 끝나면 종합하여 parameter server로 보냄
-
+- group에 있는 node에서 gradient 계산이 끝나면 종합하여 parameter server로 보냄
 - parameter server에서는 각 node가 담당하는 parameter를 보유한 shard에서만 update 진행
-    - 해당 shard에서 새로운 weight를 계산하여 다시 node로 보냄
+- 해당 shard에서 새로운 weight를 계산하여 다시 node로 보냄
 
 - 위의 과정이 다양한 group에서 진행되므로, 각 node들은 parameter server를 통해 비동기적으로 parameter를 공유
 
