@@ -1,6 +1,6 @@
 # 1. Abstract
 - 병렬/분산처리 환경에서의 DL 경험적 연구
-- synchronous/asynchronous weight update algorithms 탐구
+- Data Parallelism의 synchronous/asynchronous weight update algorithms 탐구
     - Parallel SGD, ADMM, Downpour SGD 등
 
 -----
@@ -81,6 +81,7 @@
 -----
 
 # 7. Conclusion and Future Work
+- data set의 크기와 model의 크기가 커질수록 학습시간이 오래 걸리게되므로 parallel/distributed 환경에서 학습해야한다. 
 
 -----
 
