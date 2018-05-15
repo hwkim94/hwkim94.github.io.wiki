@@ -50,6 +50,9 @@
 -----
 
 # 6. Experiments
+## 6.1 Model parallelism benchmarks
+## 6.2 Optimization method comparisons
+## 6.3 Application to ImageNet
 
 -----
 
