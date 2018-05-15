@@ -35,6 +35,7 @@
 
 ## 3.2 Parallel Operations
 - reduce(), collect(), foreach() 등의 연산
+- RDD는 구체화되지 않은 lazy RDD상태로 존재하며 reduce()등 action 연산을 통해서 구체화됨
 - group연산 등을 지원할 예정
 
 ## 3.3 Shared Variables
@@ -51,8 +52,14 @@
 
 # 4. Examples
 ## 4.1 Text Search
+![text](https://files.slack.com/files-pri/T1J7SCHU7-FAP397J0Y/text.png?pub_secret=5668438336)
+
 ## 4.2 Logistic Regression
+![lr](https://files.slack.com/files-pri/T1J7SCHU7-FAP396XNU/lr.png?pub_secret=d8a46eba6f)
+
 ## 4.3 Alternating Least Squares
+![als](https://files.slack.com/files-pri/T1J7SCHU7-FAP39797A/als.png?pub_secret=5395789900)
+- collaborative filtering에 사용되는 알고리즘
 
 -----
 
