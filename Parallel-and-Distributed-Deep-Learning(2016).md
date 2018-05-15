@@ -43,9 +43,26 @@
 
 # 4. Empirical analysis: CPU versus GPU time
 ## 4.1 Parallel Implementation of Convolution in Caffe
+- CNN의 경우 하나의 kernel이 하나의 image를 slide하는 형태
+    - convolution이 발생하는 image의 부분을 각각의 vector로 만든 후, 이 vector들을 쌓아서 matrix형태로 만듦
+
+- CNN의 한 layer에서 사용되는 filter가 많으므로 filter도 matrix의 형태가 됨
+- 최종적으로 이 matrix들을 multiplication해주면 한 layer에서의 convolution 결과가 나옴
+- ex) kernal size = $$2x2$$이고, stride=1 인 convolution
+    - $$v1 = (image_{1,1}, image_{1,2}, image_{2,1}, image_{2,2})$$
+    - $$v2 = (image_{1,2}, image_{1,3}, image_{2,2}, image_{2,3})$$ ...
+    - $$k1 = (k_{1,1}, k_{1,2}, k_{2,1}, k_{2,2})$$
+    - $$V = \begin{bmatrix} v1\\ v2\\ v3\\ \cdots \end{bmatrix}$$, $$K = \begin{bmatrix} k1 & k2 & k3 & \cdots \end{bmatrix}$$
+    - $$convoluion(image)$$ = $$VK$$
+
 ## 4.2 Results
+- GPU가 CPU보다 훨씬 성능이 좋음
+
 ### 4.2.1 Convolution Layer
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FAQSD9E3H/result1.png?pub_secret=8c999d97df)
+
 ### 4.2.2 Fully Connected Layer 
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAP4GRGMN/result2.png?pub_secret=b8fa158594)
 
 -----
 
