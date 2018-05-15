@@ -84,17 +84,36 @@
 -----
 
 # 6. Data Parallelism
+## 6.1 Synchronous(동기화) Update
 ![data](https://files.slack.com/files-pri/T1J7SCHU7-FAPS9NR3L/sgd.png?pub_secret=71b1ed88c4)
-
-## 6.1 Synchronous(동기화) update
 - 모든 mini-batch의 gradient는 같은 weight를 사용하여 계산됨 
-- 모든 mini-batch의 gradient가 계산될 때까지 기다린 후, gradient의 update 발생(synchronization)
+- 모든 mini-batch의 gradient가 계산될 때까지 기다린 후, gradient를 통한 weight update(synchronization)
 
 ### 6.1.1 Parallel SGD
 ### 6.1.2 Alternating Direction Method of Multipliers SGD
 
-## 6.2 Asynchronous Update Methods
+## 6.2 Asynchronous Update
+![Asynchronous](https://files.slack.com/files-pri/T1J7SCHU7-FAQ0DKL9Y/as.png?pub_secret=42b429272c)
+- Synchronous update 방식은 parameter server의 parameter가 update되기 전에 모든 node의 gradient가 계산될 때까지 기다려야함
+    - bandwidth(대역폭)이 제한되어 있으므로, weight를 순차적으로 update해야함
+    - 따라서, communication bottleneck 현상이 발생하므로 비효율적
+
+- Asynchronous update
+    - 다른 mini-batch에 복사된 model replicas에 상관없이 gradient가 update
+    - parameter server의 shard끼리도 독립적으로 weight update
+
 ### 6.2.1 Downpour SGD
+- parameter server는 shard(조각)으로 나누어져 있으며, 각 shard마다 담당하는 parameter가 다름 
+- node끼리 묶여 각 group으로 구성하고, 모델의 parameter를 각 group에 복사
+    - group 내에서 각 node마다 담당하는 parameter가 다르도록 Model Parallelism
+
+- 각 group에 있는 data들을 사용하여 loss를 계산하고, 각 node에서 담당하는 parameter에 대해서만 gradient를 계산
+    - group에 있는 node에서 gradient 계산이 끝나면 종합하여 parameter server로 보냄
+
+- parameter server에서는 각 node가 담당하는 parameter를 보유한 shard에서만 update 진행
+    - 해당 shard에서 새로운 weight를 계산하여 다시 node로 보냄
+
+- 위의 과정이 다양한 group에서 진행되므로, 각 node들은 parameter server를 통해 비동기적으로 parameter를 공유
 
 -----
 
@@ -105,3 +124,4 @@
 
 # 8. Reference
 - [https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf](https://web.stanford.edu/~rezab/classes/cme323/S16/projects_reports/hedge_usmani.pdf)
+- [https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=220512373842&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F](https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=220512373842&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)
