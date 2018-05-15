@@ -67,10 +67,24 @@
 -----
 
 # 5. Stochastic Gradient Descent
+- Gradient Descent
+    - $$w$$ = $$w - \alpha \bigtriangledown_{w} L_{total}$$
+    - $$L_{total}$$ = $$\fraction{1}{n} \sum{L_i}$$, 즉, 모든 data의 loss의 합
+    - $$L_i$$ = $$-f_{y_i} + log \sum e^{f_i}$$, data의 loss는 logistic loss function
+    - 즉, gradient descent는 모든 data의 loss의 평균을 구하여 1번만 descent하는 방식
+    - 따라서, 최적화하기 위해서 엄청 많은 descent가 필요하므로 비효율적
+
+- Stochastic Gradient Descent
+    - $$w$$ = $$w - \alpha \bigtriangledown_{w} L_{mini batch}$$
+    - $$L_{mini batch}$$ = $$\fraction{1}{m} \sum{L_i}$$, 즉, mini batch의 loss의 합
+    - SGD는 각 mini batch의 loss의 평균만을 이용하요 gradient를 계산하여, weight를 update
+    - 따라서, batch의 수 만큼 gradient를 update하게 됨
 
 -----
 
 # 6. Data Parallelism
+![data](https://files.slack.com/files-pri/T1J7SCHU7-FAPS9NR3L/sgd.png?pub_secret=71b1ed88c4)
+
 ## 6.1 Synchronous update
 ### 6.1.1 Parallel SGD
 ### 6.1.2 Alternating Direction Method of Multipliers SGD
