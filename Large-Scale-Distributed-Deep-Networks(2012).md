@@ -90,7 +90,13 @@
 
 ## 5.2 Sandblaster L-BFGS
 
+- Coordinator가 작업을 전반적으로 관리
+    - Data Parallelism을 하지 않음
+    - 각 model replicas에 일정 양의 data를 분배하고, 더 빠르게 data를 학습시키는 replicas에 더 많은 data 분배
+    - 따라서, faster model replicas는 slower model replicas보다 더 많은 학습을 진행하게 됨 
+    - MapReduce의 backup task와 비슷
 
+- DownpourSGD는 높은 frequency, bandwidth parameter synchronization을 요구하지만, Sandblaster L-BFGS는 각 coordinator에 의해 분배된 batch를 학습할 때만 parameter를 가져오고, 계산이 완료된 gradient중 일부분만 server로 보내므로 상대적으로 낮은 frequency, bandwidth parameter synchronization을 요구
 
 -----
 
