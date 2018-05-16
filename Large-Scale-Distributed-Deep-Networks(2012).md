@@ -91,6 +91,7 @@
 ## 5.2 Sandblaster L-BFGS
 
 - Coordinator가 작업을 전반적으로 관리
+    - 최적화 알고리즘 L-BFGS 내재 
     - Data Parallelism을 하지 않음
     - 각 model replicas에 일정 양의 data를 분배하고, 더 빠르게 data를 학습시키는 replicas에 더 많은 data 분배
     - 따라서, faster model replicas는 slower model replicas보다 더 많은 학습을 진행하게 됨 
