@@ -51,8 +51,43 @@
 
 # 5. Distributed optimization algorithms
 ![Distributed optimization](https://files.slack.com/files-pri/T1J7SCHU7-FAR4KN6NS/dis.png?pub_secret=fa296ba9be)
+- Data Parallelism을 기반으로 여러 개의 model replicas 학습
+    - Model Parallelism만으로는 large-scale model의 학습 시간을 단축하는 것이 불가
+    - 각각의 분산된 data마다 model을 복제하여 각각 학습한 뒤 parameter 공유
+
+- 비동기적으로 학습되어야 함
+    - 즉, 다른 model replica의 학습 speed에 상관없이 학습되어야함
+    - parameter server 활용
 
 ## 5.1 Downpour SGD
+- SGD
+    - 각 epoch마다 모든 mini-batch의 gradient가 순차적으로 적용되는 알고리즘
+    - 학습이 sequential하게 진행되므로 large-scale model에 부적합
+
+- Downpour SGD
+    - 여러 개의 model replicas를 통하여 비동기적으로(asynchronous) 학습
+    - data를 여러 개의 partition으로 나눈 후, 각 partition마다 model을 복제(replica)
+    - 각 model replica은 Model Parallelism을 통해 여러 node에 의해 학습됨 
+    - 각 replica의 학습 결과(gradient)는 parameter server로 전송
+    - parameter server도 여러 shard로 나누어져 각 shard가 담당하는 parameter를 update
+    - 따라서, 각 machine은 자기가 연산한 parameter 관계있는 server shard와 communicate
+    - update된 parameter를 다시 해당 model replica로 보내서 다시 학습 
+    
+- 다른 replicas에 상관없이 학습되므로 다른 machine이 작동을 멈춰도 영향을 받지 않음
+- 최적화 절차에 추가적인 stochasticity(확률)이 도입됨
+    - parameter server는 계속 update되므로 각 replicas의 parameter는 실질적으로 out-of-date
+    - 각 model replicas는 update된 parameter를 가져오는 작업과 gradient를 server로 보내는 작업을 다른 thread로 처리하므로, 각 timestamp의 parameter가 안정적이지 않음(inconsistency) 
+    - 따라서, Adagrad의 adaptive learning rate procedure를 적용하면 non-convex 상황에 효과적
+    - adaptive learning rate 학습의 안정성을 부여하여 non-convex에서 다양한 방향으로 안정적으로 학습하게됨
+
+- adaptive learning rate procedure
+    - $$lr_{i,k}$$ = $$\frac{\gamma}{\sum_{j=1}^{K} {\mid \mid \bigtriangledown w_{i,j} \mid \mid}^2}$$
+    - $$lr_{i,k}$$ = i-th parameter's learning rate
+    - $$K$$ = current iteration
+    - $$\gamma$$ = constant learning rate
+    - 각 parameter마다 learning rate를 다르게 하는 것
+    - gradient update가 큰 parameter는 점점 학습속도가 감소하고, 작은 parameter는 점점 학습속도가 증가
+
 ## 5.2 Sandblaster L-BFGS
 
 -----
