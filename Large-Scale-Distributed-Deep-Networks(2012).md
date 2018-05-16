@@ -90,12 +90,19 @@
 
 ## 5.2 Sandblaster L-BFGS
 
+
+
 -----
 
 # 6. Experiments
 ## 6.1 Model parallelism benchmarks
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FAQM535E1/fig3.png?pub_secret=796c394e0f)
+
 ## 6.2 Optimization method comparisons
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAQ13B6MP/fig4.png?pub_secret=7fa1bb9b4a)
+
 ## 6.3 Application to ImageNet
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-FAQAE2X1A/fig5.png?pub_secret=1436c530ea)
 
 -----
 
