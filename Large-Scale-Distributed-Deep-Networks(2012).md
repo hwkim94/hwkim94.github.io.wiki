@@ -39,6 +39,14 @@
 # 4. Model parallelism
 ![Model parallelism](https://files.slack.com/files-pri/T1J7SCHU7-FAR4KPHSS/mp.png?pub_secret=12c6aad9a2)
 
+- model을 partition들로 나누어 각각 연산하는 것
+    - 자신의 partition에 없는 다른 node(neuron)의 연산은 해당 node가 속해있는 partition을 담당하는 machine이 연산
+    - 각 node의 연산 결과를 다른 node로 전달할 때, machine들간의 communication 발생
+
+- large-scale model의 경우, 많은 parameter를 가지기 때문에 높은 연산비용을 가지게됨
+    - Model Parallelism을 사용할 경우, network비용(communication 비용)이 기존 비용을 넘어설 때까지 분산처리 가능
+    - fully-connected structure model보다 local-connected structure model이 적합
+
 -----
 
 # 5. Distributed optimization algorithms
