@@ -97,12 +97,15 @@
 # 6. Experiments
 ## 6.1 Model parallelism benchmarks
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-FAQM535E1/fig3.png?pub_secret=796c394e0f)
+- Model parallelism을 할 때, 한 model을 partition하는 core의 수가 많아질수록 학습속도가 빨라진다.
 
 ## 6.2 Optimization method comparisons
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAQ13B6MP/fig4.png?pub_secret=7fa1bb9b4a)
+- DownpourSGD with Adagrad의 성능이 제일 좋았으며, Sandblaster L-BFGS의 성능이 뒤를 이었다.
 
 ## 6.3 Application to ImageNet
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-FAQAE2X1A/fig5.png?pub_secret=1436c530ea)
+- 적은 개수의 core를 사용할 때는 GPU보다 느리지만, core의 수가 늘어나면 GPU보다 학습속도가 훨씬 빨라진다.
 
 -----
 
