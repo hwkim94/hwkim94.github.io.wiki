@@ -251,6 +251,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Large-Scale-Distributed-Deep-Networks(2012)">review</a></td>
     <td><a href="http://www.cs.toronto.edu/~ranzato/publications/DistBeliefNIPS2012_withAppendix.pdf">paper</a></td>
   </tr>
+
+  <tr>
+    <td>35</td>
+    <td>AlexNet[1] ImageNet Classification with Deep Convolutional Neural Networks(2012)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/ImageNet-Classification-with-Deep-Convolutional-Neural-Networks(2012)">review</a></td>
+    <td><a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf">paper</a></td>
+  </tr>
 </table>
 
 <table>
