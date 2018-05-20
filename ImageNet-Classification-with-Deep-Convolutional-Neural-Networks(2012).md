@@ -41,21 +41,44 @@
     - exponential의 미분이 필요 없으므로 빠른 연산이 가능하다.
 
 - zero-centered되어 있지 않다.
-    - normalized된 데이터라면, 절반은 음의 값을 가지므로 그 자체로 dropout효과를 보일 수도 있다.
 
-- $$x$$가 0보다 작을 때는 뉴런이 죽는 단점이 존재한다. 
-    - leaky ReLU 등 새로운 activation function 들이 존재  
+- $$x$$가 0보다 작을 때는 뉴런이 죽는다.  
+    - 학습이 더 이상 진행되지 않는다는 단점이 존재
+    - 그 자체로 dropout효과를 보일 수도 있다.
 
 ## 4.2 Training on Multiple GPUs
+- GPU 2개를 사용한 병렬학습
+    - kernel의 절반씩 연산
+    - 중간중간 GPU끼리 communicate하며, 모델을 섞어줌
+
 ## 4.3 Local Response Normalization
+- ReLU에서는 입력값에 비례하여 출력값이 증가하게 되므로, 값을 중간에 normalization을 해주면 성능이 개선된다.
+    - lateral inhibition, 즉, 강한 자극이 주변 약한 자극에 영향을 주는 효과를 방지
+
 ## 4.4 Overlapping Pooling
+- max pooling 사용
+- pooling을 겹치게 하는 방식으로 overfitting을 조금 방지해줌
+
 ## 4.5 Overall Architecture
+![alexnet]
+- 5개의 convolution layer와 3개의 fully-connected layer로 구성 
+- max pooling과 Local Response Normalization 같은 곳에서 사용
+- 중간에서 서로 다른 GPU의 연산결과를 공유하게됨
+- classification에 사용되는 모델이므로 마지막은 softmax 사용
 
 -----
 
 # 5. Reducing Overfitting
+- parameter가 많은 모델이므로 overfitting의 위험이 높음
+
 ## 5.1 Data Augmentation
+- overfitting을 방지하는 가장 쉬운 방법은 label을 유지하며 data set을 늘리는 transformation을 사용하는 것
+    - translation과 reflection 사용
+    - RGB의 intensity 변경
+
 ## 5.2 Dropout
+- 일정 확률로 node를 학습시키지 않는 방식
+    - 해당 parameter는 학습이 되지 않으므로 overfitting되지 않음
 
 -----
 
