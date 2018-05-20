@@ -19,4 +19,4 @@
 -----
 
 # 6. Reference
-- [https://nips2017creativity.github.io/doc/Neural_Style_Spectograms.pdf](https://nips2017creativity.github.io/doc/Neural_Style_Spectograms.pdf)
+- [https://arxiv.org/abs/1801.01589](https://arxiv.org/abs/1801.01589)
