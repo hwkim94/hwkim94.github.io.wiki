@@ -1,9 +1,10 @@
 # 1. Abstract
-- image style transfer처럼, audio style을 바꾸는 것에 대한 연구
+- spectrogram에 CNN을 적용한 audio style transfer에 대한 연구
 
 -----
 
 # 2. Introduction
+
 - image style transfer와 비슷한 기술 사용
     - 무작위 잡음으로 시작하는 입력 신호를 최적화하는 것이 핵심
     - 다른 CNN layer를 통과하며 원하는 image style을 가지게 되는 것
@@ -14,6 +15,7 @@
 -----
 
 # 3. Methodology
+
 - 최근 CNN을 acoustic연구에 적용하여 음성인식을 하는 연구들이 진행됨
     - AlexNet, VGG-Net, ResNet등 사용
 
@@ -31,19 +33,23 @@
     - 3x3 filter는 audio의 time, frequency의 resolution을 보존하기 위해 작은 receptive field 사용
     - 80개의 musical instrument sounds를 구별하도록 audio spectrogram을 학습
     - cross-entropy와 Adam 사용
- 
-- loss term 추가
-    - 평균적인 음색과 energy envelope를 match하기 위하여
 
-- pitch, time, instrument의 사전지식 없이 음악의 timbre(음색) transfer가 학습됨
+- random-noise를 input, 실제 sound를 target으로 두고 CNN을 학습시키 후, 원하는 sound를 다시 input으로 넣어주면 input sound가 target sound처럼 바뀌어 나오는 architecture
+    - pitch, time, instrument의 사전지식 없이 음악의 timbre(음색) transfer가 학습됨  
+
+- loss term 추가
+    - 평균적인 음색과 energy envelope를 match하기 위하여 사용
 
 -----
 
 # 4. Experiments
+## 4.1
+## 4.2 
 
 -----
 
 # 5. Conclusion and Future Work
+- 음성 합성에서 style transfer로 접근한 것은 새로운 방법
 
 -----
 
