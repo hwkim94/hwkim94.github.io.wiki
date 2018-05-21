@@ -29,6 +29,14 @@
     - audio sampling rate of 16kHz
 
 ## 3.1 Audio Style Transfer
+
+- $$X_reconstruct$$ = $$argmin_X L_total$$ = $$argmin_X \alpha L_c (x, x_{c}) + \alpha L_s (x, x_{s}) + \alpha L_e (x_{e}, e_{s}) + \alpha L_t (x_{t}, t_{s})$$
+    - $$X_reconstruct$$ = reconstructed spectrogram
+    - $$L_c$$ = content loss = loss between output of model and content
+    - $$L_s$$ = style loss = normalized Eucildean norm between Gram matrix of filter activation
+    - $$L_e & L_t$$ = deviation in the temporal and frequency energy envelopes respectively from the style audio
+    - Gram matrix는 target audio style의 시간적 역동을 포함하지 않으므로 energy term 필요
+
 - 3x3 filter의 AlexNet 사용
     - 3x3 filter는 audio의 time, frequency의 resolution을 보존하기 위해 작은 receptive field 사용
     - 80개의 musical instrument sounds를 구별하도록 audio spectrogram을 학습
@@ -43,8 +51,8 @@
 -----
 
 # 4. Experiments
-## 4.1
-## 4.2 
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FASTZBD1S/result.png?pub_secret=30f2745ca6)
+- timbre(음색)뿐만 아니라 bandwidth(대역폭)도 바뀜
 
 -----
 
