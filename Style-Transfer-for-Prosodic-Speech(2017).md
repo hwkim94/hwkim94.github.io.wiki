@@ -82,6 +82,9 @@
 # 7. Future Work
 ![gradient](https://files.slack.com/files-pri/T1J7SCHU7-FASU53PED/gradient.png?pub_secret=e69a14420b)
 - 학습시에 stable gradient descent를 하지 못했음
+- 세밀한 개인차를 표현하기엔 spectrogram이 적합하지 않을수도 있음
+- 사람의 accent나 감정 등의 요소들을 더 잘 잡아낼 수 있도록 모델을 구성해야함
+- 사람은 음성으로만 대화를 하지 않음
 
 -----
 
