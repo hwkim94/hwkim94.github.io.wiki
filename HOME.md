@@ -258,6 +258,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/ImageNet-Classification-with-Deep-Convolutional-Neural-Networks(2012)">review</a></td>
     <td><a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf">paper</a></td>
   </tr>
+
+  <tr>
+    <td>36</td>
+    <td>Audio Style transfer[1] Neural Style Transfer for Audio Spectrograms(2018)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Neural-Style-Transfer-for-Audio-Spectrograms(2018)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1801.01589">paper</a></td>
+  </tr>
 </table>
 
 <table>
