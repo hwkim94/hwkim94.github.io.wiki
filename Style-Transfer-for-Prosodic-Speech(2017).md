@@ -24,7 +24,15 @@
 
 # 5. Method
 ## 5.1 Autoencoder
+![Autoencoder](https://files.slack.com/files-pri/T1J7SCHU7-FASLH0HMF/autoencoder.png?pub_secret=d5e5251f61)
+- style transfer는 feature를 추출할 수 있는 pretrained NN이 필요
+    - audio에는 labeled된 데이터가 거의 없으므로 spectrogram으로 autoencoder를 학습하여 pretrained NN으로 사용
+    - source spectrogram과 recontructed spectrogram의 차이를 줄이도록 학습
+
+- seq2seq기반의 autoencoder와 convolution 기반의 autoencoder 중에서 후자가 더 좋은 성능을 보여줌
+ 
 ## 5.2 Style Transfer
+![style transfer](https://files.slack.com/files-pri/T1J7SCHU7-FAT0DAM0C/style.png?pub_secret=1aedd0ec5f)
 
 -----
 
