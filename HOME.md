@@ -272,6 +272,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Style-Transfer-for-Prosodic-Speech(2017)">review</a></td>
     <td><a href="http://web.stanford.edu/class/cs224s/reports/Anthony_Perez.pdf">paper</a></td>
   </tr>
+
+  <tr>
+    <td>38</td>
+    <td>Audio Style Transfer[3] Music Style Transfer: A Position Paper(2018)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Music-Style-Transfer:-A-Position-Paper(2018)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1803.06841">paper</a></td>
+  </tr>
 </table>
 
 <table>
