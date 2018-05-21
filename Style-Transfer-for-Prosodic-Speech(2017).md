@@ -1,4 +1,6 @@
 # 1. Abstract
+- speech의 spectrogram을 활용하여 image처럼 다루어 style transfer
+- textural feature를 바꾸는 것은 성공했지만, accent나 emotion등 high-level prosody(음율)를 표현하는 것은 실패
 
 -----
 
