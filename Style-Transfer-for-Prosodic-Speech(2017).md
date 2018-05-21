@@ -33,6 +33,7 @@
  
 ## 5.2 Style Transfer
 ![style transfer](https://files.slack.com/files-pri/T1J7SCHU7-FAT0DAM0C/style.png?pub_secret=1aedd0ec5f)
+-
 
 -----
 
@@ -52,3 +53,5 @@
 
 # 9. Reference
 - [http://web.stanford.edu/class/cs224s/reports/Anthony_Perez.pdf](http://web.stanford.edu/class/cs224s/reports/Anthony_Perez.pdf)
+
+- [https://www.youtube.com/watch?v=RWro8WzTDSM](https://www.youtube.com/watch?v=RWro8WzTDSM)
