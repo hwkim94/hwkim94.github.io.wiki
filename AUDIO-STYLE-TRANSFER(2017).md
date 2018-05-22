@@ -25,8 +25,23 @@
 
 # 4. Proposed Framework
 ![style transfer](https://files.slack.com/files-pri/T1J7SCHU7-FAUM8904W/archi.png?pub_secret=fc4b33dde8)
+- spectrogram 사용
+- content sound부터 시작하여 style sound의 특성을 받아들이는 구조
+    - random noise로 시작하지 않고, content sound로 시작
+    - 따라서, content loss를 사용하지 않음
 
 ## 4.1 Neural network-based approach
+- CNN을 통해 style의 stationary sound texture의 특징을 가지는 statistics를 추출
+- Gram matrix를 사용한 loss 계산
+    - $$L(x:x_{style})$$ = $$\sum_{l} \mid \mid G_{l}(x) - G_{l}(x_{style}) \mid \mid_{F}^2$$
+    - $$G_l$$ = $$F_l^T F_l$$
+    - $$l$$ = l-th layer
+
+- 다양한 모델 사용
+    - VGG-19
+    - SoundNet
+    - Wide-Shallow-Random network
+
 ## 4.2 Auditory-based approach
 
 -----
