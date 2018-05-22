@@ -57,17 +57,31 @@
 -----
 
 # 4. Music Style Transfer: A Precise Definition and Related Work 
-## 4.1 Timbre Style Transfer
+## 4.1 Timbre(음색) Style Transfer
+- sound representation에 적용되어 timbre information만 바꾸고, performance control의 content는 유지하는 것
+    - 예를 들어, 트럼펫의 소리만 플룻의 소리로 바꾸는 것
+    - sound synthesis와 유사
+
 ## 4.2 Performance Style Transfer
+- performance control representation에 적용되어 score content는 유지하면서 control 정보를 바꾸는 것
+    - 예를 들어, 'Summertime'에 대한 Louis Armstrongs의 interpretation을 Miles Davis의 것으로 바꾸는 것
+    - expressive performance rendering과 유사
+
 ## 4.3 Composition Style Transfer
+- melody contour와 structural functions of harmony를 유지하면서 score feature를 바꾸는 것
+    -  예를 들어, variation, improvisation, re-harmonization등의 편곡
 
 -----
 
 # 5. Future Directions of Music Style Modeling
-
+- 원하는 style을 뽑아내고, 원하는 content에 붙이는 것을 정확하게 해야한다.
+ 
 -----
 
 # 6. Conclusion
+- audio style transfer를 하기 위해서는 music representation이 multi-level, multi-modal이라는 것을 인지하고, 많은 특성이 있다는 것을 알아야함
+- 구체적으로 바꾸려는 style이 어떤것인지 정의하고 모델링을 진행해야함 
+    - timbre style transfer, performance style transfer, composition style transfer
 
 -----
 
