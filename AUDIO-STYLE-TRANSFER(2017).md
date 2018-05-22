@@ -43,15 +43,40 @@
     - Wide-Shallow-Random network
 
 ## 4.2 Auditory-based approach
+- VGG와 SoundNet은 statistics를 뽑아내는 것에는 좋지 않은 모델이므로 sound texture를 잘 추출할 새로운 모델이 필요
+- 따라서, McDermott and Simoncelli의 접근 방식을 사용
+
+### 4.2.1 McDermott and Simoncelli
+- 인간이 소리를 인식하는 것처럼 3개의 네트워크를 구성하는 것
+- 각 네트워크에서 통계를 기반으로 audio style을 추출
+
+- cochlear filtering
+    - 달팽이관 역할
+    - filter를 사용하여 waveform을 acoustic frequency bands로 분해하는 것
+    - Mean, variance, skewness of each envelope band
+
+- envelope extraction and compressive nonlinearity
+    - 각 frequency band의 envelope를 추출하고 compressive nonlinearity를 적용
+    - cross-band correlation
+
+
+- modulation filtering
+    - compressed envelope에 20개의 bandpass modulation filter를 적용하여 분해하는 것
+    - cochlear filtering과 비슷하지만, cochlear filtering은 waveform에 적용
+    - Power from each modulation band and cross-band correlation
 
 -----
 
 # 5. Experiments
 ![result](https://files.slack.com/files-pri/T1J7SCHU7-FATQDTK98/result.png?pub_secret=845b051614)
+- VGG는 image를 위한 모델이기 때문에 성능이 좋지않음
+- SoundNet은 많은 noise를 포함
+- Wide-Shallow-Random network과 McDermott and Simoncelli의 접근방식이 가장 좋은 결과를 보여줌
 
 -----
 
 # 6. Conclusion
+- Wide-Shallow-Random network과 human auditory system의 영감을 받은 McDermott and Simoncelli 모델이 가장 성공적이었다.
 
 -----
 
