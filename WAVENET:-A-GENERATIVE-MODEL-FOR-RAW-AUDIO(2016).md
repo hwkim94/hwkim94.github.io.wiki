@@ -30,6 +30,9 @@
     - input과 output의 차원이 같음
     - log-likelihood 사용
 
+- autoregressive
+    - 학습한 결과를 다시 input으로 사용
+
 ## 3.1 Dilated Causal Convolution
 ### 3.1.1 Causal Convolution
 ![causal](https://files.slack.com/files-pri/T1J7SCHU7-FAVEDPQDC/dilation1.png?pub_secret=4b75a2a08f)
@@ -74,25 +77,67 @@
 - 학습속도를 높이고, 깊은 모델을 학습시키기 위해 skip connection 사용
 
 ## 3.5 Conditional WaveNet
+- $$p(x \mid h)$$ = $$\prod_{t=1}^{T} p(x_{t} \mid x_{1} , \cdots , x_{t-1}, h)$$
+    - 새로운 조건 $$h$$가 추가될 경우의 조건부 확률
+    - 즉, 다른 input을 추가해주는 방식으로 WaveNet의 생성결과에 characteristic을
+    - 예를 들어, multi-speaker 상황에서 각 speaker identity를 추가적인 input으로 제공가능
+    - 예를 들어, TTS(text-to-speech)에서는 text를 추가적인 input으로 제공가능
+
+### 3.5.1 Global Conditioning
+- $$z$$ = $$tanh(W_{f,k} \ast x + V_{f,k}^T h) \odot \sigma (W_{g,k} \ast x + V_{g,k}^T h)$$
+    - $$h$$ = single latent representation
+    - $$V_{f,k}$$ = learnable linear projection
+
+- single representation $$h$$가 모든 output $$z$$에 영향을 주는 것 
+- TTS의 speaker embedding 등에 사용
+
+### 3.5.1 Local Conditioning
+- $$z$$ = $$tanh(W_{f,k} \ast x + V_{f,k} \ast y) \odot \sigma (W_{g,k} \ast x + V_{g,k} \ast y)$$
+    - audio보다 낮은 frequency를 가진 time series $$h_t$$ 존재
+    - transposed convolution을 이용하여 $$y$$ = $$f(h)$$ 생성
+    - $$y$$는 audio signal과 같은 resolution
+
+- 여러가지의 representation을 넣어주어 각 output마다 받는 영향이 다름
 
 ## 3.6 Context Stacks
+- receptive field를 넓히기 위한 방법
+    - dilation stage의 증가
+    - dilation factor의 증가
+    - layer 및 filter의 크기 증가
+
+- Context Stacks
+    - receptive field를 넓히기 위한 추가적인 모듈
+    - 더 낮은 resolution에서 작동
+    - 적은 parameter로 더 이전의 signal을 학습가능
 
 -----
 
 # 4. Experiments
 ## 4.1 Multi-Speaker Speech Generation
+- non-existent, human language-like words를 자연스러운 소리로 intonation
+- speaker를 one-hot encoding하여 characterize 가능
+- breathing and mouth movements등 voice 그 자체의 특성도 학습
 
 ## 4.2 Text-to-Speech
 ![result](https://files.slack.com/files-pri/T1J7SCHU7-FAUMF0WPP/result1.png?pub_secret=ca9540c028)
 
 ## 4.3 Music
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAVE9Q9AS/result2.png?pub_secret=2ca47f70c9)
+- receptive field를 넓히는 것이 음악에 더 가까운 generation 생성 
+- 음악에 대한 정보 등의 tag를 input으로 추가해주는 것이 더 좋은 성능을 보여줌
+    - 만약 그렇지 않은 경우, 여러가지 음향이 섞이며 generation 생성
 
 ## 4.4 Speech Recognition
+- 원래는 generative model이지만, Speech Recognition에서도 좋은 성능
+
+- WaveNet for Speech Recognition
+    - dilated convolution 이후에 mean-pooling layer추가
+    - 2개의 loss term 사용
 
 -----
 
 # 5. Conclusion
+- audio signal처리에서는 long-range temporal dependency가 중요
+- 새로운 representation input을 추가하는 방식으로 characterize 가능
 
 -----
 
