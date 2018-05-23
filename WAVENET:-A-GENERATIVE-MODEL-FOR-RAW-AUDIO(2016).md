@@ -31,7 +31,11 @@
     - log-likelihood 사용
 
 ## 3.1 Dilated Causal Convolution
-![dilation](https://files.slack.com/files-pri/T1J7SCHU7-FAVJT5YEB/dilation1.png?pub_secret=2d1df36305)
+### 3.1.1 Causal Convolution
+![causal](https://files.slack.com/files-pri/T1J7SCHU7-FAVEDPQDC/dilation1.png?pub_secret=4b75a2a08f)
+
+### 3.1.2 Dilated Causal Convolution
+![dilate](https://files.slack.com/files-pri/T1J7SCHU7-FAUHK55S6/dilation2.png?pub_secret=ddf3e45a15)
 
 ## 3.2 Softmax Distribution
 
