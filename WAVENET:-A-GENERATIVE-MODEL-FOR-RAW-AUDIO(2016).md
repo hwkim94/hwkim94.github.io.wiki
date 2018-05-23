@@ -20,19 +20,41 @@
 -----
 
 # 3. WaveNet
+- raw audio waveform을 직접적으로 생성하는 모델
+- $$p(x)$$ = $$\prod_{t=1}^{T} p(x_{t} \mid x_{1} , \cdots , x_{t-1})$$
+    - waveform $$x$$ = $$(x_1 , \cdots , x_T)$$
+
+- PixelCNN 기반
+    - CNN을 통하여 조건부확률 modeling
+    - pooling layer 없음
+    - input과 output의 차원이 같음
+    - log-likelihood 사용
+
 ## 3.1 Dilated Causal Convolution
+![dilation](https://files.slack.com/files-pri/T1J7SCHU7-FAVJT5YEB/dilation1.png?pub_secret=2d1df36305)
+
 ## 3.2 Softmax Distribution
+
 ## 3.3 Gated Activation Unit
+
 ## 3.4 Residual and Skip Connection
+![residual](https://files.slack.com/files-pri/T1J7SCHU7-FAUHDGMD0/residual.png?pub_secret=59bcbdbcc6)
+
 ## 3.5 Conditional WaveNet
+
 ## 3.6 Context Stacks
 
 -----
 
 # 4. Experiments
 ## 4.1 Multi-Speaker Speech Generation
+
 ## 4.2 Text-to-Speech
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FAUMF0WPP/result1.png?pub_secret=ca9540c028)
+
 ## 4.3 Music
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FAUEFQU7M/result2.png?pub_secret=dee6d1e189)
+
 ## 4.4 Speech Recognition
 
 -----
