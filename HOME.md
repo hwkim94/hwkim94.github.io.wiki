@@ -279,6 +279,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Music-Style-Transfer:-A-Position-Paper(2018)">review</a></td>
     <td><a href="https://arxiv.org/abs/1803.06841">paper</a></td>
   </tr>
+
+  <tr>
+    <td>39</td>
+    <td>Audio Style Transfer[4] AUDIO STYLE TRANSFER(2017)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/AUDIO-STYLE-TRANSFER(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1710.11385">paper</a></td>
+  </tr>
 </table>
 
 <table>
