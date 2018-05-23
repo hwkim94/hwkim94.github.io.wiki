@@ -53,7 +53,7 @@
 ![result](https://files.slack.com/files-pri/T1J7SCHU7-FAUMF0WPP/result1.png?pub_secret=ca9540c028)
 
 ## 4.3 Music
-![result](https://files.slack.com/files-pri/T1J7SCHU7-FAUEFQU7M/result2.png?pub_secret=dee6d1e189)
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAVE9Q9AS/result2.png?pub_secret=2ca47f70c9)
 
 ## 4.4 Speech Recognition
 
