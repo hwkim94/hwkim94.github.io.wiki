@@ -286,6 +286,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/AUDIO-STYLE-TRANSFER(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1710.11385">paper</a></td>
   </tr>
+
+  <tr>
+    <td>40</td>
+    <td>WaveNet[4] WaveNet: A Generative Model for Raw Audio(2016)</td>
+    <td><a href="hhttps://github.com/hwkim94/hwkim94.github.io/wiki/WAVENET:-A-GENERATIVE-MODEL-FOR-RAW-AUDIO(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1609.03499">paper</a></td>
+  </tr>
 </table>
 
 <table>
