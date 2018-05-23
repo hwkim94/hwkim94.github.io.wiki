@@ -33,9 +33,22 @@
 ## 3.1 Dilated Causal Convolution
 ### 3.1.1 Causal Convolution
 ![causal](https://files.slack.com/files-pri/T1J7SCHU7-FAVEDPQDC/dilation1.png?pub_secret=4b75a2a08f)
+- model이 순서를 침범하지 않음, 즉,data의 order를 유지하며 학습
+    - masked convolution이므로, time step $$t$$의 output은 $$t$$ 이전의 데이터만 학습가능
+
+- 각 time step의 연산은 병렬적으로 처리됨, 즉, recurrent하지 않은 구조
+    - RNN보다 빠름
 
 ### 3.1.2 Dilated Causal Convolution
 ![dilate](https://files.slack.com/files-pri/T1J7SCHU7-FAUHK55S6/dilation2.png?pub_secret=ddf3e45a15)
+- causal convolution의 단점
+    - 넓은 receptive field를 가지기 위해서는 layer의 수가 많아지거나 filter의 크기가 커져야 함
+    - computational cost의 증가
+
+- dilation
+    - 바로 인접한 input에 filter를 적용하지 않고, 일정 간격을 건너 뛰며 filter를 적용하는 것
+    - 연산량을 늘리지 않고, receptive field를 늘릴 수 있음
+
 
 ## 3.2 Softmax Distribution
 
