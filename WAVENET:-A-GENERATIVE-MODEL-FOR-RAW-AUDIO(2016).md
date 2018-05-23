@@ -49,13 +49,29 @@
     - 바로 인접한 input에 filter를 적용하지 않고, 일정 간격을 건너 뛰며 filter를 적용하는 것
     - 연산량을 늘리지 않고, receptive field를 늘릴 수 있음
 
-
 ## 3.2 Softmax Distribution
+- softmax distribution
+    - 각 sample에 대해서 조건부확률을 구하기 위하여 사용
+    - categorical distribution이 더 flexible하고, 어떠한 가정도 하지않으므로 모델링에 더 쉽기 때문에 연속적인 data에 대해서도 성능이 좋음
+
+- $$\mu$$-law companding transformation
+    - $$f(x_t)$$ = $$sign(x_t) \frac{ln(1 + \mu \mid x_t \mid)}{ln(1 + \mu)}$$
+    - softmax로만 data를 예측하면 하면 너무 많은 경우의 수가 생기므로, data에 quantization 수행
+    - non-linear quantization
+    - 256개의 값으로 quantize
 
 ## 3.3 Gated Activation Unit
+- Pixel CNN에서 제시한 gated activation unit 사용
+    - $$z$$ = $$tanh(W_{f,k} \ast x) \odot \sigma (W_{g,k} \ast x)$$
+    - $$W_{f}$$ = convolution filter of filter
+    - $$W_{g}$$ = convolution filter of gate
+    - $$x$$ = data
+    - $$\ast$$ = convolution
+    - $$\odot$$ = element-wise multiplication
 
 ## 3.4 Residual and Skip Connection
 ![residual](https://files.slack.com/files-pri/T1J7SCHU7-FAUHDGMD0/residual.png?pub_secret=59bcbdbcc6)
+- 학습속도를 높이고, 깊은 모델을 학습시키기 위해 skip connection 사용
 
 ## 3.5 Conditional WaveNet
 
