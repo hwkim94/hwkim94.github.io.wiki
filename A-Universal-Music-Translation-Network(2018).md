@@ -36,7 +36,7 @@
 
 # 4. Method
 ## 4.1 WaveNet Autoencoder
-## 4.2 Audio Input Argumentation
+## 4.2 Audio Input Augmentation(확대)
 ## 4.3 Training and Losses Used
 ## 4.4 Network during Inference
 
