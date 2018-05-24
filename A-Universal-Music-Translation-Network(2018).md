@@ -6,21 +6,24 @@
 
 # 2. Introduction
 - autoregressive and unsupervised
-- 모든 data에 대해서 같은 encoder를 적용
+
+- single universal encoder
+    - 모든 data에 대해서 같은 encoder를 적용
     - 적은 network를 학습하므로 효율적
-    - 
+    - autoencoder 기반이므로 학습시에 다른 domain을 같이 처리하지 않지만, 하나의 encoder로 모든 data를 학습하므로 다른 domain으로 convert 가능
 
 - domain confusion network
-    - 
+    - encoder가 input signal(donain)을 memorizing하지 못하게 하기 위한 방법
+    - single encoder architecture에서는 domain-specific information이 encoding되지 않도록 처리해야 함
 
 - random local pitch modulation을 통한 input audio 왜곡(distort)
-    - 
+    - encoder가 input signal을 memorizing하지 못하게 하기 위한 방법
+    - encoding은 input signal을 기억하고 그것에 따라서 하는 것이 아니라, data 그 자체의 정보를 그때그때 encoding해야 함
 
 - 왜곡되지 않은 original input을 복구하는 denoising autoencoder처럼 학습
-    -
-    -
-
--
+    - distorted signal은 원래 input set(domain)에 없는 것이므로, network는 매번 새로운 input(out-of-domain)을 원하는 domain으로 바꾸는 것을 학습하게 됨 
+    - input signal을 계속 사용할 수 없으므로, 즉, memorizing이 불가능하므로 encoding이 높은 수준으로 학습됨
+    - 따라서, encoder는 domain에 없는 새로운 input signal을 잘 encoding 가능
 
 -----
 
