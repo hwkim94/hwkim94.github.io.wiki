@@ -45,6 +45,7 @@
 ## 5.3 Lineup experiment
 ## 5.4 Semantic blending
 ## 5.5 NSynth pitch experiments
+
 -----
 
 # 6. Discussion
