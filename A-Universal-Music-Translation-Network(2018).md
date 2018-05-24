@@ -35,6 +35,8 @@
 -----
 
 # 4. Method
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-FAURMPBUZ/arcitecture.png?pub_secret=fca380d562)
+
 ## 4.1 WaveNet Autoencoder
 ## 4.2 Audio Input Augmentation(확대)
 ## 4.3 Training and Losses Used
@@ -45,9 +47,15 @@
 # 5. Experiments
 ## 5.1 Training
 ## 5.2 Evaluation of translation quality
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FAVC7TR50/result1.png?pub_secret=4a1115a508)
+
 ## 5.3 Lineup experiment
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAV5K5ALU/result2.png?pub_secret=f6a1eb0fcd)
+
 ## 5.4 Semantic blending
+
 ## 5.5 NSynth pitch experiments
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-FAV5K651S/result3.png?pub_secret=32e74972a1)
 
 -----
 
