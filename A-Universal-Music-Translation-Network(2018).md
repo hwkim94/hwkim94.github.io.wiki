@@ -113,6 +113,7 @@
 ## 5.3 Lineup experiment
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAV5K5ALU/result2.png?pub_secret=f6a1eb0fcd)
 - model의 output과 실제 sample을 구분하는 실험
+    - 얼마나 자연스러운지를 실험 가능
 
 ## 5.4 Semantic blending
 - DJ처럼 서로 다른 segment를 섞어보는 실험
