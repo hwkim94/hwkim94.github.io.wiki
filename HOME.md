@@ -293,6 +293,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/WAVENET:-A-GENERATIVE-MODEL-FOR-RAW-AUDIO(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1609.03499">paper</a></td>
   </tr>
+
+  <tr>
+    <td>41</td>
+    <td>Audio Style Transfer[5] A Universal Music Translation Network(2018)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/A-Universal-Music-Translation-Network(2018)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1805.07848">paper</a></td>
+  </tr>
 </table>
 
 <table>
