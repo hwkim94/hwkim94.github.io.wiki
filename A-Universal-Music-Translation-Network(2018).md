@@ -48,6 +48,18 @@
 - softmax-based reconstruction loss
 
 ## 4.1 WaveNet Autoencoder
+- WaveNet Autoencoder
+    - WaveNet like Dilated convolution Encoder
+    - WaveNet Decoder
+
+### 4.1.1 Encoder
+- any sequence에 적용 가능한 dilated convolutional network 
+- 3 blocks of 10 residual-layers
+    - residual summation 이후에 ReLU 및 1x1 convolution
+- ReLU
+- 
+
+
 ## 4.2 Audio Input Augmentation(증음)
 ## 4.3 Training and Losses Used
 ## 4.4 Network during Inference
