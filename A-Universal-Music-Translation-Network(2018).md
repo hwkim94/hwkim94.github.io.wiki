@@ -45,17 +45,14 @@
     - encoder는 공유 
 
 - input data는 randomly augmented(증음) 
-    - encoder가 domain을 memorizing할 수 없게 하여 high-level semantic features을 추출하기 위하여 사용
+    - encoder가 domain을 memorizing할 수 없게 하여, high-level semantic features만 추출하기 위하여 사용
 
 - domain confusion network
     - encoding 결과가 domain-specific하지 않게 만드기 위하여 사용
-    - 즉, encoding vector가 domain을 표현할 수 없도록 만드는 역할
-    - 예를 들면, timbre(음색) 등 기존 악기에 대한 domain information을 제외하고 '악보' 등의 정보만 추출하는 것
-    - encoder에 adversarial signal을 보내는 방식???
 
 - softmax-based reconstruction loss
     - 8-bit $$\mu$$-law encoding을 통한 양자화(quantization)
-    - 즉, softmax를 사용하기 위하여 역속적인 wave를 discrete하게 표현
+    - 즉, softmax를 사용하기 위하여 역속적인 wave를 discrete하게 표현하여 예측
 
 ## 4.1 WaveNet Autoencoder
 ![autoencoder](https://files.slack.com/files-pri/T1J7SCHU7-FAV21J741/autoencoder.png?pub_secret=5581fcb0a0)
