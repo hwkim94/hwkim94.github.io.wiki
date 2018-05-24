@@ -55,14 +55,35 @@
 ### 4.1.1 Encoder
 - any sequence에 적용 가능한 dilated convolutional network 
 - 3 blocks of 10 residual-layers
-    - residual summation 이후에 ReLU 및 1x1 convolution
-- ReLU
+    - residual의 1x1 convolution & -> residual summation -> ReLU 순서로 residual layer 구성
+    - 3 blocks 후에 다시 한번 1x1 convolution
+    - averave pooling
+- ×12.5 down sampling
+
+### 4.1.2 Domain Confusion Layer
 - 
 
+### 4.1.3 Decoder
+- 4 blocks of 10 residual-layers
 
 ## 4.2 Audio Input Augmentation(증음)
+- Augmentation
+    - pitch를 국소적으로(locally) 변화시키는 방법 사용
+    - generalization과 higher-level information을 유지하기 위한 방법
+
+
 ## 4.3 Training and Losses Used
+- $$loss$$ = $$\sum_{j} \sum_{s^j} E_r L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
+    - $$s^j$$ = sample from domain $$j$$
+    - $$O(s, r)$$ = ramdom augmentation procedure to sample $$s$$ with random seed $$r$$
+    - $$E$$ = shared domain
+    - $$D^j$$ = WaveNet decoder for domain $$j$$
+    - $$C$$ = domain classification network 
+    - $$L$$ = cross entropy loss
+
 ## 4.4 Network during Inference
+- result output = $$s^j$$ = $$D^j E(s)$$
+    - sample $$s$$를 domain $$j$$의 autoencoder에 적용
 
 -----
 
@@ -87,3 +108,4 @@
 
 # 7. Reference
 - [https://arxiv.org/abs/1805.07848](https://arxiv.org/abs/1805.07848)
+- [https://www.youtube.com/watch?v=vdxCqNWTpUs](https://www.youtube.com/watch?v=vdxCqNWTpUs)
