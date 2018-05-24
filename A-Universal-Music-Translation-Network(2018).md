@@ -6,6 +6,7 @@
 
 # 2. Introduction
 - autoregressive and unsupervised
+    - previous time step $$t$$의 결과를 이용하여 다음 time step $$t+1$$의 결과를 예측
 
 - single universal encoder
     - 모든 data에 대해서 같은 encoder를 적용
@@ -65,6 +66,8 @@
 
 ### 4.1.3 Decoder
 - 4 blocks of 10 residual-layers
+- autoregressive
+- 학습할 때는 이전 스텝의 결과물이 아니라 원래 sample을 feed
 
 ## 4.2 Audio Input Augmentation(증음)
 - Augmentation
@@ -73,13 +76,15 @@
 
 
 ## 4.3 Training and Losses Used
-- $$loss$$ = $$\sum_{j} \sum_{s^j} E_r L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
+- Autoencoder loss = $$\sum_{j} \sum_{s^j} E_r L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
     - $$s^j$$ = sample from domain $$j$$
     - $$O(s, r)$$ = ramdom augmentation procedure to sample $$s$$ with random seed $$r$$
     - $$E$$ = shared domain
     - $$D^j$$ = WaveNet decoder for domain $$j$$
     - $$C$$ = domain classification network 
     - $$L$$ = cross entropy loss
+
+- domain confusion network C loss = $$\sum_{j} \sum_{s^j} E_r L(C(E(O(s^j, r))), j)$$
 
 ## 4.4 Network during Inference
 - result output = $$s^j$$ = $$D^j E(s)$$
