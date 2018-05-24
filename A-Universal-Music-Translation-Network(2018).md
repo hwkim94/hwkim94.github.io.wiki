@@ -95,20 +95,45 @@
 
 # 5. Experiments
 ## 5.1 Training
+- domain
+    - Mozart’s 46 symphonies
+    - Haydn’s 27 string quartets
+    - J.S Bach’s cantatas for orchestra, chorus and soloists
+    - J.S Bach’s organ works
+    - Beethoven’s 32 piano sonatas
+    - J.S Bach’s keyboard works, played on Harpsichord
+
 ## 5.2 Evaluation of translation quality
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-FAVC7TR50/result1.png?pub_secret=4a1115a508)
+- E, M, A = 실험을 위한 실제 professional musician
+- NCC = Normalized Cross Correlation
+- DTW = Dynamic Time Warping
+
 
 ## 5.3 Lineup experiment
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-FAV5K5ALU/result2.png?pub_secret=f6a1eb0fcd)
+- model의 output과 실제 sample을 구분하는 실험
 
 ## 5.4 Semantic blending
+- DJ처럼 서로 다른 segment를 섞어보는 실험
+    - 1개의 domain 으로 부터 5초짜리 segment $$i, j$$를 각각 추출
+    - encoder를 통해 encoding하여 $$e_i, e_j$$생성
+    - 앞의 3.5초는 $$e_i$$를 사용하고, 뒤의 1.5초는 (1-t/1.5)*$$e_i$$ + t/1.5*$$e_j$$, t $$\in$$ [0, 1.5] 
+    - 따라서, 3.5초부터는 뒤로 갈수록 segment $$j$$의 특징을 가지게 됨
+    - decoder로 generation
+    - 결과적으로, 자연스럽게 두 segment가 blending됨
 
 ## 5.5 NSynth pitch experiments
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-FAV5K651S/result3.png?pub_secret=32e74972a1)
+- NSynth audio dataset의 악기별 encoding된 pitch의 상관관계를 확인해본 실험
+    - audio dataset에 대한 두 악기의 pitch가 비슷하게 encoding됨
+    - 즉, 악기에 대한 특성(domain-specific)은 encoding되지 않음
+    - 곡 그 자체에 대한 정보만 encoding되기 때문에 decoder를 통해서 다른 악기에 대한 audio를 generation 가능
 
 -----
 
 # 6. Discussion
+- universal encoder는 music data에서 악보를 뽑아내는 것과 같이, 필요한 정보를 잘 뽑아내는 기능을 가지고 있다.
 
 -----
 
