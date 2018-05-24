@@ -36,9 +36,19 @@
 
 # 4. Method
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-FAURMPBUZ/arcitecture.png?pub_secret=fca380d562)
+- 각 악기(domain)마다 autoencoder 학습
+    - encoder는 공유 
+
+- input data는 randomly augmented(증음) 
+    - encoder가 domain을 memorizing할 수 없게 하여 high-level semantic features을 추출하기 위하여 사용
+
+- domain confusion network
+    - encoding 결과가 domain-specific하지 않게 만드기 위하여 사용
+
+- softmax-based reconstruction loss
 
 ## 4.1 WaveNet Autoencoder
-## 4.2 Audio Input Augmentation(확대)
+## 4.2 Audio Input Augmentation(증음)
 ## 4.3 Training and Losses Used
 ## 4.4 Network during Inference
 
