@@ -18,7 +18,7 @@
 - domain confusion network
     - encoder가 input signal(donain)을 memorizing하지 못하게 하기 위한 방법
     - 즉, encoding vector가 악기 등 domain을 표현할 수 없도록 만드는 역할
-    - 예를 들면, timbre(음색) 등 기존 악기에 대한 domain information을 제외하고 '악보' 등의 정보만 추출하는 것. 왜냐하면 기존 악기에 대한 정보가 encoding에 남아있다면, 새로운 악기에 대한 연주로 transfer했을 때 기존의 악기의 연주가 남게 됨. 따라서, 기존 악기에 대한 information을 지우고, 악보에 대한 정보만 가진 채로 새로운 악기에 대한 연주를 generation해야 함
+    - 예를 들면, timbre(음색) 등 기존 악기에 대한 domain information을 제외하고 '악보' 등의 정보만 추출하는 것. 왜냐하면 기존 악기에 대한 정보가 encoding에 남아있다면, 새로운 악기에 대한 연주를 generation했을 때 기존의 악기의 연주가 남게 됨. 따라서, 기존 악기에 대한 information을 지우고, 악보에 대한 정보만 가진 채로 새로운 악기에 대한 연주를 generation해야 함
 
 - random local pitch modulation을 통한 input audio 왜곡(distort)
     - 마찬가지로, encoder가 input signal을 memorizing하지 못하게 하기 위한 방법
