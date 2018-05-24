@@ -1,6 +1,7 @@
 # 1. Abstract 
 - 음악의 musical instruments, genres, style을 바꾸는 model 제시
     - WaveNet Autoencoder 기반
+    - 예를 들면, piano곡을 violin곡으로 transfer
 
 -----
 
@@ -12,19 +13,22 @@
     - 모든 data에 대해서 같은 encoder를 적용
     - 적은 network를 학습하므로 효율적
     - autoencoder 기반이므로 학습시에 다른 domain을 같이 처리하지 않지만, 하나의 encoder로 모든 data를 학습하므로 다른 domain으로 convert 가능
+    - 따라서, single encoder architecture에서는 domain-specific information이 encoding되지 않도록 처리해야 함
 
 - domain confusion network
     - encoder가 input signal(donain)을 memorizing하지 못하게 하기 위한 방법
-    - single encoder architecture에서는 domain-specific information이 encoding되지 않도록 처리해야 함
+    - 즉, encoding vector가 악기 등 domain을 표현할 수 없도록 만드는 역할
+    - 예를 들면, timbre(음색) 등 기존 악기에 대한 domain information을 제외하고 '악보' 등의 정보만 추출하는 것. 왜냐하면 기존 악기에 대한 정보가 encoding에 남아있다면, 새로운 악기에 대한 연주로 transfer했을 때 기존의 악기의 연주가 남게 됨. 따라서, 기존 악기에 대한 information을 지우고, 악보에 대한 정보만 가진 채로 새로운 악기에 대한 연주를 generation해야 함
 
 - random local pitch modulation을 통한 input audio 왜곡(distort)
-    - encoder가 input signal을 memorizing하지 못하게 하기 위한 방법
-    - encoding은 input signal을 기억하고 그것에 따라서 하는 것이 아니라, data 그 자체의 정보를 그때그때 encoding해야 함
+    - 마찬가지로, encoder가 input signal을 memorizing하지 못하게 하기 위한 방법
+    - domain에 없던 새로운 input에도 대응할 수 있기 위해서는 memorization에 의존하여 encoding하는 것이 아니라, input 그 자체의 정보를 그때그때 encoding해야 함
 
 - 왜곡되지 않은 original input을 복구하는 denoising autoencoder처럼 학습
     - distorted signal은 원래 input set(domain)에 없는 것이므로, network는 매번 새로운 input(out-of-domain)을 원하는 domain으로 바꾸는 것을 학습하게 됨 
     - input signal을 계속 사용할 수 없으므로, 즉, memorizing이 불가능하므로 encoding이 높은 수준으로 학습됨
     - 따라서, encoder는 domain에 없는 새로운 input signal을 잘 encoding 가능
+    - 최종적으로, encoding된 정보를 가지고 decoder에서 원하는 domain의 특징을 가진 새로운 signal을 generation
 
 -----
 
@@ -45,8 +49,13 @@
 
 - domain confusion network
     - encoding 결과가 domain-specific하지 않게 만드기 위하여 사용
+    - 즉, encoding vector가 domain을 표현할 수 없도록 만드는 역할
+    - 예를 들면, timbre(음색) 등 기존 악기에 대한 domain information을 제외하고 '악보' 등의 정보만 추출하는 것
+    - encoder에 adversarial signal을 보내는 방식???
 
 - softmax-based reconstruction loss
+    - 8-bit $$\mu$$-law encoding을 통한 양자화(quantization)
+    - 즉, softmax를 사용하기 위하여 역속적인 wave를 discrete하게 표현
 
 ## 4.1 WaveNet Autoencoder
 ![autoencoder](https://files.slack.com/files-pri/T1J7SCHU7-FAV21J741/autoencoder.png?pub_secret=5581fcb0a0)
@@ -54,27 +63,24 @@
     - WaveNet like Dilated convolution Encoder
     - WaveNet Decoder
 
-### 4.1.1 Encoder
-- any sequence에 적용 가능한 dilated convolutional network 
-- 3 blocks of 10 residual-layers
-    - residual의 1x1 convolution & -> residual summation -> ReLU 순서로 residual layer 구성
-    - 3 blocks 후에 다시 한번 1x1 convolution
-    - averave pooling
-- ×12.5 down sampling
+- Encoder
+    - any sequence에 적용 가능한 dilated convolutional network 
+    - 3 blocks of 10 residual-layers
+    - ×12.5 down sampling
 
-### 4.1.2 Domain Confusion Layer
-- 
+- Domain Confusion Layer
+    - 
 
-### 4.1.3 Decoder
-- 4 blocks of 10 residual-layers
-- autoregressive
-- 학습할 때는 이전 스텝의 결과물이 아니라 원래 sample을 feed
+- Decoder
+    - 4 blocks of 10 residual-layers
+    - autoregressive
+    - training에는 previous time step의 결과물이 아니라 원래 sample을 feed하여 학습
+    - $$p(x_N)$$ = $$\prod_{i} p(x_i \mid x_1, \cdots, x_{N-1}, embedding)$$를 최대화하기 위하여 학습
 
 ## 4.2 Audio Input Augmentation(증음)
 - Augmentation
     - pitch를 국소적으로(locally) 변화시키는 방법 사용
     - generalization과 higher-level information을 유지하기 위한 방법
-
 
 ## 4.3 Training and Losses Used
 - Autoencoder loss = $$\sum_{j} \sum_{s^j} E_r L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
@@ -86,6 +92,7 @@
     - $$L$$ = cross entropy loss
 
 - domain confusion network C loss = $$\sum_{j} \sum_{s^j} E_r L(C(E(O(s^j, r))), j)$$
+
 
 ## 4.4 Network during Inference
 - result output = $$s^j$$ = $$D^j E(s)$$
