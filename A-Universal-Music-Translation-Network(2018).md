@@ -49,6 +49,7 @@
 - softmax-based reconstruction loss
 
 ## 4.1 WaveNet Autoencoder
+![autoencoder](https://files.slack.com/files-pri/T1J7SCHU7-FAV21J741/autoencoder.png?pub_secret=5581fcb0a0)
 - WaveNet Autoencoder
     - WaveNet like Dilated convolution Encoder
     - WaveNet Decoder
@@ -113,4 +114,6 @@
 
 # 7. Reference
 - [https://arxiv.org/abs/1805.07848](https://arxiv.org/abs/1805.07848)
+- [https://arxiv.org/abs/1704.01279](https://arxiv.org/abs/1704.01279)
+- [https://arxiv.org/abs/1505.07818](https://arxiv.org/abs/1505.07818)
 - [https://www.youtube.com/watch?v=vdxCqNWTpUs](https://www.youtube.com/watch?v=vdxCqNWTpUs)
