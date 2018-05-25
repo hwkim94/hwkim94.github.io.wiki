@@ -55,26 +55,26 @@
     - 즉, softmax를 사용하기 위하여 역속적인 wave를 discrete하게 표현하여 예측
 
 ## 4.1 WaveNet Autoencoder
-![autoencoder](https://files.slack.com/files-pri/T1J7SCHU7-FAV21J741/autoencoder.png?pub_secret=5581fcb0a0)
 - WaveNet Autoencoder
     - WaveNet like Dilated convolution Encoder
     - WaveNet Decoder
     - domain confusion network와 encoder/decoder가 경쟁적으로 학습
 
-- Encoder
-    - any sequence에 적용 가능한 dilated convolutional network 
-    - 3 blocks of 10 residual-layers
-    - ×12.5 down sampling
+### 4.1.1 Encoder
+![encoder](https://files.slack.com/files-pri/T1J7SCHU7-FAW73GPHT/autoencoder.png?pub_secret=d4d5645bcb)
+- any sequence에 적용 가능한 dilated convolutional network 
+- 3 blocks of 10 residual-layers
+- ×12.5 down sampling
 
-- Domain Confusion Layer
-    - training에서만 사용
-    - encoding vector의 domain을 맞추도록 학습하여, encoder가 domain관련한 정보를 encoding하지 않는 방향으로 학습하게 만듦
+### 4.1.2 Domain Confusion Layer
+- training에서만 사용
+- encoding vector의 domain을 맞추도록 학습하여, encoder가 domain관련한 정보를 encoding하지 않는 방향으로 학습하게 만듦
 
-- Decoder
-    - 4 blocks of 10 residual-layers
-    - autoregressive
-    - training에는 previous time step의 결과물이 아니라 원래 sample을 feed하여 학습
-    - $$p(x_N)$$ = $$\prod_{i} p(x_i \mid x_1, \cdots, x_{N-1}, embedding)$$를 최대화하기 위하여 학습
+### 4.1.3 Decoder
+- 4 blocks of 10 residual-layers
+- autoregressive
+- training에는 previous time step의 결과물이 아니라 원래 sample을 feed하여 학습
+- $$p(x_N)$$ = $$\prod_{i} p(x_i \mid x_1, \cdots, x_{N-1}, embedding)$$를 최대화하기 위하여 학습
 
 ## 4.2 Audio Input Augmentation(증음)
 - Augmentation
