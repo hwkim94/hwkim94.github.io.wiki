@@ -66,7 +66,8 @@
     - ×12.5 down sampling
 
 - Domain Confusion Layer
-    - 
+    - training에서만 사용
+    - encoding vector의 domain을 맞추도록 학습하여, encoder가 domain관련한 정보를 encoding하지 않는 방향으로 학습하게 만듦
 
 - Decoder
     - 4 blocks of 10 residual-layers
@@ -80,16 +81,20 @@
     - generalization과 higher-level information을 유지하기 위한 방법
 
 ## 4.3 Training and Losses Used
-- Autoencoder loss = $$\sum_{j} \sum_{s^j} E_r L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
+- domain confusion network C loss = $$\sum_{j} \sum_{s^j} L(C(E(O(s^j, r))), j)$$
+    - encoding vector의 domain을 맞추도록 학습
+
+- Autoencoder loss = $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
+    - domain confusion network는 원래의 domain을 잘 맞추도록 학습이 되므로 $$\lambda L(C(E(O(s^j, r))), j)$$가 작아져 autoencoder loss가 커지게 된다. 따라서 encoder와 decoder는 $$\lambda L(C(E(O(s^j, r))), j)$$는 크게 만들고, $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j)$$는 작게 만들게 학습이 되므로, domain 정보는 encoding하지 않는 동시에 input sample을 잘 복구할 수 있도록 학습이 된다.
+    - 즉, domain confusion network와 encoder/decoder가 경쟁적으로 학습하게 된다.
+    - 왜냐하면, domain confusion network는 domain을 맞추도록 학습이 되고, encoder는 domain을 틀리게 하도록 학습이 되며, decoder는 domain에 정보가 거의 없는 encoding vector를 원래 sample로 복구하기 때문이다.
+
     - $$s^j$$ = sample from domain $$j$$
     - $$O(s, r)$$ = ramdom augmentation procedure to sample $$s$$ with random seed $$r$$
     - $$E$$ = shared domain
     - $$D^j$$ = WaveNet decoder for domain $$j$$
     - $$C$$ = domain classification network 
     - $$L$$ = cross entropy loss
-
-- domain confusion network C loss = $$\sum_{j} \sum_{s^j} E_r L(C(E(O(s^j, r))), j)$$
-
 
 ## 4.4 Network during Inference
 - result output = $$s^j$$ = $$D^j E(s)$$
