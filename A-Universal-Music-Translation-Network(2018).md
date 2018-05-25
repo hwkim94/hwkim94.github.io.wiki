@@ -59,6 +59,7 @@
 - WaveNet Autoencoder
     - WaveNet like Dilated convolution Encoder
     - WaveNet Decoder
+    - domain confusion network와 encoder/decoder가 경쟁적으로 학습
 
 - Encoder
     - any sequence에 적용 가능한 dilated convolutional network 
@@ -81,14 +82,17 @@
     - generalization과 higher-level information을 유지하기 위한 방법
 
 ## 4.3 Training and Losses Used
-- domain confusion network C loss = $$\sum_{j} \sum_{s^j} L(C(E(O(s^j, r))), j)$$
+- Autoencoder loss = $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j)$$
+    - noise가 추가된 sample을 잘 복구하도록 학습
+
+- Domain Confusion Network $$C$$'s loss = $$\sum_{j} \sum_{s^j} L(C(E(O(s^j, r))), j)$$
     - encoding vector의 domain을 맞추도록 학습
 
-- Autoencoder loss = $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
-    - domain confusion network는 원래의 domain을 잘 맞추도록 학습이 되므로 $$\lambda L(C(E(O(s^j, r))), j)$$가 작아져 autoencoder loss가 커지게 된다. 따라서 encoder와 decoder는 $$\lambda L(C(E(O(s^j, r))), j)$$는 크게 만들고, $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j)$$는 작게 만들게 학습이 되므로, domain 정보는 encoding하지 않는 동시에 input sample을 잘 복구할 수 있도록 학습이 된다.
-    - 즉, domain confusion network와 encoder/decoder가 경쟁적으로 학습하게 된다.
-    - 왜냐하면, domain confusion network는 domain을 맞추도록 학습이 되고, encoder는 domain을 틀리게 하도록 학습이 되며, decoder는 domain에 정보가 거의 없는 encoding vector를 원래 sample로 복구하기 때문이다.
-
+- Total loss = $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j) - \lambda L(C(E(O(s^j, r))), j)$$
+    - encoder/decoder는 $$\lambda L(C(E(O(s^j, r))), j)$$는 크게 만들고, $$\sum_{j} \sum_{s^j} L(D^j(E(O(s^j, r))), s^j)$$는 작게 만들도록 학습이 된다.
+    - 하지만, domain confusion network $$C$$는 원래의 domain을 잘 맞추도록 학습이 되므로 $$\lambda L(C(E(O(s^j, r))), j)$$가 작아지게 학습이 되어 autoencoder loss는 커지게 된다.
+    - 즉, encoder는 domain confusion network가 원래의 domain을 맞추지 못하도록 domain-specific information을 포함하지 않게 학습되며, decoder는 domain에 대한 정보가 거의 없는 encoding vector를 input domain sample로 복구하도록 학습이 된다.
+    - 따라서 encoder를 통해 encoding된 vector는 domain-specific 정보 없이 semantic feature만 가지게 되고, decoder는 semantic feature만 가지고 domain의 정보를 추가하여 원래의 audio를 복구하게 된다.
     - $$s^j$$ = sample from domain $$j$$
     - $$O(s, r)$$ = ramdom augmentation procedure to sample $$s$$ with random seed $$r$$
     - $$E$$ = shared domain
