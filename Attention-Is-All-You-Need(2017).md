@@ -13,6 +13,7 @@
     - input과 output의 순서 등 position 정보를 잘 반영
     - previous hidden state $$h_{t-1}$$에 의해 $$h_{t}$$가 계산되므로 parallelization을 통해 연산을 하는 것이 불가능
     - 따라서, 학습하는 것에 많은 시간을 요구
+    - 또한, 구조상 sequence 내에 멀리 떨어져 있는 단어들의 관계를 잘 설명하지 못함
 
 - Attention Mechanism
     - 문장의 길이에 상관없이 input과 output의 dependency를 계산
@@ -28,13 +29,16 @@
 - ByteNet
     - sequential한 연산을 줄이고자 등장한 모델
     - CNN을 활욜한 sequential modeling으로 sequential한 연산을 해결
-    - 하지만, CNN의 구조상 멀리 떨어져 있는 input과 output의 관계를 잘 설명하지 못함
+    - 하지만, RNN과 마찬가지로 CNN의 구조상 sequence 내에 멀리 떨어져 있는 단어들의 관계를 잘 설명하지 못함
 
 - Self-Attention
-    - 한 문장 내에서 서로 다른 위치의 단어를 연결시키는 것
+    - 한 문장 내에서 서로 다른 위치의 단어를 연결시키는 것, 즉, 관계성(의존성)을 찾는 것
+    - 한 단어의 representation을 결정할 때, 관계가 있는 단어에 가중치를 두어 결정
+    - 에를 들어, "I arrived at the bank after crossing the ~"라는 문장에서 뒤에 road로 끝나는지 혹은 river로 끝나는지에 따라서 bank가 은행을 의미하는지 혹은 강둑을 의미하는지가 결정되는데, RNN이나 CNN의 경우는 self-attention이 없기 때문에 구조상 두 단어가 멀리 떨어져 있을수록 이러한 관계성을 표현하는 것이 어려워짐 
 
 - Transformer
     - self-attention만 이용하여 modeling
+    - 빠르게 단어들 사이의 연관성을 찾을 수 있음
 
 -----
 
@@ -67,12 +71,20 @@
     - $$SL1$$ = $$LayerNorm(x+SubLayer1(x))$$
     - $$SL2$$ = $$LayerNorm(x+SubLayer2(x))$$
     - $$SubLayer0$$ = masked multi-head self-attention mechanism
-    - $$SubLayer1$$ = multi-head self-attention mechanism
+    - $$SubLayer1$$ = multi-head attention mechanism
     - $$SubLayer2$$ = position-wise fully-connected feed-forward network
 
 ## 4.2 Attention
 ### 4.2.1 Scaled Dot-Product Attention
 ![Scaled Dot-Product Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC65FCCH5/1.png?pub_secret=6dc8e76459)
+- input
+    - $$Q$$ : query matrix,
+    - $$K$$ : key matrix with dimension $$d_k$$,
+    - $$V$$ : value matrix with dimension $$d_v$$,
+
+- $$Attention(Q,K,V)$$ = $$softmax(\frac{QK^T}{\sqrt{d_k})V$$
+    - dot product attention이 더 빠르고, space-efficient
+    - $$d_k$$를 이용한 scaling
 
 ### 4.2.2 Multi-Head Attention
 ![Multi-Head Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC54F249G/2.png?pub_secret=ac5cf33e2d)
@@ -113,3 +125,6 @@
 # 9. Reference
 - [https://arxiv.org/abs/1706.03762](https://arxiv.org/abs/1706.03762)
 - Ybigta deepNLP-study
+- [http://dalpo0814.tistory.com/49](http://dalpo0814.tistory.com/49)
+- [https://jalammar.github.io/illustrated-transformer/](https://jalammar.github.io/illustrated-transformer/)
+- [http://blog.naver.com/PostView.nhn?blogId=hist0134&logNo=221035988217&redirect=Dlog&widgetTypeCall=true](http://blog.naver.com/PostView.nhn?blogId=hist0134&logNo=221035988217&redirect=Dlog&widgetTypeCall=true)
