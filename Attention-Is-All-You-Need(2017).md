@@ -45,7 +45,30 @@
 
 ## 4.1 Encoder and Decoder Stacks
 ### 4.1.1 Encoder
+- 6-stack layer
+    - 각각의 layer는 2개의 sub-layer로 동일하게 구성
+    - sub-layer에 residual network 적용
+
+- $$encoding vector$$ = $$SL2(SL1(x))$$
+    - $$x$$ = input 
+    - $$SL1(x)$$ = $$LayerNorm(x+SubLayer1(x))$$
+    - $$SL2(x)$$ = $$LayerNorm(x+SubLayer2(x))$$
+    - $$SubLayer1$$ = multi-head self-attention mechanism
+    - $$SubLayer2$$ = position-wise fully-connected feed-forward network
+
 ### 4.1.2 Decoder
+- 6-stack layer
+    - 각각의 layer는 3개의 sub-layer로 동일하게 구성
+    - sub-layer에 residual network 적용
+    - masking된 layer를 사용하여 여태까지의 output만으로 예측할 수 있게 함
+
+- $$encoding vector$$ = $$SL2(SL1(SL0(x)))$$
+    - $$SL0$$ = $$LayerNorm(x+SubLayer0(x))$$
+    - $$SL1$$ = $$LayerNorm(x+SubLayer1(x))$$
+    - $$SL2$$ = $$LayerNorm(x+SubLayer2(x))$$
+    - $$SubLayer0$$ = masked multi-head self-attention mechanism
+    - $$SubLayer1$$ = multi-head self-attention mechanism
+    - $$SubLayer2$$ = position-wise fully-connected feed-forward network
 
 ## 4.2 Attention
 ### 4.2.1 Scaled Dot-Product Attention
