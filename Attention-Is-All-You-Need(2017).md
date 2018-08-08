@@ -84,9 +84,9 @@
     - $$V$$ : value matrix with dimension $$d_v$$
     - $$Q$$와 관계있는 $$K$$를 찾아 해당 가중치를 $$V$$에 곱해주는 것을 의미
 
-- meaning of $$Q$$,$$K$$,$$V$$
+- meaning of $$Q$$, $$K$$, $$V$$
     - 기존의 attention에 대입하여 생각해보자면, query는 decoder의 previous hidden state에 해당하고, key와 value는 encoder의 hidden state를 의미함. 즉, previous hidden state(=query)와 관계 있는 input sequence의 단어의 hidden state(=key=value)를 찾아 그 단어에 softmax를 이용한 가중치를 곱해준 것을 의미함. 따라서, 만약 self-attention일 경우에는 $$Q$$=$$K$$=$$V$$
-    - 하지만, 이 논문에서는 기존 attention처럼 $$Q$$,$$K$$,$$V$$를 그대로 사용하지 않고, 각각 linear projection을 취해서 사용하므로 $$K$$ != $$V$$이며, self-attention의 경우에도 $$Q$$!=$$K$$!=$$V$$
+    - 하지만, 이 논문에서는 기존 attention처럼 $$Q$$, $$K$$, $$V$$를 그대로 사용하지 않고, 각각 linear projection을 취해서 사용하므로 $$K$$ != $$V$$이며, self-attention의 경우에도 $$Q$$!=$$K$$!=$$V$$
 
 - additive attention보다 더 빠르고, space-efficient한 dot product attention사용
 - $$\sqrt{d_k}$$ scaling
@@ -94,6 +94,20 @@
 
 ### 4.2.2 Multi-Head Attention
 ![Multi-Head Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC54F249G/2.png?pub_secret=ac5cf33e2d)
+
+- $$MultiHeadAttention$$ = $$Concat(head_1, head_2, \cdots, head_h)W^O$$
+    - $$head_i$$ = $$Attention(QW_i^Q, KW_i^K, VW_i^V)$$
+    - $$W_i^Q \in R^{d_model \times d_k}$$
+    - $$W_i^K \in R^{d_model \times d_k}$$
+    - $$W_i^V \in R^{d_model \times d_v}$$
+    - $$W_i^O \in R^{hd_v \times d_model}$$
+
+- linear projection and concatenation
+    - $$Q$$, $$K$$, $$V$$를 그냥 사용하는 것이 아닌 각각 linear projection을 $$h$$번 한 후에 concatenate하여 사용
+    - $$h$$번 linear projection을 하면 서로 다른 representation으로 부터 정보를 attention할 수 있기 때문에 더 효과적 
+
+- computation cost
+    - linear projection을 해주기 때문에 연산비용이 더 요구될 것 같지만, linear projection을 통해 차원을 줄여주므로 연산 비용은 linear projection을 해주지 않는single attention과 비슷
 
 ### 4.2.3 Applications of Attention in our Model
 
