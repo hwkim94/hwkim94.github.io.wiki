@@ -77,14 +77,15 @@
 ## 4.2 Attention
 ### 4.2.1 Scaled Dot-Product Attention
 ![Scaled Dot-Product Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC65FCCH5/1.png?pub_secret=6dc8e76459)
-- input
+
+- $$Attention(Q,K,V)$$ = $$softmax(\frac{QK^T}{\sqrt{d_k})V$$
     - $$Q$$ : query matrix,
     - $$K$$ : key matrix with dimension $$d_k$$,
     - $$V$$ : value matrix with dimension $$d_v$$,
 
-- $$Attention(Q,K,V)$$ = $$softmax(\frac{QK^T}{\sqrt{d_k})V$$
-    - dot product attention이 더 빠르고, space-efficient
-    - $$d_k$$를 이용한 scaling
+- additive attention보다 더 빠르고, space-efficient한 dot product attention사용
+- $$\sqrt{d_k}$$ scaling
+    - $$d_k$$값이 커지면 $$QK^T$$값도 커지게 되므로 softmax에서 분모의 값이 exponential하게 증가하게 된다. 결과적으로, 제일 큰 값만 1에 가까워지고, 나머지 값들은 0에 가까워지게 되어 attention의 대부분의 값이 0에 가까워지게 된다. 이렇게 될 경우 vanishing gradient가 발생하여 학습이 잘 되지 않는다. 따라서, $$\sqrt{d_k}$$를 이용하여 그 값을 scaling해줘야 한다.
 
 ### 4.2.2 Multi-Head Attention
 ![Multi-Head Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC54F249G/2.png?pub_secret=ac5cf33e2d)
