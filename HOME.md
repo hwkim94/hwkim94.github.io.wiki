@@ -303,7 +303,7 @@
 
   <tr>
     <td>42</td>
-    <td>Transformer[5] Attention Is All You Need(2017)</td>
+    <td>Transformer[1] Attention Is All You Need(2017)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Attention-Is-All-You-Need(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1706.03762">paper</a></td>
   </tr>
