@@ -79,10 +79,14 @@
 ![Scaled Dot-Product Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC65FCCH5/1.png?pub_secret=6dc8e76459)
 
 - $$Attention(Q,K,V)$$ = $$softmax(\frac{QK^T}{\sqrt{d_k})V$$
-    - $$Q$$ : query matrix,
-    - $$K$$ : key matrix with dimension $$d_k$$,
-    - $$V$$ : value matrix with dimension $$d_v$$,
-    - self-attention일 경우, $$Q$$=$$K$$=$$V$$
+    - $$Q$$ : query matrix
+    - $$K$$ : key matrix with dimension $$d_k$$
+    - $$V$$ : value matrix with dimension $$d_v$$
+    - $$Q$$와 관계있는 $$K$$를 찾아 해당 가중치를 $$V$$에 곱해주는 것을 의미
+
+- meaning of $$Q$$,$$K$$,$$V$$
+    - 기존의 attention에 대입하여 생각해보자면, query는 decoder의 previous hidden state에 해당하고, key와 value는 encoder의 hidden state를 의미함. 즉, previous hidden state(=query)와 관계 있는 input sequence의 단어의 hidden state(=key=value)를 찾아 그 단어에 가중치를 곱해준 것을 의미함. 따라서, 만약 self-attention일 경우에는 $$Q$$=$$K$$=$$V$$
+    - 하지만, 이 논문에서는 기존 attention처럼 $$Q$$,$$K$$,$$V$$를 그대로 사용하지 않고, 각각 linear projection을 취해서 사용하므로 $$K$$ != $$V$$이며, self-attention의 경우에도 $$Q$$!=$$K$$!=$$V$$
 
 - additive attention보다 더 빠르고, space-efficient한 dot product attention사용
 - $$\sqrt{d_k}$$ scaling
