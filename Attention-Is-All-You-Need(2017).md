@@ -1,8 +1,26 @@
 # 1. Abstract 
+- Attention Mechanism
+    - cnn, rnn을 기반의 encoder-decoder model에 attention mechanism을 적용하는 것이 sequence modeling에서 좋은 성능
+
+- Transformer
+    - 오직 attention mechanism만 사용하여 model을 구성
+    - cnn, rnn을 전혀 사용하지 않음
 
 -----
 
 # 2. Introduction
+- RNN
+    - input과 output의 순서 등 position 정보를 잘 반영
+    - previous hidden state $$h_{t-1}$$에 의해 $$h_{t}$$가 계산되므로 parallelization을 통해 연산을 하는 것이 불가능
+    - 따라서, 학습하는 것에 많은 시간을 요구
+
+- Attention Mechanism
+    - 문장의 길이에 상관없이 input과 output의 dependency를 계산
+
+- Transformenr
+    - 반복을 피하는 대신 attention mechanism만 사용하여 input과 output의 global dependency를 계산
+    - 빠른 학습속도
+    - 병렬처리(parallelization) 가능
 
 -----
 
