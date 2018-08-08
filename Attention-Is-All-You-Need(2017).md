@@ -72,7 +72,11 @@
 
 ## 4.2 Attention
 ### 4.2.1 Scaled Dot-Product Attention
+![Scaled Dot-Product Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC65FCCH5/1.png?pub_secret=6dc8e76459)
+
 ### 4.2.2 Multi-Head Attention
+![Multi-Head Attention](https://files.slack.com/files-pri/T1J7SCHU7-FC54F249G/2.png?pub_secret=ac5cf33e2d)
+
 ### 4.2.3 Applications of Attention in our Model
 
 ## 4.3 Position-wise Feed-Forward Networks
