@@ -1,10 +1,10 @@
 # 1. Abstract 
 - Attention Mechanism
-    - cnn, rnn을 기반의 encoder-decoder model에 attention mechanism을 적용하는 것이 sequence modeling에서 좋은 성능
+    - CNN, RNN을 기반의 encoder-decoder model에 attention mechanism을 적용하는 것이 sequence modeling에서 좋은 성능
 
 - Transformer
     - 오직 attention mechanism만 사용하여 model을 구성
-    - cnn, rnn을 전혀 사용하지 않음
+    - CNN, RNN을 전혀 사용하지 않음
 
 -----
 
