@@ -25,6 +25,16 @@
 -----
 
 # 3. Background
+- ByteNet
+    - sequential한 연산을 줄이고자 등장한 모델
+    - CNN을 활욜한 sequential modeling으로 sequential한 연산을 해결
+    - 하지만, CNN의 구조상 멀리 떨어져 있는 input과 output의 관계를 잘 설명하지 못함
+
+- Self-Attention
+    - 한 문장 내에서 서로 다른 위치의 단어를 연결시키는 것
+
+- Transformer
+    - self-attention만 이용하여 modeling
 
 -----
 
