@@ -153,4 +153,4 @@
 
 # 7. Reference
 - [https://arxiv.org/abs/1706.03762](https://arxiv.org/abs/1706.03762)
-- Ybigta NLP 스터디
+- Ybigta deepNLP-study
