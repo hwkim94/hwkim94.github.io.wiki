@@ -82,6 +82,7 @@
     - $$Q$$ : query matrix,
     - $$K$$ : key matrix with dimension $$d_k$$,
     - $$V$$ : value matrix with dimension $$d_v$$,
+    - self-attention일 경우, $$Q$$=$$K$$=$$V$$
 
 - additive attention보다 더 빠르고, space-efficient한 dot product attention사용
 - $$\sqrt{d_k}$$ scaling
