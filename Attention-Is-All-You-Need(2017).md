@@ -111,6 +111,15 @@
 
 ### 4.2.3 Applications of Attention in our Model
 
+- encoder-decoder attention
+    - query = decoder's previous hidden state
+    - key, value = encoder's output hidden state
+
+- encoder self attention
+
+- decoder self attention
+    - auto-regressive model이기 때문에 masking처리
+
 ## 4.3 Position-wise Feed-Forward Networks
 
 ## 4.4 Embeddings and Softmax
