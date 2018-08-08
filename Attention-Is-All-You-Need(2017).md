@@ -39,13 +39,23 @@
 -----
 
 # 4. Model Architecture
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-FC4GQ1PB3/architecture.png?pub_secret=b30e6b2660)
+- auto-regressive
+    - 자신이 현재까지 예측한 결과 $$(y_1, y_2, \cdots, y_{t-1})$$를 바탕으로 다음 output $$y_t$$을 예측
+
 ## 4.1 Encoder and Decoder Stacks
+### 4.1.1 Encoder
+### 4.1.2 Decoder
+
 ## 4.2 Attention
 ### 4.2.1 Scaled Dot-Product Attention
 ### 4.2.2 Multi-Head Attention
 ### 4.2.3 Applications of Attention in our Model
+
 ## 4.3 Position-wise Feed-Forward Networks
+
 ## 4.4 Embeddings and Softmax
+
 ## 4.5 Positional Encoding
 
 -----
