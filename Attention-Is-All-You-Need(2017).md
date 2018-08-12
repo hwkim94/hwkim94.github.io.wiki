@@ -186,12 +186,18 @@
 
 # 7. Results
 ## 7.1 Machine Translation
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FC6E9SACQ/result1.png?pub_secret=a225d8d515)
+
 ## 7.2 Model Variations
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FC6UD2RN0/result2.png?pub_secret=545ece18c4)
+
 ## 7.3 English Constituency Parsing
+![result3](https://files.slack.com/files-pri/T1J7SCHU7-FC6UD34LC/result3.png?pub_secret=9008fa6116)
 
 -----
 
 # 8. Conclusion
+Transformer는 오직 Attention만 사용하여 만들어진 Encoder-Decoder model이며, RNN이나 CNN보다 훨씬 빠르게 학습되고 좋은 성능을 보여준다.
 
 -----
 
