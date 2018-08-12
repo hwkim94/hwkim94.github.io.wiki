@@ -153,6 +153,11 @@
 -----
 
 # 5. Why Self-Attention
+![length](https://files.slack.com/files-pri/T1J7SCHU7-FC71Y8HM1/length.png?pub_secret=1cb1411503)
+- 각 layer의 computational complexity를 줄여준다는 장점
+- 병렬처리가 가능한 연산의 수가 증가
+- Long-range dependency의 path length가 감소
+    - CNN, RNN은 두 단어의 dependency를 학습하기 위하여 많은 단계를 거쳐야하지만, Self-Attention은 바로 계산할 수 있으므로 path-length가 짧아 position 간의 의존성을 더 잘 학습하게 됨
 
 -----
 
