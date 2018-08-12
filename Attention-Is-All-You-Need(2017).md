@@ -121,10 +121,34 @@
     - auto-regressive model이기 때문에 masking처리
 
 ## 4.3 Position-wise Feed-Forward Networks
+- $$FFN(x)$$ = $$Linear(ReLU(Linear(x)))$$
+    - input dimension = 512
+    - hidden layer dimension = 2048
+    - output dimension = 512
+
+- 각 position에 대하여 각각 적용, 즉, 1x1 convolution과 비슷한 원리
+    - 각 position에 대한 weight는 공유
+    - 서로 다른 network에 대해서는 공유x
+    - ex) "나는 밥을 먹었다." 라는 문장에서, "나는", "밥을", "먹었다"라는 단어에 각각 FFN적용 
 
 ## 4.4 Embeddings and Softmax
+- Embedding
+    - input으로 embedding된 단어를 사용
+
+- Softmax
+    - output의 결과를 확률값으로 바꾸기 위하여 softmax 사용
 
 ## 4.5 Positional Encoding
+- $$PE_{pos}$$ = pos번째 단어의 PE = $$(PE_{pos, 1}, PE_{pos, 2}, \cdots, PE_{pos, d_{model}})$$
+    - $$PE_{pos, 2i}$$ = $$sin(pos/10000^{2i/dimension})$$
+    - $$PE_{pos, 2i+1}$$ = $$cos(pos/10000^{2i/dimension})$$
+
+- attention은 각 단어의 순서를 고려하지 않고, 가중치만을 계산하기 때문에 위치에 대한 정보는 고려하지 않을 수도 있음. 따라서, input embedding에 positional encoding이라는 위치 정보를 더해줌
+
+- 각 pos(단어의 위치)의 positional encoding이 모두 다름
+    - $$(PE_{pos, 1}, PE_{pos, 2}, \cdots, PE_{pos, d_{model}})$$에서 각 elts 마다 가지는 파형이 다르기 때문에 각 pos마다 positional encoding이 다르게 표현됨
+    - 뿐만 아니라, 각 elts에 대한 파형이 다른 것이기 때문에 Linear Combination으로 표현할 수 없음. 즉, $$PE_{pos}$$에 어떠한 값을 곱하고 더해도 $$PE_{pos+k}$$를 만들 수 없기 때문에 위치 정보가 잘 보존됨
+
 
 -----
 
