@@ -163,9 +163,24 @@
 
 # 6. Training
 ## 6.1 Training Data and Batching
+- WMT dataset 사용
+- 25000 token 정도가 한 batch에 들어가도록 batching
 ## 6.2 Hardware and Schedule
+- base model
+    - 100000 step
+    - 12 hours
+- big model
+    - 30000 step
+    - 3.5 days
+
 ## 6.3 Optimizer
+- Adam Optimizer
+- Learning rate
+    - $$d_{model}^{-0.5} \times min(step_num^{-0.5}, step_num \times warmup_step^{-1.5})$$
+
 ## 6.4 Regularization
+- Residual dropout
+- Label Smoothing
 
 -----
 
