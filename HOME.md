@@ -307,6 +307,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Attention-Is-All-You-Need(2017)">review</a></td>
     <td><a href="https://arxiv.org/abs/1706.03762">paper</a></td>
   </tr>
+
+  <tr>
+    <td>43</td>
+    <td>Pervasive Attention[1] Pervasive Attention: 2D Convolutional Neural Networks for Sequence to Sequence Prediction(2018)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Pervasive-Attention:-2D-Convolutional-Neural-Networks-for-Sequence-to-Sequence-Prediction(2018)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1808.03867">paper</a></td>
+  </tr>
 </table>
 
 <table>
