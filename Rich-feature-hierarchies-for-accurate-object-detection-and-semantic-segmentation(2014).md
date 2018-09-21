@@ -1,4 +1,8 @@
 # 1. Abstract
+- image detection 분야에 CNN을 적용
+- CNN을 통해 object의 위치를 찾아내고 분리하기 위하여 bottom-up region proposal 방식 사용
+- 데이터가 부족하면 pre-train한 후에 fine-tunning
+- 당시 성능이 제일 좋던 OverFeat 모델보다 좋은 성능
 
 -----
 
