@@ -12,7 +12,7 @@
 - 하지만, 인간이 물체를 인식하는 것은 계층적 프로세스로 진행되기 때문에 추가적인 정보가 필요
 - image classification과 image detection의 큰 차이 중 하나는 Object의 위치를 찾아내는 것
     - 'recognition using regions' paradigm으로 해결
-    - input image에 2000개 정도의 region을 추천하고, 각 추천된 region에 대하여 CNN filter로 feature를 추출하여 SVM으로 분류
+    - input image에 2000개 정도의 region을 추천하고, 각 추천된 region에 대하여 CNN filter로 feature를 추출하여 SVM으로 분류하는 방식
 - bounding-box regression 방식으로 mis-localization된 경계선을 학습
 
 -----
