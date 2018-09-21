@@ -170,6 +170,7 @@
 
 # 7. Conclusion
 - R-CNN은 CNN, bottom-up region proposal, fine tuning이 적용된 모델이다.
+
 -----
 
 # 8. Reference
