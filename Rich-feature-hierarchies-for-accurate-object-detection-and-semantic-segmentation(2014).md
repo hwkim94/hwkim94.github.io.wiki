@@ -25,7 +25,13 @@
 
 ## 3.1 Module design
 ### 3.1.1 Region Proposals
+- Selective Search 사용
+    - image의 color와 texture뿐만 아니라, 계층적구조(겹쳐있는 상태 등)도 같이 활용
+    - sub-segmentation -> integration(통합) -> 통합된 영역을 바탕으로 candidate region생성
+
 ### 3.1.2 Feature Extraction
+- 제안된 region을 227x227x3 size로 확대한 후 CNN을 적용
+- CNN의 결과에 FC를 적용하여 4096-dimension의 fixed feature vector를 추출
 
 ## 3.2 Test-time detection
 ### 3.2.1 Run-time Analysis
