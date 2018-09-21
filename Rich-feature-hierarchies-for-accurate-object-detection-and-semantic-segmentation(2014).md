@@ -37,7 +37,7 @@
 - 1. Selective Search로 2000개의 region proposals 추출
 - 2. 각 region에 CNN과 FC를 적용하여 feature 추출
 - 3. 각 feature에 SVM을 적용하여 score 계산
-- 4. 각 class에 대해서 greedy non-maximum suppression을 진행
+- 4. 각 class에 대해서 greedy non-maximum suppression(NMS)을 진행
     - 겹쳐있는 bounding box를 하나로 통합하는 과정
     - 현재 픽셀의 score를 중심으로 주변 픽셀의 score를 비교하여 현재 픽셀 값이 최대값일 경우는 그대로 두고, 아닐 경우에는 값을 0으로 바꾸어 값을 제거하는 것
     - 따라서, 비슷한 곳에 위치한 여러 개의 bounding-box의 선들이 션명한 하나의 선으로 합쳐지게 됨
@@ -45,7 +45,10 @@
     - IoU = $$\frac{Area_of_Overlap}{Area_of_Union}$$ = bounding box가 겹치는 비율
 
 ### 3.2.1 Run-time Analysis
-
+- CNN filter의 params은 모든 category에 동일하게 공유되므로 효율적
+- CNN의 결과로 나온 4096개의 feature는 다른 모델의 feature에 비해서 적으므로 효율적
+- class-specific computation은 SVM, NMS 밖에 없으므로 효율적
+- 따라서, 한 image에 100,000개의 Object가 존재하더라도 연산시간이 10초밖에 걸리지 않음
 
 ## 3.3 Training
 ## 3.3.1 Supervised Pre-training
