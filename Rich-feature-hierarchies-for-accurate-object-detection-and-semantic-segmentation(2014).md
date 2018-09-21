@@ -34,10 +34,10 @@
 - CNN의 결과에 FC를 적용하여 4096-dimension의 fixed feature vector를 추출
 
 ## 3.2 Test-time detection
-- 1. Selective Search로 2000개의 region proposals 추출
-- 2. 각 region에 CNN과 FC를 적용하여 feature 추출
-- 3. 각 feature에 SVM을 적용하여 score 계산
-- 4. 각 class에 대해서 greedy non-maximum suppression(NMS)을 진행
+1. Selective Search로 2000개의 region proposals 추출
+2. 각 region에 CNN과 FC를 적용하여 feature 추출
+3. 각 feature에 SVM을 적용하여 score 계산
+4. 각 class에 대해서 greedy non-maximum suppression(NMS)을 진행
     - 겹쳐있는 bounding box를 하나로 통합하는 과정
     - 현재 픽셀의 score를 중심으로 주변 픽셀의 score를 비교하여 현재 픽셀 값이 최대값일 경우는 그대로 두고, 아닐 경우에는 값을 0으로 바꾸어 값을 제거하는 것
     - 따라서, 비슷한 곳에 위치한 여러 개의 bounding-box의 선들이 션명한 하나의 선으로 합쳐지게 됨
