@@ -18,6 +18,7 @@
 -----
 
 # 3. Object detection with R-CNN
+![r-cnn](https://files.slack.com/files-pri/T1J7SCHU7-FCZTCPVN2/rccn2.png?pub_secret=f31673d4bd)
 - R-CNN은 3개의 모듈로 구성
     - category-independent region proposals을 만들어내는 모듈
     - 제안된 각 region에서 feature를 추출하는 CNN 모듈
@@ -25,19 +26,26 @@
 
 ## 3.1 Module design
 ### 3.1.1 Region Proposals
+![SS](https://files.slack.com/files-pri/T1J7SCHU7-FCZT7GSRL/ss.png?pub_secret=e5c0684eb4)
 - Selective Search 사용
     - image의 color와 texture뿐만 아니라, 계층적구조(겹쳐있는 상태 등)도 같이 활용
-    - sub-segmentation -> integration(통합) -> 통합된 영역을 바탕으로 candidate region생성
+    - 크기에 상관없이 대상을 찾아내야 함
+    - 빠른 속도
+
+- Selective Search의 과정
+    - 1. sub-segmentation 
+    - 2. integration(통합)   
+    - 3. 통합된 영역을 바탕으로 candidate region생성
 
 ### 3.1.2 Feature Extraction
 - 제안된 region을 227x227x3 size로 확대한 후 CNN을 적용
 - CNN의 결과에 FC를 적용하여 4096-dimension의 fixed feature vector를 추출
 
 ## 3.2 Test-time detection
-1. Selective Search로 2000개의 region proposals 추출
-2. 각 region에 CNN과 FC를 적용하여 feature 추출
-3. 각 feature에 SVM을 적용하여 score 계산
-4. 각 class에 대해서 greedy non-maximum suppression(NMS)을 진행
+- 1. Selective Search로 2000개의 region proposals 추출
+- 2. 각 region에 CNN과 FC를 적용하여 feature 추출
+- 3. 각 feature에 SVM을 적용하여 score 계산
+- 4. 각 class에 대해서 greedy non-maximum suppression(NMS)을 진행
     - 겹쳐있는 bounding box를 하나로 통합하는 과정
     - 현재 픽셀의 score를 중심으로 주변 픽셀의 score를 비교하여 현재 픽셀 값이 최대값일 경우는 그대로 두고, 아닐 경우에는 값을 0으로 바꾸어 값을 제거하는 것
     - 따라서, 비슷한 곳에 위치한 여러 개의 bounding-box의 선들이 션명한 하나의 선으로 합쳐지게 됨
@@ -97,3 +105,4 @@
 
 # 8. Reference
 - [https://arxiv.org/abs/1311.2524](https://arxiv.org/abs/1311.2524)
+- [https://m.blog.naver.com/laonple/220918802749](https://m.blog.naver.com/laonple/220918802749)
