@@ -97,18 +97,18 @@
 
 ## 4.5 Bounding-box regression
 - bounding-box regression을 사용하여 localization error를 줄이는 것이 없는 것보다 더 좋은 성능을 보여줌
-- $$w_{*} = argmin_{w_{*}} \sum_{i}^{N} (t_i - w_{*}^T \phi_{5}(P^i))^{2} + \lambda \parallel w_{*}^T \parallel $$
+- $$w_{\ast}$$ = $$argmin_{w_{\ast}} \sum_{i}^{N} (t_i - w_{\ast}^T \phi_{5}(P^i))^{2} + \lambda \parallel w_{\ast}^T \parallel $$
      - $$P$$ = $$(P_x, P_y, P_w, P_h)$$ = proposal boundong box
      - $$G$$ = $$(G_x, G_y, G_w, G_h)$$ = ground-truth boundong box
      - $$\phi_{5}(P)$$ = proposal P의 pool5 layer output 
-     - $$d_{*}(P)$$ = $$w_{*}^T \phi_{5}(P)$$
+     - $$d_{\ast}(P)$$ = $$w_{\ast}^T \phi_{5}(P)$$
      - $$t_x$$ = $$(G_x - P_x) / P_w$$ 
      - $$t_y$$ = $$(G_y - P_y) / P_h$$
      - $$t_w$$ = $$log(G_w / P_w)$$
      - $$t_h$$ = $$log(G_h / P_h)$$
-     - $$*$$ = {$$x$$, $$y$$, $$h$$, $$w$$}
+     - $$\ast$$ = {$$x$$, $$y$$, $$h$$, $$w$$}
 
-- regression을 통하여 얻은 $$w_{*}$$을 사용하여 bounding box $$\hat{G}$$ = $$\hat{G_x}, \hat{G_y}, \hat{G_w}, \hat{G_h}$$를 G와 비슷하게 만드는 것이 목표
+- regression을 통하여 얻은 $$w_{\ast}$$을 사용하여 bounding box $$\hat{G}$$ = $$\hat{G_x}, \hat{G_y}, \hat{G_w}, \hat{G_h}$$를 G와 비슷하게 만드는 것이 목표
     - $$\hat{G_x}$$ = $$P_w d_x (P) + P_x$$
     - $$\hat{G_y}$$ = $$P_h d_y (P) + P_y$$
     - $$\hat{G_w}$$ = $$P_w exp(d_w (P))$$
