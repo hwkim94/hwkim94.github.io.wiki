@@ -41,10 +41,11 @@
     - 겹쳐있는 bounding box를 하나로 통합하는 과정
     - 현재 픽셀의 score를 중심으로 주변 픽셀의 score를 비교하여 현재 픽셀 값이 최대값일 경우는 그대로 두고, 아닐 경우에는 값을 0으로 바꾸어 값을 제거하는 것
     - 따라서, 비슷한 곳에 위치한 여러 개의 bounding-box의 선들이 션명한 하나의 선으로 합쳐지게 됨
-    - IoU의 값이 일정 threshold 이상인 것들에 대해서 수행하기 때문에 동일한 Object를 detection한 bounding box가 합쳐지게 됨
+    - IoU의 값이 일정 threshold 이상인 것들에 대해서 수행하기 때문에 동일한 Object를 detection한 bounding box만 합쳐짐
     - IoU = $$\frac{Area_of_Overlap}{Area_of_Union}$$ = bounding box가 겹치는 비율
 
 ### 3.2.1 Run-time Analysis
+
 
 ## 3.3 Training
 ## 3.3.1 Supervised Pre-training
