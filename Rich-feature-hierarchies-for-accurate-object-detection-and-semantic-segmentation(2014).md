@@ -84,16 +84,25 @@
 
 
 ## 4.2 Ablation studies
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FCYGHSQ3V/table2.png?pub_secret=fe59e0af0e)
+
 ### 4.2.1 Performance layer-by-layer, without fine-tuning
+- 모델의 마지막 부분인 poo5, fc6, fc7 layer들을 사용한 분석을 진행
+- fc6, fc7 layer를 제거하고 pool5 layer만 사용해도 좋은 결과를 보임
+    - CNN이 중요한 역할을 하고있음을 알 수 있음
+
 ### 4.2.2 Performance layer-by-layer, with fine-tuning
+- fine-tunning을 하는 것이 훨씬 좋은 성능을 보임
+
 ### 4.2.3 Comparison to recent feature learning methods
+- 최근의 DPM 모델보다 훨씬 좋은 성능을 보여줌
 
 ## 4.3 Network architectures
-![table](https://files.slack.com/files-pri/T1J7SCHU7-FCZKQKMLP/table3.png?pub_secret=474d0d99f5)
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FCZKQKMLP/table3.png?pub_secret=474d0d99f5)
 - CNN의 Architecture가 R-CNN의 성능에 큰 영향
 
 ## 4.4 Detection error analysis
-
+![figure](https://files.slack.com/files-pri/T1J7SCHU7-FCYGQK76F/figure6.png?pub_secret=5f3d104058)
 
 ## 4.5 Bounding-box regression
 - bounding-box regression을 사용하여 localization error를 줄이는 것이 없는 것보다 더 좋은 성능을 보여줌
