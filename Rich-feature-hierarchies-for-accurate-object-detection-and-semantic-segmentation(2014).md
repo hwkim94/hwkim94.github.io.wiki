@@ -18,6 +18,11 @@
 -----
 
 # 3. Object detection with R-CNN
+- R-CNN은 3개의 모듈로 구성
+    - category-independent region proposals을 만들어내는 모듈
+    - 제안된 각 region에서 feature를 추출하는 CNN 모듈
+    - 추출된 feature를 기반으로 label을 classify하는 linear SVM
+
 ## 3.1 Module design
 ### 3.1.1 Region Proposals
 ### 3.1.2 Feature Extraction
