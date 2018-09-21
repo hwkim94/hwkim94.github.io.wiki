@@ -154,12 +154,22 @@
 
 # 6. Semantic segmentation
 ## 6.1 CNN features for segmentation
+- full model
+    - 기존의 detection과 같이 region의 크기를 무시하고 wrapped된 image에 대하여 CNN 적용
+
+- fg model
+    - foreground mask에 대해서만 CNN을 적용
+
+- full+fg model
+    - full model과 fg model을 concatenate
+
 ## 6.2 Results on VOC 2011
+![table](https://files.slack.com/files-pri/T1J7SCHU7-FCYLFSSE6/table5.png?pub_secret=209f5566fe)
 
 -----
 
 # 7. Conclusion
-
+- R-CNN은 CNN, bottom-up region proposal, fine tuning이 적용된 모델이다.
 -----
 
 # 8. Reference
