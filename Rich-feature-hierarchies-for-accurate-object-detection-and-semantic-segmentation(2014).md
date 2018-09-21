@@ -60,11 +60,20 @@
 
 ## 3.3 Training
 ## 3.3.1 Supervised Pre-training
+- ILSVRC2012 dataset으로 pre-training
+
 ## 3.3.2 Domain-Spcific fine-tuning
+- CNN에 warped proposal windows를 학습시키기 위한 작업
+
 ## 3.3.3 Object Category Classifiers
+- IoU값이 threshold 이상인 것들은 NMS 적용
+- 각 class에 하나의 linear SVM 학습
 
 ## 3.4 Results on PASCAL VOC 2010-12
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FCYBSKGMS/result1.png?pub_secret=49107d6911)
+
 ## 3.5 Results on ILSVRC2013 detection
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FCYNJT4KF/result2.png?pub_secret=7217690e08)
 
 -----
 
