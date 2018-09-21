@@ -27,15 +27,15 @@
 ## 3.1 Module design
 ### 3.1.1 Region Proposals
 ![SS](https://files.slack.com/files-pri/T1J7SCHU7-FCZT7GSRL/ss.png?pub_secret=e5c0684eb4)
-- Selective Search 사용
+- Selective Search 
     - image의 color와 texture뿐만 아니라, 계층적구조(겹쳐있는 상태 등)도 같이 활용
     - 크기에 상관없이 대상을 찾아내야 함
     - 빠른 속도
 
 - Selective Search의 과정
-    - 1. sub-segmentation 
-    - 2. integration(통합)   
-    - 3. 통합된 영역을 바탕으로 candidate region생성
+    - sub-segmentation 
+    - integration(통합)   
+    - 통합된 영역을 바탕으로 candidate region생성
 
 ### 3.1.2 Feature Extraction
 - 제안된 region을 227x227x3 size로 확대한 후 CNN을 적용
