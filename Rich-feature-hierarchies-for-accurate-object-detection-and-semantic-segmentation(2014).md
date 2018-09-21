@@ -26,7 +26,7 @@
 
 ## 3.1 Module design
 ### 3.1.1 Region Proposals
-![SS](https://files.slack.com/files-pri/T1J7SCHU7-FCZT7GSRL/ss.png?pub_secret=e5c0684eb4)
+![SS](https://files.slack.com/files-pri/T1J7SCHU7-FCXV8R66M/ss.png?pub_secret=891d47f810)
 - Selective Search 
     - image의 color와 texture뿐만 아니라, 계층적구조(겹쳐있는 상태 등)도 같이 활용
     - 크기에 상관없이 대상을 찾아내야 함
@@ -106,3 +106,4 @@
 # 8. Reference
 - [https://arxiv.org/abs/1311.2524](https://arxiv.org/abs/1311.2524)
 - [https://m.blog.naver.com/laonple/220918802749](https://m.blog.naver.com/laonple/220918802749)
+- [https://laonple.blog.me/220776743537](https://laonple.blog.me/220776743537)
