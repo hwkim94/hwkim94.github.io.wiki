@@ -314,6 +314,13 @@
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Pervasive-Attention:-2D-Convolutional-Neural-Networks-for-Sequence-to-Sequence-Prediction(2018)">review</a></td>
     <td><a href="https://arxiv.org/abs/1808.03867">paper</a></td>
   </tr>
+
+  <tr>
+    <td>44</td>
+    <td>R-CNN[1] Rich feature hierarchies for accurate object detection and semantic segmentation(2014)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Rich-feature-hierarchies-for-accurate-object-detection-and-semantic-segmentation(2014)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1311.2524">paper</a></td>
+  </tr>
 </table>
 
 <table>
