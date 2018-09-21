@@ -79,6 +79,9 @@
 
 # 4. Visualization, ablation, and modes of error
 ## 4.1 Visualizing learned features
+- Network가 image의 어느 부분을 학습했는지 알기위한 시도
+- 각각의 image마다 특정 layer의 결과로 나오는 proposal들에 NMS를 적용한 후, 모든 image의 proposal들을 정렬하여 높은 socre의 region만 확인하는 방법 사용
+
 
 ## 4.2 Ablation studies
 ### 4.2.1 Performance layer-by-layer, without fine-tuning
@@ -86,9 +89,33 @@
 ### 4.2.3 Comparison to recent feature learning methods
 
 ## 4.3 Network architectures
+![table](https://files.slack.com/files-pri/T1J7SCHU7-FCZKQKMLP/table3.png?pub_secret=474d0d99f5)
+- CNN의 Architecture가 R-CNN의 성능에 큰 영향
+
 ## 4.4 Detection error analysis
+
+
 ## 4.5 Bounding-box regression
+- bounding-box regression을 사용하여 localization error를 줄이는 것이 없는 것보다 더 좋은 성능을 보여줌
+- $$w_{*} = argmin_{w_{*}} \sum_{i}^{N} (t_i - w_{*}^T \phi_{5}(P^i))^{2} + \lambda \parallel w_{*}^T \parallel $$
+     - $$P$$ = $$(P_x, P_y, P_w, P_h)$$ = proposal boundong box
+     - $$G$$ = $$(G_x, G_y, G_w, G_h)$$ = ground-truth boundong box
+     - $$\phi_{5}(P)$$ = proposal P의 pool5 layer output 
+     - $$d_{*}(P)$$ = $$w_{*}^T \phi_{5}(P)$$
+     - $$t_x$$ = $$(G_x - P_x) / P_w$$ 
+     - $$t_y$$ = $$(G_y - P_y) / P_h$$
+     - $$t_w$$ = $$log(G_w / P_w)$$
+     - $$t_h$$ = $$log(G_h / P_h)$$
+     - $$*$$ = {$$x$$, $$y$$, $$h$$, $$w$$}
+
+- regression을 통하여 얻은 $$w_{*}$$을 사용하여 bounding box $$\hat{G}$$ = $$\hat{G_x}, \hat{G_y}, \hat{G_w}, \hat{G_h}$$를 G와 비슷하게 만드는 것이 목표
+    - $$\hat{G_x}$$ = $$P_w d_x (P) + P_x$$
+    - $$\hat{G_y}$$ = $$P_h d_y (P) + P_y$$
+    - $$\hat{G_w}$$ = $$P_w exp(d_w (P))$$
+    - $$\hat{G_h}$$ = $$P_h exp(d_h (P))$$
+
 ## 4.6 Qualitative results
+![result](https://files.slack.com/files-pri/T1J7SCHU7-FCYJG8750/result.png?pub_secret=70f88c23d0)
 
 -----
 
