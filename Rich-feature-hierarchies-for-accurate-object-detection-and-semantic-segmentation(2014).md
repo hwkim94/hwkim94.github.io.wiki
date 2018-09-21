@@ -1,4 +1,5 @@
 # 1. Abstract
+- R-CNN = Regions with CNN 
 - image detection 분야에 CNN을 적용
 - CNN을 통해 object의 위치를 찾아내고 분리하기 위하여 bottom-up region proposal 방식 사용
 - 데이터가 부족하면 pre-train한 후에 fine-tuning
@@ -130,11 +131,24 @@
 
 # 5. The ILSVRC2013 detection dataset
 ## 5.1 Dataset overview
+- ILSVRC2013 dataset 사용
+
 ## 5.2 Region proposals
+- 위의 PASCAL dataset과 같은 Selective Search 사용
+
 ## 5.3 Training data
+- dataset을 사용하여 ground-truth bounding box dataset을 생성 
+
 ## 5.4 Validation and evaluation
+- 다양한 조건들을 바꿔가며 실험
+
 ## 5.5 Ablation study
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FCY2UN9FT/table4.png?pub_secret=6f0aec3e5f)
+
 ## 5.6 Relationship to OverFeat
+- OverFeat는 R-CNN의 special case
+    - R-CNN의 selective search와 per-class bounding을 바꾸면 OverFeat와 비슷한 모델이 됨
+    - 학습속도는 OverFeat이 더 빠름
 
 -----
 
@@ -152,3 +166,4 @@
 - [https://arxiv.org/abs/1311.2524](https://arxiv.org/abs/1311.2524)
 - [https://m.blog.naver.com/laonple/220918802749](https://m.blog.naver.com/laonple/220918802749)
 - [https://laonple.blog.me/220776743537](https://laonple.blog.me/220776743537)
+- [http://blog.daum.net/sotongman/6](http://blog.daum.net/sotongman/6)
