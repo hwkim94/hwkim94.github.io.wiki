@@ -53,6 +53,7 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
     - 논문에서는 $$N$$=2, %%R%%=128이 가장 성능이 좋았다고 함
 
 ### 3.3.1 Multi-task loss
+![loss](https://files.slack.com/files-pri/T1J7SCHU7-FCYR09PR9/train_loss.png?pub_secret=1d9b6af6a2)
 - $$Loss(p, u, t^u, v)$$ = $$L_{class} (p,u) + \lambda L_{loc}(t^u, v)$$ 
     - $$L_{class} (p,u)$$ = $$-log p_u$$
     - $$L_{loc}(t^u, v)$$  = $$\sum_{i \in (x,y,w,h)} smooth_{L_1} (t_i^u -v_i)$$
@@ -63,6 +64,7 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
     - $$p$$ = ground truth bounding box
 
 ### 3.3.2 Mini-batch sampling
+![mini-batch](https://files.slack.com/files-pri/T1J7SCHU7-FCZ3TGPU5/minibatch.png?pub_secret=ce21242f84)
 - 학습을 시킬 때는 ground truth bounding box와 IoU가 0.5 이상인 RoI들만 사용
 - IoU가 0.1~0.5 사이인 RoI는 background image로 labeling하여 사용 
 
