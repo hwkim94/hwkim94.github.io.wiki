@@ -62,10 +62,28 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 
 # 5. Main results
 ## 5.1 Experimental setup
+- CNN Architecture로 3가지 모델 실험
+    - AlexNet
+    - VGG_CNN_M_1024
+    - VGG16
+
 ## 5.2 VOC 2010 and 2012 results
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-FCYTPTWE6/result1.png?pub_secret=cda8f84425)
+
 ## 5.3 VOC 2007 results
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-FCZ3D6KV3/result2.png?pub_secret=6db90189b3)
+
 ## 5.4 Training and testing time
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD08Q0C0N/table4.png?pub_secret=1af797d590)
+
+### 5.4.1 Truncated SVD
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD08Q0G9L/fig2.png?pub_secret=1bdc33340c)
+
 ## 5.5 Which layers to fine-tune?
+![table5](https://files.slack.com/files-pri/T1J7SCHU7-FCZV4L171/table5.png?pub_secret=2b8481acdf)
+- SPPnet에서는 conv layer는 고정시키고 fc layer에 대해서만 fine tuning 했지만 좋은 성능을 보여줌. 
+- R-CNN과 같이 깊은 CNN Architecture에서는 conv layer도 많이 tuning되므로 fc layer만 fine tuning하는 것은 성능에 좋지 않음
+- 하지만 모든 conv layer가 tuning이 필요한 것은 아님을 실험을 통해 알 수 있었음
 
 -----
 
@@ -80,6 +98,7 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 -----
 
 # 7. Conclusion
+Fast R-CNN은 기존의 R-CNN과 SPPnet보다 속도가 훨씬 빠르고, 성능도 좋다.
 
 -----
 
