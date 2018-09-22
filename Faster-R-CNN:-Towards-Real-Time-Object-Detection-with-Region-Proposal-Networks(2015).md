@@ -89,3 +89,4 @@
 - [https://laonple.blog.me/220782324594](https://laonple.blog.me/220782324594)
 - [http://mark12kim.blogspot.com/2017/10/faster-r-cnn.html](http://mark12kim.blogspot.com/2017/10/faster-r-cnn.html)
 - [https://medium.com/@lsrock125/faster-r-cnn-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-1a7fdc9c43ee](https://medium.com/@lsrock125/faster-r-cnn-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-1a7fdc9c43ee)
+- [https://www.youtube.com/watch?v=kcPAGIgBGRs](https://www.youtube.com/watch?v=kcPAGIgBGRs)
