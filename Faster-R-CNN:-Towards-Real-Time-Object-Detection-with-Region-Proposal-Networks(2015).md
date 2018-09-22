@@ -8,10 +8,11 @@
 -----
 
 # 2. Introduction
-- proposal들이 CNN feature를 공유하는 방식을 통해 속도가 빨라졌지만, Selective Search를 사용하는 Region proposal method는 greedy하게 진행되기 때문에 모델의 다른 부분에 비하면 속도가 많이 느리다는 단점이 있다. 
+- proposal들이 CNN feature를 공유하는 방식을 통해 속도가 빨라졌지만, Selective Search를 사용하는 Region proposal method는 greedy하게 진행되기 때문에 모델의 다른 부분에 비하면 속도가 많이 느리다는 단점이 존재
+    - 따라서, region proposal의 속도를 높이기 위하여 RPN이라는 CNN layer를 사용 
 
 - RPN
-    - CNN을 통해 regional proposal을 생성하는 layer
+    - CNN을 통해 region proposal을 생성하는 layer
     - 다양한 범위의 scale의 object detection을 위하여 anchor box multiple scale 방식을 사용
     - RPN과 Fast R-CNN을 모두 학습시키기 위하여 object detection과 region proposal을 번갈아가면서 학습하기 때문에 빠르게 학습
 
@@ -33,6 +34,14 @@
     - attetion을 사용하여 RPN이 Fast R-CNN이 어느 부분을 'look'해야할지 알려주는 구조
 
 ## 4.1 Region Proposal Networks
+![rpn](https://files.slack.com/files-pri/T1J7SCHU7-FCZ0LV7M0/rpn.png?pub_secret=75c72a8d99)
+- RPN
+    - fully convolutional network로 구성
+    - region proposal과 objectness score의 리스트를 반환
+    - region proposal을 생성하기 위하여, 
+
+
+
 ### 4.1.1 Anchors
 #### 4.1.1.1 Translation-Invariant Anchors
 #### 4.1.1.2 Multi-Scale Anchors as Regression References
