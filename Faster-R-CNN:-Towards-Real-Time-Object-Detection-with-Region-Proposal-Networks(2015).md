@@ -8,11 +8,11 @@
 -----
 
 # 2. Introduction
-- region-based CNN이 좋은 성능을 보이고 Fast R-CNN을 통해 속도도 빨라졌다.
 - proposal들이 CNN feature를 공유하는 방식을 통해 속도가 빨라졌지만, Selective Search를 사용하는 Region proposal method는 greedy하게 진행되기 때문에 모델의 다른 부분에 비하면 속도가 많이 느리다는 단점이 있다. 
     - regional proposal을 CNN을 통해 생성하는 방식으로 해결
 
 - RPN
+    - regional proposal을 해주는 FCN
 
 
 -----
