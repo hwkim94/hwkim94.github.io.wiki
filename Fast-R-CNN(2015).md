@@ -46,9 +46,29 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 - pre-trained된 CNN을 사용
 
 ## 3.3 Fine-tuning for detection
+- SPPnet에서 학습이 잘 안되는 가장 큰 이유는 각 mini-batch에서 RoI 들이 각각 다른 image에서 올 때 발생
+- 따라서, Fast R-CNN은 hierarchical sampling 방식 사용
+    - mini-batch의 서로 다른 image $$N$$개 중에서 RoI를 무작위로 sampling하는 것이 아니라, 각각의 image에서 $$R/N$$개를 sampling 하여 학습에 사용
+    - mini-batch끼리 학습을 공유할 수 있기 때문에 더 빠르게 학습 가능
+    - 논문에서는 $$N$$=2, %%R%%=128이 가장 성능이 좋았다고 함
+
 ### 3.3.1 Multi-task loss
+- $$Loss(p, u, t^u, v)$$ = $$L_{class} (p,u) + \lambda L_{loc}(t^u, v)$$ 
+    - $$L_{class} (p,u)$$ = $$-log p_u$$
+    - $$L_{loc}(t^u, v)$$  = $$\sum_{i \in (x,y,w,h)} smooth_{L_1} (t_i^u -v_i)$$
+    - $$smooth_{L_1} (x)$$ = $$\left\{\begin{matrix} 0.5x^2 & if \mid x \mid < 1 \\ \mid x \mid - 0.5 & otherwise \end{matrix}\right.$$
+    - $$p$$ = $$(p_0, p_1, \cdots , p_K)$$ = probability for each class $$K$$ including background
+    - $$p$$ = ground truth class
+    - $$t^u$$ = $$(t_x^u, t_y^u, t_w^u, t_h^u)$$ = predicted bounding box
+    - $$p$$ = ground truth bounding box
+
 ### 3.3.2 Mini-batch sampling
+- 학습을 시킬 때는 ground truth bounding box와 IoU가 0.5 이상인 RoI들만 사용
+- IoU가 0.1~0.5 사이인 RoI는 background image로 labeling하여 사용 
+
 ### 3.3.3 Back-propagation through RoI pooling layer
+
+
 ### 3.3.4 SGD hyper-parameters
 
 ## 3.4 Scale invariance
