@@ -33,16 +33,24 @@
 - Attention
     - attetion을 사용하여 RPN이 Fast R-CNN이 어느 부분을 'look'해야할지 알려주는 구조
 
+- sharing CNN layer
+    - RPN과 Fast R-CNN이 하단의 같은 CNN layer을 공유
+
 ## 4.1 Region Proposal Networks
 ![rpn](https://files.slack.com/files-pri/T1J7SCHU7-FCZ0LV7M0/rpn.png?pub_secret=75c72a8d99)
 - RPN
     - fully convolutional network로 구성
+    - Fast R-CNN과 공유하는 하단의 CNN layer의 output을 input으로 사용
     - region proposal과 objectness score의 리스트를 반환
-    - region proposal을 생성하기 위하여, 
-
-
+    
+- Region Proposal
+    - RPN의 input에 $$n \times n$$ filter를 sliding 시키며 feature map을 추출
+    - sliding window로 생긴 각각의 feature map을 intermediate layer를 통하여 fixed size의 feature로 mapping
+    - 해당 feature은 각각 bounding box regression layer와 box classification layer의 input으로 사용
 
 ### 4.1.1 Anchors
+![anchor](https://files.slack.com/files-pri/T1J7SCHU7-FCYT10ZMZ/anchor.png?pub_secret=3c427ec7cb)
+
 #### 4.1.1.1 Translation-Invariant Anchors
 #### 4.1.1.2 Multi-Scale Anchors as Regression References
 
@@ -77,3 +85,7 @@
 
 # 7. Reference
 - [https://arxiv.org/abs/1506.01497](https://arxiv.org/abs/1506.01497)
+- [https://curt-park.github.io/2017-03-17/faster-rcnn/](https://curt-park.github.io/2017-03-17/faster-rcnn/)
+- [https://laonple.blog.me/220782324594](https://laonple.blog.me/220782324594)
+- [http://mark12kim.blogspot.com/2017/10/faster-r-cnn.html](http://mark12kim.blogspot.com/2017/10/faster-r-cnn.html)
+- [https://medium.com/@lsrock125/faster-r-cnn-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-1a7fdc9c43ee](https://medium.com/@lsrock125/faster-r-cnn-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-1a7fdc9c43ee)
