@@ -1,4 +1,8 @@
 # 1. Abstract
+- Faster R-CNN은 Fast R-CNN에 Region Proposal Network(RPN)을 도입
+    - fully convolutional network로 이루어져있으며, object의 bound와 object score를 계산한다. 
+    - RPN의 output과 Fast R-CNN의 결과를 합치는 과정에서 attention mechanism을 사용
+    - RPN은 image의 어느 부분에 집중해야할지 알려주는 역할 
 
 -----
 
