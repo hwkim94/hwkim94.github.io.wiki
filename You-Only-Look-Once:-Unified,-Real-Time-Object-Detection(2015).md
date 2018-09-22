@@ -10,7 +10,7 @@
 -----
 
 # 2. Introduction
-![fig1](https://slack-files.com/T1J7SCHU7-FCZ7XD8NR-548090b04f)
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FCZ7XD8NR/fig1.png?pub_secret=548090b04f)
 - 사람은 image를 봤을 때, 빠르고 정확하게 어떤 Object들이 어디에 위치해 있고 어떤 상황인지 한 눈에 파악 가능
 
 - R-CNN
