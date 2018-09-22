@@ -1,16 +1,25 @@
 # 1. Abstract
 - Faster R-CNN은 Fast R-CNN에 Region Proposal Network(RPN)을 도입
-    - fully convolutional network로 이루어져있으며, object의 bound와 object score를 계산한다. 
+    - fully convolutional network(FCN)로 이루어져있으며, object의 bound와 object score를 계산한다. 
     - RPN의 output과 Fast R-CNN의 결과를 합치는 과정에서 attention mechanism을 사용
     - RPN은 image의 어느 부분에 집중해야할지 알려주는 역할 
+    - Region proposal의 속도를 향상
 
 -----
 
 # 2. Introduction
+- region-based CNN이 좋은 성능을 보이고 Fast R-CNN을 통해 속도도 빨라졌다.
+- proposal들이 CNN feature를 공유하는 방식을 통해 속도가 빨라졌지만, Selective Search를 사용하는 Region proposal method는 greedy하게 진행되기 때문에 모델의 다른 부분에 비하면 속도가 많이 느리다는 단점이 있다. 
+    - regional proposal을 CNN을 통해 생성하는 방식으로 해결
+
+- RPN
+
 
 -----
 
 # 3. Related Work
+- Object Proposals
+- Deep Networks for Object Detection
 
 -----
 
