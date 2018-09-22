@@ -98,13 +98,16 @@
     - 이 때, positive anchor와 negative anchor를 1:1 비율로 sampling
 
 ## 4.2 Sharing Features for RPN and Fast R-CNN
-
+- RPN으로 생성된 proposal에 Fast R-CNN을 적용
+- RPN과 Fast R-CNN이 같이 shared CNN layer를 학습할 방법이 필요
+    - Alternating Training 사용
+    - 그 외에도 Approximate joint training, Non-approximate joint training 등의 기법이 존재
 
 ### 4.2.1 4-Step Alternating Training
-1.
-2.
-3.
-4.
+1. RPN 학습
+2. RPN의 proposal을 사용하여 Fast R-CNN 학습
+3. shared CNN-layer를 고정시키고 RPN만 학습
+4. shared CNN-layer를 고정시키고 Fast R-CNN만 학습
 
 ## 4.3 Implementation Details
 ![table1](https://files.slack.com/files-pri/T1J7SCHU7-FCZ1N2JFL/table1.png?pub_secret=2539713642)
