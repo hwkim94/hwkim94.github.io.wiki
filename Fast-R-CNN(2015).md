@@ -82,6 +82,9 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 - momentum = 0.9
 
 ## 3.4 Scale invariance
+- scale invariant object detection하는 방식으로 2개의 방식을 실험
+    - brute force(single scale) : RoI pooling을 한 번만 해주는 것
+    - image pyramids(multi scale) : SPPnet과 같이 나눠진 영역을 다시 여러 영역으로 나누는 것
 
 -----
 
@@ -128,11 +131,27 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 
 # 6. Design evaluation
 ## 6.1 Does multi-task training help?
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FD0094JEB/table6.png?pub_secret=7bd243ac2b)
+- multi-task training한 것이 더 좋은 성능을 보여줌
+    - 각 task의 학습이 공유된 representation에 대해서 학습도 공유하는 효과
+
 ## 6.2 Scale invariance: to brute force or finesse?
+![scale](https://files.slack.com/files-pri/T1J7SCHU7-FCYR63SDR/scale.png?pub_secret=a034425a7e)
+- single scale을 하는 것보다 multi scale하는 것이 더 좋은 성능을 보여줬지만, 속도와 성능 trade-off에서 single scale이 더 좋다고 판단하여 모델에서는 single scale 사용
+
 ## 6.3 Do we need more training data?
+- dataset의 크기를 늘릴수록 성능이 좋아짐
+
 ## 6.4 Do SVMs outperform softmax?
+![table8](https://files.slack.com/files-pri/T1J7SCHU7-FD09B4AJ2/table8.png?pub_secret=3a2f2ec50d)
+- softmax가 SVM보다 다소 좋은 성능을 보임
+
 ## 6.5 Are more proposals always better?
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FCY6V6TAL/fig3.png?pub_secret=0c216a3647)
+- proposal이 많아질수록 성능이 떨어지는 경향을 모여줌
+
 ## 6.6 Preliminary MS COCO results
+- MS COCO dataset에 대해서도 Fast R-CNN 모델을 실험해봄
 
 -----
 
@@ -145,3 +164,4 @@ Fast R-CNN은 기존의 R-CNN과 SPPnet보다 속도가 훨씬 빠르고, 성능
 - [https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf)
 - [https://laonple.blog.me/220776743537](https://laonple.blog.me/220776743537)
 - [https://blog.lunit.io/2017/06/01/r-cnns-tutorial/](https://blog.lunit.io/2017/06/01/r-cnns-tutorial/)
+- [http://blog.daum.net/sotongman/8](http://blog.daum.net/sotongman/8)
