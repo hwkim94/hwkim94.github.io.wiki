@@ -94,19 +94,47 @@
 
 ### 4.1.3 Training RPNs
 - RPN 역시 end-to-end로 학습 가능
+- mini-batch는 한 image에서 256개의 anchor를 sampling하여 사용
+    - 이 때, positive anchor와 negative anchor를 1:1 비율로 sampling
 
 ## 4.2 Sharing Features for RPN and Fast R-CNN
-## 4.2.1 4-Step Alternating Training
+
+
+### 4.2.1 4-Step Alternating Training
+1.
+2.
+3.
+4.
 
 ## 4.3 Implementation Details
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FCZ1N2JFL/table1.png?pub_secret=2539713642)
+- rescale
+    - 크기가 아주 작은 image는 rescale해줌
+
+- anchor 
+    - 128, 256, 512 size와 1:1, 1:2, 2:1 ratio를 사용
+    - image를 벗어나는 anchor는 사용하지 않았기 때문에 실제로는 6000개의 anchor 정도만 사용
+    - objectness score를 기준으로 NMS를 수행하여 IoU가 0.7이상인 것들에 대해서만 수행
+    - 결과적으로 2000개 정도의 anchor만 남음 
 
 -----
 
 # 5. Experiments
 ## 5.1 Experiments on PASCAL VOC
+![table2-5](https://files.slack.com/files-pri/T1J7SCHU7-FCYU3JJD9/table2.png?pub_secret=17d0c7b517)
+
 ### 5.1.1 Ablation Experiments on RPN
+- 하단의 CNN layer를 공유하는 것이 더 좋은 성능
+- RPN을 사용하는것이 Selective Search 보다 더 좋은 성능
+- NMS을 수행하는 것과 하지 않는 것은 성능에 큰 영향을 미치지 않음
+- bounding box regression이 box classification보다 더 중요한 역할
+- 하단의 CNN layer에 VGG를 사용하는 것이 ZF보다 더 좋은 성능
+
 ### 5.1.2 Performance of VGG-16
+![table3-4-6-7](https://files.slack.com/files-pri/T1J7SCHU7-FCY9QE51N/table3.png?pub_secret=8c37e70758)
+
 ### 5.1.3 Sensitivities to Hyper-parameters
+![table8-9](https://files.slack.com/files-pri/T1J7SCHU7-FD035V0UX/table8.png?pub_secret=428f701db2)
 ### 5.1.4 Analysis of Recall-to-IoU
 ### 5.1.5 One-Stage Detection vs. Two-Stage Proposal + Detection
 
