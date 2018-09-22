@@ -31,7 +31,7 @@
     - object detection을 위한 Fast R-CNN
 
 - Attention
-    - attetion을 사용하여 RPN이 Fast R-CNN이 어느 부분을 'look'해야할지 알려주는 구조
+    - RPN의 결과와 attention을 하여 Fast R-CNN이 어느 부분을 'look'해야할지 알려주는 구조
 
 - sharing CNN layer
     - RPN과 Fast R-CNN이 하단의 같은 CNN layer을 공유
@@ -41,18 +41,45 @@
 - RPN
     - fully convolutional network로 구성
     - Fast R-CNN과 공유하는 하단의 CNN layer의 output을 input으로 사용
-    - region proposal과 objectness score의 리스트를 반환
+    - region proposal과 objectness score(그 안에 object가 있는지 없는지를 판단)의 리스트를 반환
     
 - Region Proposal
-    - RPN의 input에 $$n \times n$$ filter를 sliding 시키며 feature map을 추출
-    - sliding window로 생긴 각각의 feature map을 intermediate layer를 통하여 fixed size의 feature로 mapping
-    - 해당 feature은 각각 bounding box regression layer와 box classification layer의 input으로 사용
+    - RPN의 input에 $$n \times n$$ filter들을 sliding 시키며 각 feature map을 추출
+    - 해당 feature map은 각각 box classification layer와 bounding box regression layer의 input으로 사용
+    - box classification layer과 bounding box regression layer은 각각 $$1 \times 1$$ convolution을 통하여 각각 $$2k$$, $$4k$$개의 feature를 추출
+    - $$k$$ = anchor box의 개수
+    - box classification layer는 각 anchor box마다 object가 있는지 없는지를 판단하므로 2개의 value가 필요
+    - bounding box regression layer는 anchor box를 조절하기 위한 (x,y,w,h) 값이 필요하므로 4개의 value가 필요
+    - 결과적으로, RPN의 결과로 $$6k$$개의 feature가 생성됨
+    - 즉, image의 각 위치를 중심으로 가지는 $$k$$개의 bounding box를 만드는 것과 같음
+    - 따라서, RPN의 input size가 $$W \times H \times D$$라고 한다면, $$W \times H \times k$$개의 anchor box가 생성됨
 
 ### 4.1.1 Anchors
 ![anchor](https://files.slack.com/files-pri/T1J7SCHU7-FCYT10ZMZ/anchor.png?pub_secret=3c427ec7cb)
+- 기존에는 image의 크기를 조절하는 image pyramid 혹은 filter의 크기를 조절하는 filter pyramid를 사용
+- Faster R-CNN서는 각 window마다 미리 정해진 여러 개의 reference를 사용하는 방식을 채택 
+    - 미리 정해진 크기와 비율의 reference를 anchor box라고 함
 
-#### 4.1.1.1 Translation-Invariant Anchors
-#### 4.1.1.2 Multi-Scale Anchors as Regression References
+- 각 anchor box는 RPN의 $$n \times n$$ filter의 중심을 중심으로 가짐
+    - 논문에서는 3개의 scale과 3개의 ratio를 각각 가진 총 9개의 anchor box를 사용
+
+### 4.1.1.1 Translation-Invariant Anchors
+- Translation Invariant
+    - object의 크기가 변하면 proposal의 크기도 변해야 함
+    - anchor box는 MultiBox method와 다르게 translation invariant를 보장
+
+- anchor box는 필요한 parameter가 적기 때문에 학습시간을 줄여주는 역할도 함
+
+### 4.1.1.2 Multi-Scale Anchors as Regression References
+- 다양한 scale을 학습하는 것에는 3가지 방식 존재
+    - image pyramid : image의 크기를 다양하게 조절
+    - filter pyramid : 다양한 크기의 filter를 적용
+    - anchor pyramid : 정해진 anchor box의 크기와 모양으로 부터 얼마나 줄여야되는지 학습
+
+- anchor pyramid는 single-scale의 image와 같은 크기의 filter만 사용하지만, multi-scale 또한 잘 학습
+    - anchor box가 다양한 크기로 이미 reference되기 때문에 이미 multi-scale적인 design이라고 할 수 있음
+    - 즉, 다양한 크기의 image와 filter가 없어도 extra cost 없이 multi-scale을 학습 
+    - 따라서, 다른 multi-scale 학습 방식보다 더 적은 computation이 필요
 
 ### 4.1.2 Loss Function
 ### 4.1.3 Training RPNs
