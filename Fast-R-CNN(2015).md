@@ -21,6 +21,7 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 - convolution layer가 update되지 않기 때문에 성능의 한계가 존재한다.
 
 ## 2.2 Contributions
+![fast-rcnn](https://files.slack.com/files-pri/T1J7SCHU7-FCY6NKSE4/fast.png?pub_secret=7431e986cc)
 - 성능향상
 - single-stage pipeline with multi-task loss
 - updating convolution layer by fine tuning
