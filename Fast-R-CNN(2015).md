@@ -29,8 +29,21 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 -----
 
 # 3. Fast R-CNN architecture and training
+![fast r-cnn](https://files.slack.com/files-pri/T1J7SCHU7-FCYTFSQ1G/frcnn.png?pub_secret=d6d3abd08b)
+1. 전체 image에 CNN과 Pooling을 적용해 feature를 추출
+2. conv feature 위에 projection된 각각의 proposal에 RoI(region of interest) pooling을 적용해 고정된 feature를 추출
+3. fully connected layer 통과
+4. softmax를 통한 label 예측과 bounding box regression을 동시에 진행
+
 ## 3.1 The RoI pooling layer
+![roi](https://files.slack.com/files-pri/T1J7SCHU7-FCZV0K5GF/roi.png?pub_secret=8dcb1592cf)
+- proposal들을 처리하기 위해서는 일정한 크기로 만들어줘야하는데, R-CNN의 wraping은 정보의 손실이 발생하는 문제가 존재
+- BoW(Bag of Words)를 적용하게 된다면 다양한 크기로부터 일정한 크기의 feature를 뽑아낼 수 있지만, 위치정보를 모두 잃는다는 단점 존재
+- 따라서, proposal 영역을 여러 구간으로 나눈 후에 각 구간마다 BoW를 적용시켜준다면 지역정보를 유지하는 것이 가능함
+    - SPPnet의 Spacial Pyramid Pooling의 special case로, SPPnet에서는 각 구간을 다시 여러 구간으로 나누는 방식으로 여러 개의 pooling을 적용한 후 concatenate하여 사용 
+
 ## 3.2 Initializing from pre-trained networks
+- pre-trained된 CNN을 사용
 
 ## 3.3 Fine-tuning for detection
 ### 3.3.1 Multi-task loss
@@ -73,3 +86,4 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 # 8. Reference
 - [https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf)
 - [https://laonple.blog.me/220776743537](https://laonple.blog.me/220776743537)
+- [https://blog.lunit.io/2017/06/01/r-cnns-tutorial/](https://blog.lunit.io/2017/06/01/r-cnns-tutorial/)
