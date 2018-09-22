@@ -56,7 +56,16 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 -----
 
 # 4. Fast R-CNN detection
+- RoI pooling을 해준 이후, 각각의 proposal $$r$$마다 확률 $$P(class=k \mid r)$$ = $$p_k$$을 계산
+- 계산된 $$p_k$$를 기반으로 NMS를 수행
+
 ## 4.1 Truncated SVD for faster detection
+- truncated SVD를 통한 행렬연산을 수행하여 fc layer의 연산속도를 높임
+
+- $$W \approx U \sum_t V^T \in R^{u \times v}$$ 로 factorizing
+    - $$u \times v$$개의 parameter를  $$t \times (u+v)$$개로 줄일 수 있음
+    - fully connected layer $$W$$를 fully connected layer $$U$$, $$\sum_t V^T$$로 분해하여 사용
+    - fc layer $$\sum_t V^T$$를 적용한 후, fc layer $$U$$를 적용하는 방식
 
 -----
 
