@@ -82,7 +82,18 @@
     - 따라서, 다른 multi-scale 학습 방식보다 더 적은 computation이 필요
 
 ### 4.1.2 Loss Function
+- ground truth bounding box와의 IoU가 0.7 이상인 box는 positive anchor로 labeling하고, 0.3 이하인 box는 negative anchor로 labeling하여 해당 anchor box들만 학습에 사용 
+
+- Multi-task Loss
+    - $$L(p_i, t_i)$$ = $$\frac{\sum L_{class} (p_i, \hat{p_i})}{N_{class}} + \lambda \frac{\sum L_{reg} (t_i, \hat{t_i})}{N_{reg}}$$
+    - $$L_{class}$$와 $$L_{reg}$$는 Fast R-CNN과 동일
+    - $$N_{classs}$$ = mini-batch size
+    - $$N_{reg}$$ = number of anchor location
+
+- 기존의 모델은 서로 다른 RoI pooling의 결과에 같은 regression weight를 가졌지만, Faster R-CNN은 각각의 anchor box마다 다른 weight를 가지므로 다양한 크기의 box를 예측할 수 있음
+
 ### 4.1.3 Training RPNs
+- RPN 역시 end-to-end로 학습 가능
 
 ## 4.2 Sharing Features for RPN and Fast R-CNN
 ## 4.2.1 4-Step Alternating Training
