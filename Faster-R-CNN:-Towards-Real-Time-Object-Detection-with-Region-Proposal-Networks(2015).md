@@ -138,19 +138,23 @@
 
 ### 5.1.4 Analysis of Recall-to-IoU
 ![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FCZ6XGDEZ/fig4.png?pub_secret=60a0c26fbe)
+- RPN은 적은 수의 proposal만 사용하더라도 좋은 성능을 보여줌
 
 ### 5.1.5 One-Stage Detection vs. Two-Stage Proposal + Detection
 ![table10](https://files.slack.com/files-pri/T1J7SCHU7-FD0C7T31C/table10.png?pub_secret=02442c9fe2)
 
 ## 5.2 Experiments on MS COCO
 ![table11](https://files.slack.com/files-pri/T1J7SCHU7-FCYDX6E3B/table11.png?pub_secret=147a99e6df)
+
 ### 5.2.1 Faster R-CNN in ILSVRC & COCO 2015 competitions
+- VGG-16을 ResNet-101로 바꾸었을 때 더 좋은 성능을 보여줌
+- 즉, layer가 깊어질수록 더 좋은 feature를 추출하므로 더 좋은 성능을 보여줌
 
 ## 5.3 From MS COCO to PASCAL VOC
 ![table12](https://files.slack.com/files-pri/T1J7SCHU7-FCZ6XJ7UM/table12.png?pub_secret=6107881ba6)
 
 ## 5.4 Sample
-![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FCYRKQCQL/fig5.png?pub_secret=2484eb2a38)
+![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FD0C97C1L/fig5.png?pub_secret=49e20be8ca)
 
 -----
 
