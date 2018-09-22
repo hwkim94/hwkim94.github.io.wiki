@@ -70,9 +70,16 @@ R-CNN을 개선한 논문으로 속도와 정확도 모두를 높이려는 시�
 - IoU가 0.1~0.5 사이인 RoI는 background image로 labeling하여 사용 
 
 ### 3.3.3 Back-propagation through RoI pooling layer
+- $$\frac{\partial L}{\partial x_i}$$ = $$\sum_r \sum_j [i=i \ast (r,j)] \frac{\partial L}{\partial y_{rj}}$$
+    - $$y_{rj}$$ = $$x_{i \ast (r,j)}$$ = layer’s $$j$$-th output from the $$r$$-th
+    - $$x_i$$ = $$i$$-th activation input into RoI pooling layer
+    - $$i \ast (r,j)$$ = $$argmax_{{i'}} x_{{i'}}$$
 
+- 즉, RoI $$r$$의 pooling layer output $$y_{rj}$$에 대하여 $$i$$가 max pooling에 의해 argmax selected 될 때 $$\frac{\partial L}{\partial y_{rj}}$$가 back-propagated됨
 
 ### 3.3.4 SGD hyper-parameters
+- decaying learning rate
+- momentum = 0.9
 
 ## 3.4 Scale invariance
 
