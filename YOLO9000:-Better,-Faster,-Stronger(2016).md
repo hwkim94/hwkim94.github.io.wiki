@@ -104,6 +104,9 @@
 
 # 4. Faster
 ## 4.1 Darknet-19
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FCZCS8CFP/table6.png?pub_secret=f30b204905)
+
+
 ## 4.2 Training for classification
 ## 4.3 Training for detection
 
