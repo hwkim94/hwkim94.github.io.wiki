@@ -37,16 +37,19 @@
 ## 3.2 High Resolution Classifier
 - YOLO의 경우 ImageNet의 224x224 image를 학습한 후, detection은 448x448 image에 대하여 수행
     - 갑자기 다른 해상도에 대해서 다시 학습하는 문제가 생김
-
-- 따라서, YOLOv2에서는 pre-trained CNN을 먼저 448x448 image에 대해서 다시 classification을 하도록 fine-tuning을 시키고 난 후에 detection을 학습
+<p></p>
+- YOLOv2에서는 pre-trained CNN을 먼저 448x448 image에 대해서 다시 classification을 하도록 fine-tuning을 시키고 난 후에 detection을 학습
     - CNN이 더 높은 해상도에 적응할 시간을 주는 것
 
 ## 3.3 Convolutional With Anchor Boxes
 - YOLO는 fully connected layer를 통해 직접 bounding box를 찾아내는 구조이며, class는 각 grid cell마다 예측
     - 만들어내는 bounding box의 수가 적고, 비슷한 장소에서 예측할 수 있는 class의 수에 제한이 생김
-
-- 따라서, YOLOv2에서는 Faster R-CNN처럼 Anchor box를 미리 생성하고 offset 정보만 예측
-- 또한, fully connected layer 대신 1x1 convolution을 통해서 
+<p></p>
+- YOLOv2에서는 Faster R-CNN처럼 anchor box를 미리 생성하고 offset 정보만 예측
+- 또한, fully connected layer 대신 1x1 convolution을 통해서 각 anchor box마다 class를 예측하는 방식을 사용
+- 따라서, 각 anchor box마다 offset 정보, objectness, class 정보를 예측
+- 뿐만 아니라, 448x448 image를 416x416 image로 축소시켜 pooling layer를 모두 지난 후에 13x13 image가 되도록함
+    - 크기가 큰 object의 경우에 중심이 가운데에 위치하는 경우가 많으므로, 홀수가 되도록 조정
 
 ## 3.4 Dimension Clusters
 ## 3.5 Direct location prediction
