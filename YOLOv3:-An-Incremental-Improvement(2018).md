@@ -28,7 +28,15 @@
     - threshold를 설정하여 multi-label classification 수행
 
 ## 3.3 Predictions Across Scales
-- 3개의 anchor box 사용
+- k-means clustering으로 생성한 9개의 anchor box 사용
+    -매 학습마다 9개의 anchor box 중에서 임의로 3개의 anchor box 사용하여 학습
+
+- multi-scale
+    - 이전 2번째 layer와 제일 앞단의 layer를 upsampling하여 concatenate
+    - 새로 만들어진 feature map을 가공하기 위해 CNN layer를 더 붙임
+    - 원래의 feature map과 앞단의 feature map을 사용하여 최종적인 anchor box의 정보를 예측
+    - 따라서, 더 높은 해상도의 정보를 가져올 수 있으므로 작은 object를 잘 예측할 수 있게 됨
+    - 또한, 3개의 scale에 대해서 학습한 효과를 가짐
 
 ## 3.4 Feature Extractor
 ![table1-2](https://files.slack.com/files-pri/T1J7SCHU7-FD0AMULLF/table1.png?pub_secret=a091c556ab)
@@ -46,9 +54,8 @@
 ![fig](https://files.slack.com/files-pri/T1J7SCHU7-FCYHDSK2L/fig1.png?pub_secret=bcd3137996)
 - metric에 따라 다른 성능을 보여줌
     - COCO의 새로운 metric에 대해서는 성능이 안좋지만, 기존의 metric에서는 성능이 아주 좋음
-
-- 예전의 YOLO는 작은 object를 못찾았지만, YOLOv3는 큰 object를 잘 못찾게 됨
     - metric의 IoU threshold가 높아질록 성능이 안좋아짐
+    - 즉, YOLO와 YOLOv3는 작은 object를 못찾았지만, YOLOv3는 큰 object를 잘 못찾게 됨
 
 - 다른 model보다 훨씬 빠른 속도를 보여줌
 
