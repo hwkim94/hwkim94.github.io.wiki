@@ -83,7 +83,11 @@
     - 따라서, 각 grid cell마다 5개의 bounding box를 예측하고, 각 bounding box마다 5개의 value를 예측함
 
 ## 3.6 Fine-Grained Features
+
+
 ## 3.7 Multi-Scale Training
+
+
 ## 3.8 Further Experiments
 
 -----
