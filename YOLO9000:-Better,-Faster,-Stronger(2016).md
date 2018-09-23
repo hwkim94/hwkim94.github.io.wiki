@@ -83,12 +83,21 @@
     - 따라서, 각 grid cell마다 5개의 bounding box를 예측하고, 각 bounding box마다 5개의 value를 예측함
 
 ## 3.6 Fine-Grained Features
-
+- YOLOv2에서는 작은 object를 찾아내기 위하여 위하여 13x13x1024 size feature map과 바로 이전의 26x26x512 size feature map을 concatenate해줌
+    - 26x26x512 size feature map을 위치를 고려(인접한 채널을 하나의 채널로 통합)하여 13x13x2048 size feature map으로 전환한 후 concatenate
+    - 높은 해상도를 가진 26x26x512 size feature map은 작은 물체를 찾는 것에 도움이 됨
+    - 높은 해상도와 낮은 해상도를 모두 이용하기 때문에 다양한 크기의 object를 모두 찾을 수 있음
 
 ## 3.7 Multi-Scale Training
-
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD0HZK0TY/fig3.png?pub_secret=56cb9977c3)
+- YOLOv2는 convolution과 pooling으로만 구성되었기 때문에 input size의 영향을 받지않기 때문에 학습시에 다양한 resolution의 image를 input으로 제공
+    - 이 방식으로 모델이 다양한 해상도에 대해서 모두 예측할 수 있도록 학습시킴
+    - 매 10 batch마다 {320, 352, ..., 608} size 중에서 임의로 골라서 해당 size로 image를 resize
+    - 낮은 해상도의 image에 대해서는 성능은 안좋지만 엄청 빠른 속도를 보여주며, 높은 해상도의 image에 대해서는 비교적 느리지만 좋은 성능을 보여줌  
+    - 다양한 mode로 이용가능
 
 ## 3.8 Further Experiments
+![table4-5](https://files.slack.com/files-pri/T1J7SCHU7-FCZ4GLVT5/table4.png?pub_secret=c40a691596)
 
 -----
 
