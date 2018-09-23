@@ -49,9 +49,9 @@
     - fully connected layer 대신 1x1 convolution을 통해서 각 anchor box마다 class를 예측하는 방식을 사용
     - 각 anchor box마다 offset 정보, objectness, class 정보를 예측
 
-- pooling layer를 한 개 줄여서 해상도를 높임
-- 448x448 image를 416x416 image로 축소시켜 pooling layer를 모두 지난 후에 13x13 image가 되도록함
-    - 크기가 큰 object의 경우에 중심이 가운데에 위치하는 경우가 많으므로, 홀수가 되도록 조정
+- 추가적으로, YOLOv2에서는 pooling layer를 한 개 줄이고, 448x448 image를 416x416 image로 축소시켜 network를 모두 지난 후에 13x13 image가 되도록함
+    - pooling layer를 줄이는 방식으로 해상도를 높임
+    - 크기가 큰 object의 경우에 중심이 가운데에 위치하는 경우가 많으므로, size가 홀수가 되도록 조정하여 중심이 grid cell에 위치하게 함
 
 ## 3.4 Dimension Clusters
 ![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FCZ15TJ4C/fig2.png?pub_secret=b0ef32f310)
