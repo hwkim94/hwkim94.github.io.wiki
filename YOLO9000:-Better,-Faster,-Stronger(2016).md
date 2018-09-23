@@ -58,12 +58,29 @@
 - YOLOv2에서는 anchor box를 hand-picking하지 않고, k-means clustering을 통해 anchor box를 결정
     - distant function = $$d(box, centroid)$$ = $$1-IoU(box, centroid)$$ 
     - IoU를 distance 기준으로 잡게 되면 비슷한 모양과 크기를 가진 bounding box가 같은 cluster에 속하게 됨
-    - cluster가 어떻게 생성되었는지를 보고, 그 클러스터를 기반으로 anchor box를 선택
+    - cluster가 어떻게 생성되었는지를 보고, 각 클러스터를 기반으로 anchor box를 선택
 
 - Faster R-CNN의 anchor box보다 적은 5개의 anchor box를 사용했음에도 불구하고, Avg IoU 값은 증가
 
 ## 3.5 Direct location prediction
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FCZCDQQSZ/fig3.png?pub_secret=80307f0724)
+- 기존의 region proposal network에서는 anchor box를 사용할 경우에, anchor box의 (x,y) 좌표 때문에 안정성이 떨어짐
+    - $$x_{new}$$ = $$\hat{x} * f_w(w) - x_{old}$$ 
+    - $$y_{new}$$ = $$\hat{y} * f_h(h) - y_{old}$$ 
+    - $$f_w$$, $$f_h$$의 범위가 정해져있지 않기 때문에 (x,y)좌표가 image의 어디로든 갈 수 있어서 parameter의 변화가 많은 학습초기의 안정성이 많이 떨어짐
+    - region proposal은 제안된 위치에서 object를 찾으라는 것이기 때문에, 원래 위치에서 멀어지면 안되는데 위의 방법론은 원래 위치에서 멀어질 가능성이 높음
 
+- YOLOv2에서는 YOLO에서 처럼 해당 grid cell내에서 anchor box의 위치를 찾는 방법을 사용
+    - $$b_x$$ = $$\sigma(t_x) + c_x$$
+    - $$b_y$$ = $$\sigma(t_y) + c_y$$
+    - $$b_w$$ = $$p_w e^{t_{w}}$$
+    - $$b_h$$ = $$p_h e^{t_{h}}$$
+    - $$P(Object) \times IoU(b, Object)$$ = $$\sigma(t_o)$$
+    - $$b$$=$$(b_x,b_y,b_w,b_h)$$ = ground truth box
+    - $$p_w, p_h$$ = prior width and prior height
+    - $$t_x, t_y, t_w, t_h, t_o$$ = predicted value
+    - 즉, $$\sigma$$(sigmoid)를 사용하여 이동 범위를 0~1 사이로 제한하여 중심이 항상 추천된 grid cell 내부에 위치하도록 함
+    - 따라서, 각 grid cell마다 5개의 bounding box를 예측하고, 각 bounding box마다 5개의 value를 예측함
 
 ## 3.6 Fine-Grained Features
 ## 3.7 Multi-Scale Training
@@ -95,5 +112,5 @@
 - [http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958](http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958) 
 - [https://m.blog.naver.com/sogangori/221011203855](https://m.blog.naver.com/sogangori/221011203855)
 - [http://openresearch.ai/t/yolo9000-better-faster-stronger/21](http://openresearch.ai/t/yolo9000-better-faster-stronger/21)
-- [https://1-tube.ru/watch/6fdclSGgeio](https://1-tube.ru/watch/6fdclSGgeio)
+- [https://www.youtube.com/watch?v=6fdclSGgeio](https://www.youtube.com/watch?v=6fdclSGgeio)
 - [http://dhhwang89.tistory.com/136](http://dhhwang89.tistory.com/136)
