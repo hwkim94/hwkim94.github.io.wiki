@@ -72,12 +72,19 @@
 
 ### 3.2.2 implementation detail
 - x,y,w,h 값 모두 0~1 사이의 값이 되도록 조정
-- 대부분의 grid cell은 object를 포함하지 않고 있기 때문에 confidence score가 0에 가까워지게 되는데, 이 부분에서 object를 포함한 box의 gradient 값이 튀어서 학습이 불안정해지는 문제가 발생
+- 대부분의 grid cell은 object를 포함하지 않고 있기 때문에 confidence score가 0에 가까워지게 되는데, 만약 object를 포함하지 않았다고 예측한 box가 object를 포함한다면 box의 gradient 값이 튀어서 학습이 불안정해지는 문제가 발생
     - parameter $$\labmda_{coord}$$, $$\lambda_{no\; obj}를 도입하여$$bounding box coordinate prediction에 대한 error는 키워주고, bounding box confidence prediction에 대한 error는 줄여주는 방식으로 해결
 - box의 크기에 따라서 변화하는 정도를 다르게 취급해야하기 때문에 길이의 sqrt 값을 사용
+    - 큰 box의 변호와 작은 box의 변화가 IoU에 미치는 영향이 다르기 때문
 
 ### 3.3.3 loss detail
 - multi-part loss
+    - object를 포함한 bounding box의 위치에 대한 error
+    - object를 포함한 bounding box의 크기에 대한 error
+    - object를 포함한 bounding box의 confidence score에 대한 error
+    - object를 포함하지 않은 bounding box의 confidence score에 대한 error
+    - object를 포함한 grid cell의 conditional class probability에 대한 error
+
 - $$\begin{align*}
 loss= & \lambda_{coord} \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} [(x_i - \hat{x_i})^2 + (y_i - \hat{y_i})^2] \\ 
 &+ \lambda_{coord} \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} [(\sqrt{w_i} - \sqrt{\hat{x_i}})^2 + (\sqrt{h_i} - \sqrt{\hat{h_i}})^2] \\  
@@ -85,37 +92,58 @@ loss= & \lambda_{coord} \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} [(x_i - \
 &+ \lambda_{no\; obj}\sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{no\; obj} (C_{i} - \hat{C_{i}})^2\\ 
 &+ \sum_{i}^{S^2} \theta_{i}^{obj} \sum_{c \in class} (p_i(c) - \hat{p_i(c)})^2
 \end{align*}$$
-    - $$ \theta_{i}^{obj} $$ = 
+    - $$ \theta_{i,j}^{obj} $$ = $$i$$ grid cell의 $$j$$번째 box에 object가 존재하면 1, 아니면 0
+    - $$ \theta_{i,j}^{no\; obj} $$ = $$i$$ grid cell의 $$j$$번째 box에 object가 존재하면 0, 아니면 1
+    - $$ \theta_{i}^{no\; obj} $$ = $$i$$ grid cell에 ground truth box의 중심점이  존재하면 1, 아니면 0
+    - $$C_{i}$$ = confidence score = object가 존재하면 1, 아니면 0
+    - $$C_{i}$$ = predicted confidence score
 
 ## 3.3 Inference
+- YOLO는 단 하나의 network만 사용하므로 속도가 아주 빠름
+- object당 하나의 bounding box를 가지기 위하여 NMS 적용
+
 ## 3.4 Limitations of YOLO
+- 각각의 grid cell이 하나의 class만을 예측하므로, 작은 object 모여있으면 성능이 떨어진다.
+- 일반적이지 않은(데이터에 없는) ratio를 가지고 있는 object는 잘 예측하지 못한다.
+- localization error가 크다.
 
 -----
 
 # 4. Comparison to Other Detection Systems
-## 4.1 Deformable parts models
-## 4.2 R-CNN
-## 4.3 Other Fast Detectors
-## 4.4 Deep MultiBox
-## 4.5 OverFeat
-## 4.6 MultiGrasp
+- Deformable parts models(DPM)
+- R-CNN
+- Other Fast Detectors
+- Deep MultiBox
+- OverFeat
+- MultiGrasp
 
 -----
 
 # 5. Experiments
 ## 5.1 Comparison to Other Real-Time Systems
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FCYDNNZU0/table1.png?pub_secret=433f2d6f75)
+
 ## 5.2 VOC 2007 Error Analysis
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FCYHU0L9F/fig4.png?pub_secret=d0eb68ce70)
+
 ## 5.3 Combining Fast R-CNN and YOLO
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FCZ2ML8JX/table2.png?pub_secret=1b481ae84c)
+
 ## 5.4 VOC 2012 Results
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FCZAV92TX/table3.png?pub_secret=028581d667)
+
 ## 5.5 Generalizability: Person Detection in Artwork
+![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FCYDP203S/fig5.png?pub_secret=ea352ca045)
 
 -----
 
 # 6. Real-Time Detection In The Wild
+- YOLO는 매우 빨라서 실시간처리에 적합하다.
 
 -----
 
 # 7. Conclusion
+- YOLO는 box coordinate와 class를 동시에 예측하는 unified model이다.
 
 -----
 
