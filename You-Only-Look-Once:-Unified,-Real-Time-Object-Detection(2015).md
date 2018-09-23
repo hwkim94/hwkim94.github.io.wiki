@@ -53,8 +53,10 @@
     - class-specific confidence score = $$P(class_i \mid Object) \times P(Object) \times IoU$$ = $$P(class_i) \times IoU$$
     - 즉, 각 box마다 '각 class에 대한 확률'과 '얼마나 box가 잘 만들었는지'를 나타냄
 
-
 ## 3.1 Network Design
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FCYHAM22V/fig3.png?pub_secret=7dd2b2d0ae)
+
+
 ## 3.2 Training
 ## 3.3 Inference
 ## 3.4 Limitations of YOLO
