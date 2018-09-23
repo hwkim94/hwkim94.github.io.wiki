@@ -41,23 +41,52 @@
 - 즉, 물체를 각각 찾는 것이 아니라, 전체 image를 고려하여 찾는 것
 
 1. 먼저 image를 $$S \times S$$개의 grid cell로 나눔
+
 2. 각각의 grid cell은 $$B$$개의 bounding box들을 만들고, 각각의 box에 대하여 confidence score를 계산
     - confidence score = $$P(Object) \times IoU$$
     - confidence score는 'box 안에 object가 얼마나 있는가?'와 'object인지 아닌지를 얼마나 잘 예측했는가?'를 반영
     - 따라서, 각 bounding box는 (x,y,w,h)와 confidence score라는 5개의 value로 구성
     - (x,y) = bounding box의 중심좌표
+
 3. 각각의 grid cell은 $$C$$개의 object class에 대하여 조건부 확률을 예측
     - 조건부 확률 = $$P(class_i \mid Object)$$
     - box의 개수에 상관없이 하나의 grid cell에서는 하나의 확률set $$(P(class_1 \mid Object), \cdots , P(class_C \mid Object))$$만 예측
+
 4. 실제 bounding box를 예측할 때는 confidence score와 conditional class probability를 곱해서class-specific confidence score를 계산
     - class-specific confidence score = $$P(class_i \mid Object) \times P(Object) \times IoU$$ = $$P(class_i) \times IoU$$
     - 즉, 각 box마다 '각 class에 대한 확률'과 '얼마나 box가 잘 만들었는지'를 나타냄
 
+5. 따라서, output은 $$S \times S \times (B \times 5 + c)$$개의 tensor가 됨
+
 ## 3.1 Network Design
 ![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FCYHAM22V/fig3.png?pub_secret=7dd2b2d0ae)
-
-
+- CNN으로 구성
+    - 24개의 conv layer와 2개의 fc layer
+    - inception module에 영감을 받아 $$1 \times 1$$ convolution 사용
+ 
 ## 3.2 Training
+### 3.2.1 model detail
+- ImageNet1000 dataset으로 pretraining
+- pre-trained된 CNN에 4개의 conv layer와 2개의 fc layer를 더 붙여서 fine-tuning
+- leaky relu 사용
+
+### 3.2.2 implementation detail
+- x,y,w,h 값 모두 0~1 사이의 값이 되도록 조정
+- 대부분의 grid cell은 object를 포함하지 않고 있기 때문에 confidence score가 0에 가까워지게 되는데, 이 부분에서 object를 포함한 box의 gradient 값이 튀어서 학습이 불안정해지는 문제가 발생
+    - parameter $$\labmda_{coord}$$, $$\lambda_{no\; obj}를 도입하여$$bounding box coordinate prediction에 대한 error는 키워주고, bounding box confidence prediction에 대한 error는 줄여주는 방식으로 해결
+- box의 크기에 따라서 변화하는 정도를 다르게 취급해야하기 때문에 길이의 sqrt 값을 사용
+
+### 3.3.3 loss detail
+- multi-part loss
+- $$\begin{align*}
+loss= & \lambda_{coord} \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} [(x_i - \hat{x_i})^2 + (y_i - \hat{y_i})^2] \\ 
+&+ \lambda_{coord} \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} [(\sqrt{w_i} - \sqrt{\hat{x_i}})^2 + (\sqrt{h_i} - \sqrt{\hat{h_i}})^2] \\  
+&+ \sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{obj} (C_{i} - \hat{C_{i}})^2 \\ 
+&+ \lambda_{no\; obj}\sum_{i}^{S^2} \sum_{j}^{B} \theta_{i,j}^{no\; obj} (C_{i} - \hat{C_{i}})^2\\ 
+&+ \sum_{i}^{S^2} \theta_{i}^{obj} \sum_{c \in class} (p_i(c) - \hat{p_i(c)})^2
+\end{align*}$$
+    - $$ \theta_{i}^{obj} $$ = 
+
 ## 3.3 Inference
 ## 3.4 Limitations of YOLO
 
