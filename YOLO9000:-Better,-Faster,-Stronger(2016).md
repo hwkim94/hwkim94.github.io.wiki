@@ -2,27 +2,30 @@
 - YOLOv2
     - YOLO 모델을 개선
     - 빠르고, 정확성이 높음
-    - joint training을 통해 labelled detection data에 없던 object를 detect
- 
+
+- YOLO9000
+    - joint training등의 기법을 통해 labelled detection data에 없던 object를 detect하고 더 많은 label을 예측 가능
+    - 9000개의 class를 학습
+
 -----
 
 # 2. Introduction
-- classification data를 사용하여 detection system을 확장하는 방법을 제안
+- detection dataset의 한계
+    - detection label을 만드는 것은 classification label보다 어려워서 detection data의 class수가 아주 적다는 문제가 존재
+
+- classification data를 사용하여 현재의 detection system을 확장하는 방법을 제안
     - object를 계층적으로 분석하여 서로 다른 dataset을 통합하게 해줌
 
 - joint training algorithm
     - object detector를 detection data와 classification data로 학습하게 만들어줌
     - detection data로 위치를 학습하고, classification data로 vocabulary 학습
 
-- YOLO9000
-    - 9000개의 class를 학습 가능
-
 -----
 
 # 3. Better
 - YOLO의 단점
     - localization error가 큼
-    - recall(얼마나 정확하게 맞는 label을 찾는지)가 작음
+    - recall(얼마나 정확하게 맞는 label을 찾는지)가 작음 
 
 - 모델의 성능을 높이기 위해서는 모델의 크기를 키우면 되지만, 이렇게 할 경우 속도가 느려지므로 YOLO는 network를 간단하게 만들어 representation을 잘 학습하게 하는 것을 목표로 함
 
@@ -35,11 +38,16 @@
 - YOLO의 경우 ImageNet의 224x224 image를 학습한 후, detection은 448x448 image에 대하여 수행
     - 갑자기 다른 해상도에 대해서 다시 학습하는 문제가 생김
 
-- 따라서, YOLOv2에서는 pre-trained CNN을 먼저 448x448 image에 대해서 classification을 하도록 fine-tuning을 시키고 난 후에 detection을 학습
+- 따라서, YOLOv2에서는 pre-trained CNN을 먼저 448x448 image에 대해서 다시 classification을 하도록 fine-tuning을 시키고 난 후에 detection을 학습
     - CNN이 더 높은 해상도에 적응할 시간을 주는 것
 
-
 ## 3.3 Convolutional With Anchor Boxes
+- YOLO는 fully connected layer를 통해 직접 bounding box를 찾아내는 구조이며, class는 각 grid cell마다 예측
+    - 만들어내는 bounding box의 수가 적고, 비슷한 장소에서 예측할 수 있는 class의 수에 제한이 생김
+
+- 따라서, YOLOv2에서는 Faster R-CNN처럼 Anchor box를 미리 생성하고 offset 정보만 예측
+- 또한, fully connected layer 대신 1x1 convolution을 통해서 
+
 ## 3.4 Dimension Clusters
 ## 3.5 Direct location prediction
 ## 3.6 Fine-Grained Features
@@ -72,3 +80,4 @@
 - [http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958](http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958) 
 - [https://m.blog.naver.com/sogangori/221011203855](https://m.blog.naver.com/sogangori/221011203855)
 - [http://openresearch.ai/t/yolo9000-better-faster-stronger/21](http://openresearch.ai/t/yolo9000-better-faster-stronger/21)
+- [https://1-tube.ru/watch/6fdclSGgeio](https://1-tube.ru/watch/6fdclSGgeio)
