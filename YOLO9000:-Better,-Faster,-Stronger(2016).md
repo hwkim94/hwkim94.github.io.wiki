@@ -105,10 +105,17 @@
 # 4. Faster
 ## 4.1 Darknet-19
 ![table6](https://files.slack.com/files-pri/T1J7SCHU7-FCZCS8CFP/table6.png?pub_secret=f30b204905)
-
+- VGG 기반의 모델
+    - 3x3 filter와 1x1 filter 사용
+    - 19개의 convolutional layer와 5개의 pooling layer로 구성
+    - 마지막에 global average pooling 사용
 
 ## 4.2 Training for classification
+- ImageNet의 224x224 image를 모두 학습한 이후에 10epoch 동안 resized된 448x448 image를 다시 학습
+
 ## 4.3 Training for detection
+- Darknet의 마지막 conv layer부분을 잘라내고 새로운 3x3-conv layer와 1x1-conv layer를 붙여줌 
+    - 한 grid당 5개의 box가 각각 5개의 coordinate와 20개의 class에 대한 확률을 예측해야 하므로 125개의 filter가 필요
 
 -----
 
