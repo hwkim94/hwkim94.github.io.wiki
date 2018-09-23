@@ -23,6 +23,7 @@
 -----
 
 # 3. Better
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FCYKQF3UZ/table2.png?pub_secret=80920650c6)
 - YOLO의 단점
     - localization error가 큼
     - recall(얼마나 정확하게 맞는 label을 찾는지)가 작음 
@@ -89,7 +90,7 @@
     - 높은 해상도와 낮은 해상도를 모두 이용하기 때문에 다양한 크기의 object를 모두 찾을 수 있음
 
 ## 3.7 Multi-Scale Training
-![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD0HZK0TY/fig3.png?pub_secret=56cb9977c3)
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FCZ1ZP8DS/fig4.png?pub_secret=d70d024158)
 - YOLOv2는 convolution과 pooling으로만 구성되었기 때문에 input size의 영향을 받지않기 때문에 학습시에 다양한 resolution의 image를 input으로 제공
     - 이 방식으로 모델이 다양한 해상도에 대해서 모두 예측할 수 있도록 학습시킴
     - 매 10 batch마다 {320, 352, ..., 608} size 중에서 임의로 골라서 해당 size로 image를 resize
