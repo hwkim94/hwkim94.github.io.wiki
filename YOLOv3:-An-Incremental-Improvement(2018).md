@@ -18,7 +18,16 @@
 
 ## 3.1 Bounding Box Prediction
 ![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FCYMBBV8R/fig2.png?pub_secret=81ea348441)
--
+- box coordinate prediction
+    - $$t_x$$ = $$\sigma^{-1} (b_x-c_x)$$
+    - $$t_y$$ = $$\sigma^{-1} (b_y-c_y)$$
+    - $$t_w$$ = $$ln (b_w / p_w)$$
+    - $$t_h$$ = $$ln (b_h / p_h)$$
+    - 기존의 식에 inverse를 취해서 ground truth $$t$$ = $$(t_x, t_y, t_w, t_h)$$를 계산하고, box coordinate prediction을 통해 $$\hat{t}$$ 를 직접 예측하는 방식을 사용
+    - 해당 coordinate들에 대해서는 $$L1-loss$$를 사용
+
+- objectness score의 threshold를 0.5로 사용하여, threshold를 넘는 bounding box만 사용
+- 따라서, 만약 bounding box가 ground-truth box에 할당되지 않으면 objectness score에 대한 학습만 이뤄지고, coordinate 등에 관한 학습은 이뤄지지 않음
 
 ## 3.2 Class Prediction
 - YOLOv2는 softmax를 사용했지만, 'woman'과 'person' 같이 배타적이지 않은 label도 있으므로 softmax를 사용하면 비효율적
@@ -32,9 +41,8 @@
     -매 학습마다 9개의 anchor box 중에서 임의로 3개의 anchor box 사용하여 학습
 
 - multi-scale
-    - 이전 2번째 layer와 제일 앞단의 layer를 upsampling하여 concatenate
-    - 새로 만들어진 feature map을 가공하기 위해 CNN layer를 더 붙임
-    - 원래의 feature map과 앞단의 feature map을 사용하여 최종적인 anchor box의 정보를 예측
+    - 이전 2번째 layer와 제일 앞단의 layer를 upsampling하여 concatenate하고 convolution layer로 feature map을 combine
+    - 이렇게 생성된 앞단의 feature map과 원래의 feature map을 사용하여 최종적인 anchor box의 정보를 예측
     - 따라서, 더 높은 해상도의 정보를 가져올 수 있으므로 작은 object를 잘 예측할 수 있게 됨
     - 또한, 3개의 scale에 대해서 학습한 효과를 가짐
 
