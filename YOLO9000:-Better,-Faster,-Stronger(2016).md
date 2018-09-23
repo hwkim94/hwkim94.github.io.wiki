@@ -120,9 +120,40 @@
 -----
 
 # 5. Stronger
+- detection dataset의 label은 대부분 'dog', 'boat'와 같은 general한 label이며, 그 수가 매우 적음
+- 따라서, 이 논문에서는 더 많은 label에 대해서 학습하려는 시도를 함
+    - classification dataset과 detection dataset을 섞어서 학습
+    - backpropagation을 할 때, detection data는 YOLOv2의 모든 module을 학습시키지만 classification data는 classification-specific modole에 대해서만 학습을 시키는 방식
+
+- label을 예측할 때 softmax를 사용할 수 있지만, 그냥 사용할 경우 COCO dataset의 'dog'와 ImageNet의 'Yorkshire terrier'가 배타적으로 예측이 되므로 문제가 발생
+    - 계층적 구조를 이용하여 multi-label을 예측하도록 하는 방식을 사용
+
 ## 5.1 Hierarchical classification
+![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FD0JJJGQ6/fig5.png?pub_secret=64a7588ee3)
+- ImageNet의 label은 WordNet이라는 language database을 따라서 만들어짐
+    - WordNet은directed graph의 구조를 가짐
+    - 예를 들어, 'dog'는 'canine'라는 class나 'domestic animal'라는 class 모두에 속할 수 있음
+    - 따라서, full structure를 그대로 사용하지 않고, 가장 최단 거리의 class에만 속하게 하는 방식으로 tree로 변형하여 사용
+    - tree구조가 되면 계층적 구조를 가지게 됨
+    - root node = 'physical object'
+
+- 만약 하위의 node가 label이면, 그 상위의 node도 같이 label로 선정
+    - 예를 들어, 'Yorkshire terrier'이면 'dog'이고, 'dog'이면 'mammal'이고, 'mammal'이면 'animal'이며, 최종적으로 'physical object'에도 속함
+
+- 같은 concept node에 속한 다른 class들만 사용하여 softmax를 계산하며, 전체 확률은 조건부확률을 이용하여 계산하는 방식 사용
+    - 예를 들어, $$P(Yorkshire terrier)$$ = $$P(Yorkshire terrier \mid terrier)$$ $$\times$$ $$P(terrier \mid hunting dog)$$ $$\times \cdots\ times$$ $$P(mammal \mid animal)$$ $$\times$$ $$P(animal \physical object)$$
+
+- backpropagation을 할 때에는, 실제 label node 이하의 node에 관한 parameter는 update하지 않음 
+
 ## 5.2 Dataset combination with WordTree
+![fig6](https://files.slack.com/files-pri/T1J7SCHU7-FCYL76A9X/fig6.png?pub_secret=d134d33c6d)
+- ImageNet과 COCO dataset을 섞어서 WordTree를 만들어냄
+
 ## 5.3 Joint classification and detection
+![table7](https://files.slack.com/files-pri/T1J7SCHU7-FD0JJN2GN/table7.png?pub_secret=c99e96dca0)
+- full ImageNet과 COCO를 섞어 약 9000개의 계층적 label을 만들어냄
+- COCO data를 oversamping
+- 3개의 anchor box 사용
 
 -----
 
