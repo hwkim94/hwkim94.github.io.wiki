@@ -37,22 +37,34 @@
 ## 3.2 High Resolution Classifier
 - YOLO의 경우 ImageNet의 224x224 image를 학습한 후, detection은 448x448 image에 대하여 수행
     - 갑자기 다른 해상도에 대해서 다시 학습하는 문제가 생김
-<p></p>
+
 - YOLOv2에서는 pre-trained CNN을 먼저 448x448 image에 대해서 다시 classification을 하도록 fine-tuning을 시키고 난 후에 detection을 학습
     - CNN이 더 높은 해상도에 적응할 시간을 주는 것
 
 ## 3.3 Convolutional With Anchor Boxes
 - YOLO는 fully connected layer를 통해 직접 bounding box를 찾아내는 구조이며, class는 각 grid cell마다 예측
     - 만들어내는 bounding box의 수가 적고, 비슷한 장소에서 예측할 수 있는 class의 수에 제한이 생김
-<p></p>
+
 - YOLOv2에서는 Faster R-CNN처럼 anchor box를 미리 생성하고 offset 정보만 예측
-- 또한, fully connected layer 대신 1x1 convolution을 통해서 각 anchor box마다 class를 예측하는 방식을 사용
-- 따라서, 각 anchor box마다 offset 정보, objectness, class 정보를 예측
-- 뿐만 아니라, 448x448 image를 416x416 image로 축소시켜 pooling layer를 모두 지난 후에 13x13 image가 되도록함
+    - fully connected layer 대신 1x1 convolution을 통해서 각 anchor box마다 class를 예측하는 방식을 사용
+    - 각 anchor box마다 offset 정보, objectness, class 정보를 예측
+
+- pooling layer를 한 개 줄여서 해상도를 높임
+- 448x448 image를 416x416 image로 축소시켜 pooling layer를 모두 지난 후에 13x13 image가 되도록함
     - 크기가 큰 object의 경우에 중심이 가운데에 위치하는 경우가 많으므로, 홀수가 되도록 조정
 
 ## 3.4 Dimension Clusters
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FCZ15TJ4C/fig2.png?pub_secret=b0ef32f310)
+- YOLOv2에서는 anchor box를 hand-picking하지 않고, k-means clustering을 통해 anchor box를 결정
+    - distant function = $$d(box, centroid)$$ = $$1-IoU(box, centroid)$$ 
+    - IoU를 distance 기준으로 잡게 되면 비슷한 모양과 크기를 가진 bounding box가 같은 cluster에 속하게 됨
+    - cluster가 어떻게 생성되었는지를 보고, 그 클러스터를 기반으로 anchor box를 선택
+
+- Faster R-CNN의 anchor box보다 적은 5개의 anchor box를 사용했음에도 불구하고, Avg IoU 값은 증가
+
 ## 3.5 Direct location prediction
+
+
 ## 3.6 Fine-Grained Features
 ## 3.7 Multi-Scale Training
 ## 3.8 Further Experiments
@@ -84,3 +96,4 @@
 - [https://m.blog.naver.com/sogangori/221011203855](https://m.blog.naver.com/sogangori/221011203855)
 - [http://openresearch.ai/t/yolo9000-better-faster-stronger/21](http://openresearch.ai/t/yolo9000-better-faster-stronger/21)
 - [https://1-tube.ru/watch/6fdclSGgeio](https://1-tube.ru/watch/6fdclSGgeio)
+- [http://dhhwang89.tistory.com/136](http://dhhwang89.tistory.com/136)
