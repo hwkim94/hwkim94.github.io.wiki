@@ -38,3 +38,7 @@
 
 # 7. Reference
 - [https://arxiv.org/abs/1612.08242](https://arxiv.org/abs/1612.08242)
+- [http://www.navisphere.net/6030/yolo9000-better-faster-stronger/](http://www.navisphere.net/6030/yolo9000-better-faster-stronger/)
+- [http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958](http://www.modulabs.co.kr/?module=file&act=procFileDownload&file_srl=18093&sid=4047bac32b86972cf0f22158cf138685&module_srl=17958) 
+- [https://m.blog.naver.com/sogangori/221011203855](https://m.blog.naver.com/sogangori/221011203855)
+- [http://openresearch.ai/t/yolo9000-better-faster-stronger/21](http://openresearch.ai/t/yolo9000-better-faster-stronger/21)
