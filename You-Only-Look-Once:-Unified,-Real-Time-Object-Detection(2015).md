@@ -35,6 +35,25 @@
 -----
 
 # 3. Unified Detection
+![yolo](https://files.slack.com/files-pri/T1J7SCHU7-FD0FHTLDU/fig2.png?pub_secret=634a9b9f3d)
+- object detection의 bounding box와 class probability를 single neural network로 통합
+- 전체 image에서 동시에 bounding box와 object class를 예측
+- 즉, 물체를 각각 찾는 것이 아니라, 전체 image를 고려하여 찾는 것
+
+1. 먼저 image를 $$S \times S$$개의 grid cell로 나눔
+2. 각각의 grid cell은 $$B$$개의 bounding box들을 만들고, 각각의 box에 대하여 confidence score를 계산
+    - confidence score = $$P(Object) \times IoU$$
+    - confidence score는 'box 안에 object가 얼마나 있는가?'와 'object인지 아닌지를 얼마나 잘 예측했는가?'를 반영
+    - 따라서, 각 bounding box는 (x,y,w,h)와 confidence score라는 5개의 value로 구성
+    - (x,y) = bounding box의 중심좌표
+3. 각각의 grid cell은 $$C$$개의 object class에 대하여 조건부 확률을 예측
+    - 조건부 확률 = $$P(class_i \mid Object)$$
+    - box의 개수에 상관없이 하나의 grid cell에서는 하나의 확률set $$(P(class_1 \mid Object), \cdots , P(class_C \mid Object))$$만 예측
+4. 실제 bounding box를 예측할 때는 confidence score와 conditional class probability를 곱해서class-specific confidence score를 계산
+    - class-specific confidence score = $$P(class_i \mid Object) \times P(Object) \times IoU$$ = $$P(class_i) \times IoU$$
+    - 즉, 각 box마다 '각 class에 대한 확률'과 '얼마나 box가 잘 만들었는지'를 나타냄
+
+
 ## 3.1 Network Design
 ## 3.2 Training
 ## 3.3 Inference
