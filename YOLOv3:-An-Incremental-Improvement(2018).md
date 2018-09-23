@@ -21,10 +21,14 @@
 -
 
 ## 3.2 Class Prediction
-
+- YOLOv2는 softmax를 사용했지만, 'woman'과 'person' 같이 배타적이지 않은 label도 있으므로 softmax를 사용하면 비효율적
+- YOLOv3에서는 multi-label approach를 선택
+    - 각각의 label에 대하여 독립적으로 logistic classification
+    - binary cross entropy를 통해 loss를 계산하여 학습
+    - threshold를 설정하여 multi-label classification 수행
 
 ## 3.3 Predictions Across Scales
-
+- 3개의 anchor box 사용
 
 ## 3.4 Feature Extractor
 ![table1-2](https://files.slack.com/files-pri/T1J7SCHU7-FD0AMULLF/table1.png?pub_secret=a091c556ab)
@@ -39,6 +43,14 @@
 
 # 4. How We Do
 ![table3](https://files.slack.com/files-pri/T1J7SCHU7-FCZECP8PP/table3.png?pub_secret=b29de35b1f)
+![fig](https://files.slack.com/files-pri/T1J7SCHU7-FCYHDSK2L/fig1.png?pub_secret=bcd3137996)
+- metric에 따라 다른 성능을 보여줌
+    - COCO의 새로운 metric에 대해서는 성능이 안좋지만, 기존의 metric에서는 성능이 아주 좋음
+
+- 예전의 YOLO는 작은 object를 못찾았지만, YOLOv3는 큰 object를 잘 못찾게 됨
+    - metric의 IoU threshold가 높아질록 성능이 안좋아짐
+
+- 다른 model보다 훨씬 빠른 속도를 보여줌
 
 -----
 
