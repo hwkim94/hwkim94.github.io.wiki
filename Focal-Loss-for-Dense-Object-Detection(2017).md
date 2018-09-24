@@ -56,3 +56,4 @@
 
 # 8. Reference
 - [https://arxiv.org/abs/1708.02002](https://arxiv.org/abs/1708.02002)
+- [https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=221087066947&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F](https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=221087066947&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)
