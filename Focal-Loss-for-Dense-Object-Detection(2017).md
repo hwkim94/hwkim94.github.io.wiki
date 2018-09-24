@@ -86,6 +86,9 @@
     - 값이 커질수록 낮은 loss를 적용받는 범위가 넓어짐($$\gamma$$ =0일 경우, cross entropy와 동일)
     - 즉, 쉽다고 판단되는 문제들이 많아지므로 어려운 문제들에 더욱 집중하게 됨
 
+5. derivative
+    - $$\frac{dFL}{dx}$$ = $$y(1-p_t)^{\gamma} (\gamma p_t log(p_t) + p_t -1)$$
+
 ## 4.3 Class Imbalance and Model Initialization
 - class imbalance가 심할 경우, 학습 초기에 dominant class가 loss에 지배적인 영향을 미치게 되므로 학습이 불안정적
 - 따라서, 이럴 경우에는 prior $$\pi$$를 도입하여 model initialization을 해주는 방식으로 안정적이게 학습이 되도록 해야함
@@ -224,6 +227,19 @@
 
 -----
 
-# 8. Reference
+# 8. Appendix
+![fl](https://files.slack.com/files-pri/T1J7SCHU7-FCZQF9D28/table3.png?pub_secret=64a1ea5410)
+- Focal Loss$$\ast$$
+    - FL$$\ast$$ = $$-log(p_t^{\ast})/\gamma$$
+    - $$p_t^{\ast}$$ = $$\sigma(\gamma x_t + \beta)$$
+    - $$x_t$$ = $$yx$$
+    - $$y$$ = $$\pm 1$$ = ground truth class
+    - $$x$$ = quantity
+    - 다른 형태의 focal loss이며, focal loss의 형태는 크게 중요하지 않고, imbalance를 해결하는 역할이 중요
+    - $$\frac{dFL\ast}{dx}$$ = $$y(p_t^{\ast}-1)$$
+
+-----
+
+# 9. Reference
 - [https://arxiv.org/abs/1708.02002](https://arxiv.org/abs/1708.02002)
 - [https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=221087066947&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F](https://m.blog.naver.com/PostView.nhn?blogId=sogangori&logNo=221087066947&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)
