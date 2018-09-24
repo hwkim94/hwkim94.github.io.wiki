@@ -1,12 +1,45 @@
 # 1. Abstract
+- one-stage detector는 빠르지만 성능이 two-stage detector에 비해서 떨어진다.
+    - 극단적인 foreground-background class 불균형 때문에 발생하는 문제
+    - region proposal의 대부분이 background(negative) image이므로 굉장히 class가 불균형적임
+
+- focal loss
+    - object detection을 위한 loss function을 새로 정의
+    - well-classified example(background)의 weight를 낮추고 hard example(object)의 weight는 높이는 방식
+    - well-classified example(background)이 hard example(object)의 학습을 방해 못하도록 함
+
+- RetinaNet
+    - one-stage detector이지만, two-stage detector의 성능을 보여줌
 
 -----
 
 # 2. Introduction
+![fig1-2](https://files.slack.com/files-pri/T1J7SCHU7-FCZNPDZ6X/fig1.png?pub_secret=6dc8cff55a)
+- two-stage detector
+    - sparse한(object보다 background가 훨씬 많으므로) object 후보군을 생성하고, 각 후보군에서 CNN으로 object를 분류하는 방식
+    - SS, RPN과 같은 방식으로 object 후보군을 줄여가는 방식으로 background를 filtering해서 class imbalance를 처리함
+
+- one-stage detector
+    - dense한 object 후보군과 각 후보군의 class를 동시에 예측하는 방식
+    - object 후보군을 줄이는 방식을 사용하지 않기 때문에 너무 많은 background 때문에 학습이 영향을 받음 
+
+- focal loss
+    - class imbalance를 해결하기 위한 loss function
+    - 동적으로 cross-entropy의 크기를 조절
+    - 학습하기 쉬운 background의 loss를 줄이고 학습하기 어려운 object에 집중하도록 설계
+
+- RetinaNet
+    - one-stage detector
+    - feature pyramid, anchor boxes 사용
 
 -----
 
 # 3. Related Work
+- Classic Object Detectors
+- Two-stage Detectors
+- One-stage Detectors
+- Class Imbalance
+- Robust Estimation
 
 -----
 
