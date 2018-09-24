@@ -350,6 +350,14 @@
     <td><a href="https://pjreddie.com/media/files/papers/YOLOv3.pdf">paper</a></td>
   </tr>
 
+  <tr>
+    <td>49</td>
+    <td>RetinaNet[1] Focal Loss for Dense Object Detection(2017)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Focal-Loss-for-Dense-Object-Detection(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1708.02002">paper</a></td>
+  </tr>
+
+
 
 
 
