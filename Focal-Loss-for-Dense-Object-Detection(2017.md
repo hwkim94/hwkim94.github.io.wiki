@@ -20,10 +20,10 @@
 
 # 5. RetinaNet Detector
 ## 5.1 Archtecture
-## 5.1.1 Feature Pyramid Network Backbone
-## 5.1.2 Anchors
-## 5.1.3 Classification Subnet
-## 5.1.4 Box Regression Subnet
+### 5.1.1 Feature Pyramid Network Backbone
+### 5.1.2 Anchors
+### 5.1.3 Classification Subnet
+### 5.1.4 Box Regression Subnet
 
 ## 5.2 Inference and Training
 ### 5.2.1 Inference
