@@ -26,7 +26,7 @@
 - focal loss
     - class imbalance를 해결하기 위한 loss function
     - 동적으로 cross-entropy의 크기를 조절
-    - 학습하기 쉬운 background의 loss를 줄이고 학습하기 어려운 object에 집중하도록 설계
+    - 학습하기 쉬운 것들의 loss를 줄이고 학습하기 어려운 object에 집중하도록 설계
 
 - RetinaNet
     - one-stage detector
@@ -44,17 +44,55 @@
 -----
 
 # 4. Focal Loss
-- cross entropy
-    - cross entropy = $$-ylog(p) -(1-y)log(1-p)$$
+- cross entropy in binary classification
+    - $$CE(y, p)$$ = $$-ylog(p) -(1-y)log(1-p)$$
 
-- rewritten cross entropy 
-    - rewritten cross entropy = $$ -log(p_t)$$
-    - $$p_t$$ = $$$$
+- cross entropy in multi-class classification
+    - $$CE(y_t, p_t)$$ = $$ \sum -y_t log(p_t)$$
 
 ## 4.1 Balanced Cross Entropy
+- $$\alpha$$-balanced cross entropy
+    - $$\alpha$$-CE(y_t, p_t)$$ = $$ \sum -\alpha_t(y_t log(p_t))$$
+    - $$\sum \alpha_t$$ = 1
+    - class의 중요한 정도를 조절
+
+- focal loss의 baseline으로 사용
+
 ## 4.2 Focal Loss Definition
+- object detection의 가장 큰 문제는 쉽게 분류되는 negatives(background)가 너무 많아 gradient에 큰 영향을 미치는 것
+    - 따라서, class의 중요도 뿐만 아니라 문제의 난이도도 고려를 해야함
+    - 하지만, $$\alpha$$-balancing은 class의 중요도만 고려할 뿐 쉬운 문제와 어려운 문제를 따로 구분하지는 않음
+
+### 4.2.1 Focal Loss
+- focal loss
+    - $$FL(y_t, p_t)$$ = $$\sum -\alpha_t (1-p_t)^{\gamma} (y_t log(p_t))$$
+    - $$(1-p_t)^{\gamma}$$ = modulating factor
+    - $$\gamma$$ = tunable focusing parameter $$\in [0,5]$$ 
+    - 쉬운 문제와 어려운 문제를 구분하여 loss를 적용
+
+1. $$y_t$$ = 1 , $$p_t \approx$$ 1
+    - modulating factor $$\approx$$ 0
+    - 즉, 잘 맞추는 것에 대한 loss가 낮음
+
+2. $$y_t$$ = 1 , $$p_t \approx$$ 0
+    - modulating factor $$\approx$$ 1
+    - 즉, 잘 못맞추는 것에 대한 loss는 거의 변화가 없음
+
+3. $$\alpha$$
+    - class별로 중요도를 부여
+
+4. $$\gamma$$
+    - 값이 커질수록 낮은 loss를 적용받는 범위가 넓어짐($$\gamma$$ =0일 경우, cross entropy와 동일)
+    - 즉, 쉽다고 판단되는 문제들이 많아지므로 어려운 문제들에 더욱 집중하게 됨
+
 ## 4.3 Class Imbalance and Model Initialization
+- class imbalance가 심할 경우, 학습 초기에 dominant class가 loss에 지배적인 영향을 미치게 되므로 학습이 불안정적
+- 따라서, 이럴 경우에는 prior $$p$$를 도입하여 model initialization을 해주는 방식으로 안정적이게 학습이 되도록 해야함
+
 ## 4.4 Class Imbalance and Two-stage Detectors
+- two-stage detector들이 class imbalance를 다루는 방식
+    - cascade stage : SS 등의 방식으로 region proposal의 수를 줄여나가는 것
+    - biased mini-batch : mini-batch에서 object와 background를 1:3 비율로 sampling하는 것
 
 -----
 
