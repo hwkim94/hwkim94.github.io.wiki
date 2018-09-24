@@ -44,6 +44,13 @@
 -----
 
 # 4. Focal Loss
+- cross entropy
+    - cross entropy = $$-ylog(p) -(1-y)log(1-p)$$
+
+- rewritten cross entropy 
+    - rewritten cross entropy = $$ -log(p_t)$$
+    - $$p_t$$ = $$$$
+
 ## 4.1 Balanced Cross Entropy
 ## 4.2 Focal Loss Definition
 ## 4.3 Class Imbalance and Model Initialization
