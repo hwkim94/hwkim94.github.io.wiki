@@ -23,7 +23,7 @@
 - NMS를 통해 최종적인 bounding box를 선택
  
 ### 3.1.1 Multi-scale feature maps for detection 
-![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD2Q5HV55/fig1.png?pub_secret=4f2f217e15)
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD1K2G6NQ/fig1.png?pub_secret=81d08e7536)
 - feature map의 크기를 점점 줄이는 방식으로 multi-scale에 대하여 학습
 - 각 크기의 feature layer마다 다른 filter를 사용
 
@@ -70,9 +70,13 @@
 
 ## 4.2 Model analysis
 ### 4.2.1 Data augmentation is crucial
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD1H6MZHA/table2.png?pub_secret=fac9773b96)
+
 ### 4.2.2 More default box shapes is better
 ### 4.2.3 Atrous is faster
+
 ### 4.2.4 Multiple output layers at different resolutions is better
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FD1NQ037C/table3.png?pub_secret=3666bda54f)
 
 ## 4.3 PASCAL VOC2012
 ![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD158UY6M/table4.png?pub_secret=37617a9e8a)
