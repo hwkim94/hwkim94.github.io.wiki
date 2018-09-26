@@ -357,6 +357,13 @@
     <td><a href="https://arxiv.org/abs/1708.02002">paper</a></td>
   </tr>
 
+  <tr>
+    <td>50</td>
+    <td>SSD[1] SSD: Single Shot MultiBox Detector(2015)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/SSD:-Single-Shot-MultiBox-Detector(2015)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1512.02325">paper</a></td>
+  </tr>
+
 
 
 
