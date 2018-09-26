@@ -15,10 +15,33 @@
 -----
 
 # 3. The Single Shot Detector (SSD)
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD1H6B44U/fig2.png?pub_secret=f6e45bc20a)
+
 ## 3.1 Model
+- CNN을 통해 bounding box의 정보와 class 정보를 예측
+    - base network(backbone network)와 auxiliary structure로 구성
+- NMS를 통해 최종적인 bounding box를 선택
+ 
 ### 3.1.1 Multi-scale feature maps for detection 
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD2Q5HV55/fig1.png?pub_secret=4f2f217e15)
+- feature map의 크기를 점점 줄이는 방식으로 multi-scale에 대하여 학습
+- 각 크기의 feature layer마다 다른 filter를 사용
+
 ### 3.1.2 Convolutional predictors for detection
+- 3x3 filter 사용
+    - 각 크기의 feature map마다 다른 filter 사용
+    - 각각의 cell마다 anchor box의 class score와 offset 정보를 예측
+
 ### 3.1.3 Default boxes and aspect ratios 
+- 각각의 cell마다 anchor box의 class score와 offset 정보를 예측
+    - input size: $$w \times h \times d$$
+    - output size: $$w \times h \times (A \times (C+4))$$
+    - $$A$$ = anchor box의 개수
+    - $$C$$ = class의 개수
+    - $$4$$ = offset의 개수
+
+- 각 크기의 feature map마다 적용
+    - feature map 크기에 따라서 anchor box의 크기가 다름
 
 ## 3.2 Training
 ### 3.2.1 Matching strategy
@@ -31,8 +54,20 @@
 
 # 4. Experimental Results
 - Base network
+    - pre-trained VGG16 사용
+    - fc layer를 conv layer로 바꾸고, 마지막 pooling layer의 크기와 stride 조절
+    - fine-tuning
 
 ## 4.1 PASCAL VOC2007
+![fig](https://files.slack.com/files-pri/T1J7SCHU7-FD1M4T059/table1.png?pub_secret=087d18839f)
+- localization error가 낮음
+    - offset과 class를 직접적으로 학습하기 때문
+
+- bounding box의 크기에 민감
+- 작은 object를 예측하는 성능이 부족
+- 다양한 비율의 object를 잘 예측
+    - 각각의 feature map마다 다양한 anchor box를 사용하기 때문
+
 ## 4.2 Model analysis
 ### 4.2.1 Data augmentation is crucial
 ### 4.2.2 More default box shapes is better
@@ -40,18 +75,35 @@
 ### 4.2.4 Multiple output layers at different resolutions is better
 
 ## 4.3 PASCAL VOC2012
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD158UY6M/table4.png?pub_secret=37617a9e8a)
+
 ## 4.4 COCO
+![talbe5](https://files.slack.com/files-pri/T1J7SCHU7-FD1TXRB7F/table5.png?pub_secret=f36520b09d)
+
 ## 4.5 Preliminary ILSVRC results
+- SSD는 high quality real-time detectir
+
 ## 4.6 Data Augmentation for Small Object Accuracy
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FD2047QLV/a.png?pub_secret=83ce01f7c2)
+
+
 ## 4.7 Inference time
+![table7](https://files.slack.com/files-pri/T1J7SCHU7-FD2Q612QP/table7.png?pub_secret=cdf7a52133)
 
 -----
 
 # 5. Related Work
+- DPM(Deformable Part Model)
+- SS(Selective Search)
+- R-CNN, Fast R-CNN, Faster R-CNN
+- SPPnet
+- MultiBox
+- YOLO 
 
 -----
 
 # 6. Conclusion
+- 다양한 크기의 feature map을 사용하여 multi-scale convolutional bounding box을 만들어낸 것이 핵심
 
 -----
 
