@@ -1,8 +1,16 @@
 # 1. Abstract
+- region proposal대신 anchor box 사용
+    - 각 anchor box의 class와 offset 정보를 예측
+
+- 해상도가 다른 feature map들을 묶어서 다양한 크기의 object를 예측
 
 -----
 
 # 2. Introduction
+- anchor box 사용
+- CNN을 통한 anchor box의 class와 offset 정보 예측
+- 다양한 크기의 filter 사용하여 다양한 비율의 object 예측
+- 다양한 feature map을 사용하여 multi-scaling
 
 -----
 
