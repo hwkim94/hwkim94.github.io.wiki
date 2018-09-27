@@ -1,17 +1,32 @@
 # 1. Abstract
+- DSSD = ResNet + SSD + deconvolutional layer
 
 -----
 
 # 2. Introduction
+- 논문에서 제시한 detection의 성능을 올리는 법
+    - better feature network
+    - more context
+    - improving the spatial resolution
 
 -----
 
 # 3. Related Work
+- VGGnet
+- ResNet
+- SPPnet
+- Fast R-CNN, Faster R-CNN
+- RFCN
+- YOLO
 
 -----
 
 # 4. Deconvolutional Single Shot Detection(DSSD) model
 - SSD
+    - base network을 통해 feature 추출
+    - base network를 기반으로 convolution layer을 통해 다양한 해상도에서 feature map 추출
+    - 다양한 크기의 feature map에서 class score와 bounding box offset 예측
+    - NMS
 
 ## 4.1 Using Residual-101 in place of VGG
 ### 4.1.1 Prediction module
