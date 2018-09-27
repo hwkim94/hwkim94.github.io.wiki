@@ -364,6 +364,13 @@
     <td><a href="https://arxiv.org/abs/1512.02325">paper</a></td>
   </tr>
 
+  <tr>
+    <td>51</td>
+    <td>DSSD[1] SSD: Single Shot MultiBox Detector(2015)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/DSSD-:-Deconvolutional-Single-Shot-Detector(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1701.06659">paper</a></td>
+  </tr>
+
 
 
 
