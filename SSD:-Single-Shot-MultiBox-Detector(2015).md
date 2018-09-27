@@ -1,6 +1,6 @@
 # 1. Abstract
-- region proposal대신 anchor box 사용
-    - 각 anchor box의 class와 offset 정보를 예측
+- region proposal대신 anchor box(default box) 사용
+    - 각 anchor box(default box)의 class와 offset 정보를 예측
 
 - 해상도가 다른 feature map들을 묶어서 다양한 크기의 object를 예측
 
@@ -23,7 +23,6 @@
 - NMS를 통해 최종적인 bounding box를 선택
  
 ### 3.1.1 Multi-scale feature maps for detection 
-![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD1K2G6NQ/fig1.png?pub_secret=81d08e7536)
 - feature map의 크기를 점점 줄이는 방식으로 multi-scale에 대하여 학습
 - 각 크기의 feature layer마다 다른 filter를 사용
 
@@ -53,7 +52,7 @@
 ### 3.2.2 Training objective
 - $$L(x,c,l,g)$$ = $$\frac{1}{N} (L_{conf}(x,c) + \alpha L_{loc}(x,l,g))$$
     - $$x_{ij}^p$$ = indicator for matching gound truth box and predicted box
-    - $$l$$ = predicted box(ground truth box와 IoU가 0.5 이상인 anchor box)
+    - $$l$$ = predicted box(anchor box에 offset이 적용된 box)
     - $$g$$ = ground truth box
     - $$(cx,cy,w,h)$$ = offset of anchor box
     - $$d$$ = anchor box
@@ -62,17 +61,38 @@
 
 - $$L_{conf}(x,c)$$ = $$-\sum_{i}^{N} x_{ij}^p log(\hat{c}_i^p) - \sum_{i \in Neg} log(\hat{c}_i^0)$$
     - $$\hat{c}_i^p$$ = \frac{exp(c_i^p)}{\sum_{p} c_i^p}
+    - positive box(object가 존재)의 category에 대한 loss와 negative box(배경)에 대한 loss의 합 
+    - ground truth category에 대해서만 loss 계산
 
 - $$L_{loc}(x,l,g)$$ = $$\sum_{i}^{N} \sum_{m \in cx,cy,w,h} x_{ij}^{k} smooth_{L1} (l_i^m - \hat{g}_j^m)$$
     - $$\hat{g}_j^{cx}$$ = $$g_j^{cx} - d_i^{cx} / d_i^w$$
     - $$\hat{g}_j^{cy}$$ = $$g_j^{cy} - d_i^{cy} / d_i^h$$
     - $$\hat{g}_j^{w}$$ = $$log(\frac{g_j^w}{d_i^w})$$
     - $$\hat{g}_j^{h}$$ = $$log(\frac{g_j^h}{d_i^h})$$
-    - predicted box와 ground truth box의 offset 정보에 관한 loss
+    - IoU가 0.5 이상인 predicted box와 ground truth box의 offset 정보에 관한 loss
 
 ### 3.2.3 Choosing scales and aspect ratios for default boxes 
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD1K2G6NQ/fig1.png?pub_secret=81d08e7536)
+- 다양한 크기의 object를 학습하기 위하여 image 자체를 사용하는 것이 아니라, 다양한 크기의 feature map 사용
+- 각각의 feature map마다 다른 anchor box를 사용하여 object의 다양한 scale들을 학습하도록 함
+    - 즉, 각각의 feature map에서 찾아내는 scale이 다름
+
 ### 3.2.4 Hard negative mining
+- predicted box의 대부분은 background이므로 positive와 negative간의 불균형이 심해짐
+- 따라서, negative 중에서 confidence가 높은 것들만 사용
+    - positive : negative = 1 : 3
+
 ### 3.2.5 Data augmentation
+- 다양한 object size와 ratio에 robust하기 위하여 각각의 image는 random하게 sampling
+    - original image
+    - random sampling
+    - 최소 IoU가  0.1, 0.3, 0.5, 0.7, 0.9 인 patch를 임의로 추출
+
+- random sampling
+    - size는 원본에 대해 [1/10, 2] 사이의 비율 적용
+    - ratio는 {1/2, 2}에서 결정
+    - 1/2의 확률로 horizontal flip
+    - sampling된 image는 고정된 size로 변환되어 input으로 사용
 
 -----
 
@@ -97,10 +117,17 @@
 ![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD1H6MZHA/table2.png?pub_secret=fac9773b96)
 
 ### 4.2.2 More default box shapes is better
+- 다양한 anchor box를 사용하는 것이 성능에 더 좋음
+
 ### 4.2.3 Atrous is faster
+- base network를 수정하여 사용하는 것이 성능과 속도면에서 더 좋음
 
 ### 4.2.4 Multiple output layers at different resolutions is better
 ![table3](https://files.slack.com/files-pri/T1J7SCHU7-FD1NQ037C/table3.png?pub_secret=3666bda54f)
+- 다양한 feature map을 사용하는 것이 성능에 좋음
+    - 총 anchor box의 개수는 비슷하도록 조절을 해줘도 사용되는 feature map의 크기가 더 많은 것이 좋은 성능
+
+- feature map이 많을 경우, boundary에 존재하는 anchor box를 버리는 것이 성능에 좋지만, 사용되는 feature map이 적은 경우에는 성능에 안좋은 영향을 미침
 
 ## 4.3 PASCAL VOC2012
 ![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD158UY6M/table4.png?pub_secret=37617a9e8a)
@@ -138,4 +165,5 @@
 # 7. Reference
 - [https://arxiv.org/abs/1512.02325](https://arxiv.org/abs/1512.02325)
 - [https://www.evernote.com/client/snv?noteGuid=86db4277-e2ac-4fa9-a12c-d2ab5aca1c65&noteKey=faa1cfa40047e57f&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs156%2Fsh%2F86db4277-e2ac-4fa9-a12c-d2ab5aca1c65%2Ffaa1cfa40047e57f](https://www.evernote.com/client/snv?noteGuid=86db4277-e2ac-4fa9-a12c-d2ab5aca1c65&noteKey=faa1cfa40047e57f&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs156%2Fsh%2F86db4277-e2ac-4fa9-a12c-d2ab5aca1c65%2Ffaa1cfa40047e57f)
+- [http://www.navisphere.net/4167/ssd-single-shot-multibox-detector/](http://www.navisphere.net/4167/ssd-single-shot-multibox-detector/)
 
