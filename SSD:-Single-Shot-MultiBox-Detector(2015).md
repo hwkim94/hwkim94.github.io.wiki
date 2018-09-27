@@ -60,7 +60,10 @@
     - $$N$$ = the number of matched box
     - $$i$$ = $$i$$-th anchor box, $$j$$ = $$j$$-th ground truth box, $$p$$ = category $$p$$
 
-- $$L_{loc}(x,l,g)$$ = $$\sum^{N} \sum_{coord}^{cx,cy,w,h} x_{ij}^{k} smooth_{L1} (l_i^m - \hat{g}_j^m)$$
+- $$L_{conf}(x,c)$$ = $$-\sum_{i}^{N} x_{ij}^p log(\hat{c}_i^p) - \sum_{i \in Neg} log(\hat{c}_i^0)$$
+    - $$\hat{c}_i^p$$ = \frac{exp(c_i^p)}{\sum_{p} c_i^p}
+
+- $$L_{loc}(x,l,g)$$ = $$\sum_{i}^{N} \sum_{m \in cx,cy,w,h} x_{ij}^{k} smooth_{L1} (l_i^m - \hat{g}_j^m)$$
     - $$\hat{g}_j^{cx}$$ = $$g_j^{cx} - d_i^{cx} / d_i^w$$
     - $$\hat{g}_j^{cy}$$ = $$g_j^{cy} - d_i^{cy} / d_i^h$$
     - $$\hat{g}_j^{w}$$ = $$log(\frac{g_j^w}{d_i^w})$$
