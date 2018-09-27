@@ -53,7 +53,7 @@
 ### 3.2.2 Training objective
 - $$L(x,c,l,g)$$ = $$\frac{1}{N} (L_{conf}(x,c) + \alpha L_{loc}(x,l,g))$$
     - $$x_{ij}^p$$ = indicator for matching gound truth box and predicted box
-    - $$l$$ = predicted box
+    - $$l$$ = predicted box(ground truth box와 IoU가 0.5 이상인 anchor box)
     - $$g$$ = ground truth box
     - $$(cx,cy,w,h)$$ = offset of anchor box
     - $$d$$ = anchor box
@@ -68,6 +68,7 @@
     - $$\hat{g}_j^{cy}$$ = $$g_j^{cy} - d_i^{cy} / d_i^h$$
     - $$\hat{g}_j^{w}$$ = $$log(\frac{g_j^w}{d_i^w})$$
     - $$\hat{g}_j^{h}$$ = $$log(\frac{g_j^h}{d_i^h})$$
+    - predicted box와 ground truth box의 offset 정보에 관한 loss
 
 ### 3.2.3 Choosing scales and aspect ratios for default boxes 
 ### 3.2.4 Hard negative mining
