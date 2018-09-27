@@ -41,11 +41,31 @@
     - $$4$$ = offset의 개수
 
 - 각 크기의 feature map마다 적용
-    - feature map 크기에 따라서 anchor box의 크기가 다름
+    - feature map 크기에 따라서 적용하는 anchor box의 크기가 다름
 
 ## 3.2 Training
+- ground truth bounding box가 각 크기의 feature map에 맞게 변환되어 적용되어야 함
+
 ### 3.2.1 Matching strategy
+- ground truth bounding box와 IoU가 0.5보다 높은 모든 anchor box에 대하여 학습진행
+    - ground truth bounding box마다 하나의 box를 학습시키는게 아니라, 여러 개의 anchor를 학습시키므로 다양한 anchor에 대하여 학습이 가능
+
 ### 3.2.2 Training objective
+- $$L(x,c,l,g)$$ = $$\frac{1}{N} (L_{conf}(x,c) + \alpha L_{loc}(x,l,g))$$
+    - $$x_{ij}^p$$ = indicator for matching gound truth box and predicted box
+    - $$l$$ = predicted box
+    - $$g$$ = ground truth box
+    - $$(cx,cy,w,h)$$ = offset of anchor box
+    - $$d$$ = anchor box
+    - $$N$$ = the number of matched box
+    - $$i$$ = $$i$$-th anchor box, $$j$$ = $$j$$-th ground truth box, $$p$$ = category $$p$$
+
+- $$L_{loc}(x,l,g)$$ = $$\sum^{N} \sum_{coord}^{cx,cy,w,h} x_{ij}^{k} smooth_{L1} (l_i^m - \hat{g}_j^m)$$
+    - $$\hat{g}_j^{cx}$$ = $$g_j^{cx} - d_i^{cx} / d_i^w$$
+    - $$\hat{g}_j^{cy}$$ = $$g_j^{cy} - d_i^{cy} / d_i^h$$
+    - $$\hat{g}_j^{w}$$ = $$log(\frac{g_j^w}{d_i^w})$$
+    - $$\hat{g}_j^{h}$$ = $$log(\frac{g_j^h}{d_i^h})$$
+
 ### 3.2.3 Choosing scales and aspect ratios for default boxes 
 ### 3.2.4 Hard negative mining
 ### 3.2.5 Data augmentation
