@@ -83,6 +83,9 @@ prediction module을 사용하여 bounding box offset과 class score를 예측
 
 ## 5.4 Inference Time
 ![table7](https://files.slack.com/files-pri/T1J7SCHU7-FD2Q58MKK/table7.png?pub_secret=18150787f3)
+- batch normalization을 제거하고 다른 normalize를 해줬을 때 더 빠른 속도를 보여줌
+- 속도를 빠르게 하기 위하여 weight와 bias를 조정 
+- SSD보다는 느림
 
 ## 5.5 Visualization
 ![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD371S5HA/b.png?pub_secret=ca3b428a11)
