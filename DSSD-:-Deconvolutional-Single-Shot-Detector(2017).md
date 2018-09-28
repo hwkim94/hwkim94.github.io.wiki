@@ -22,17 +22,45 @@
 -----
 
 # 4. Deconvolutional Single Shot Detection(DSSD) model
-- SSD
-    - base network을 통해 feature 추출
-    - base network를 기반으로 convolution layer을 통해 다양한 해상도에서 feature map 추출
-    - 다양한 크기의 feature map에서 class score와 bounding box offset 예측
-    - NMS
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD2HQKCEL/fig1.png?pub_secret=ab8ff07295)
+
+## 4.0 SSD
+1. base network을 통해 feature 추출
+2. base network를 기반으로 convolution layer을 통해 다양한 해상도에서 feature map 추출
+3. 다양한 크기의 feature map에서 class score와 bounding box offset 예측
+4. NMS
 
 ## 4.1 Using Residual-101 in place of VGG
+- base network를 VGG 대신 ResNet 사용
+
 ### 4.1.1 Prediction module
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD4LE43P0/fig2.png?pub_secret=0c8471fd04)
+- SSD에서는 feeture map에서 바로 bounding box offset과 class score를 예측했지만, DSSD에서는 각각의 feature map마다 별도의
+prediction module을 사용하여 bounding box offset과 class score를 예측
+
 ### 4.1.2 Deconvolutional SSD
+- SSD layer 이후에 deconvolution layer 추가
+    - SSD와 대칭적인 구조
+
+- deconvolution layer
+    - feature map의 resolution 증가
+    - skip connection을 통해 가져온 SSD의 layer를 이용
+
 ### 4.1.3 Deconvolution Module
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD2MS4201/fig3.png?pub_secret=73264aad2e)
+- skip connection을 이용하여 SSD의 feature map의 정보와 deconvolution layer의 feature map의 정보를 합쳐주는 module
+- 두 개의 feature map을 각각 처리해준 후, element-wise product를 통해 정보를 합침
+
 ### 4.1.4 Training
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FD3GD95K7/table1.png?pub_secret=2ee5421d3b)
+- ground truth bounding box와 IoU 값이 threshold(0.5) 이상인 predicted anchor box(default box)만 학습에 사용
+- IoU 값이 threshold(0.5) 이하인 box에 대해서는 negative로 배정하여 positive:negative = 1:3 의 비율로 sampling
+    - negative box가 너무 많기 때문에 학습에 영향을 주기 때문
+
+- SSD에서 했던 방식으로 data augmentation
+- ground truth bounding box를 clustering하여 anchor box 설정
+    - box area의 square root를 feature로 사용
+    - K-means
 
 -----
 
