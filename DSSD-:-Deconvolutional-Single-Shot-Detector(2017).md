@@ -65,19 +65,32 @@ prediction module을 사용하여 bounding box offset과 class score를 예측
 -----
 
 # 5. Experiments
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD4MM625U/table2.png?pub_secret=1fa89c072b)
 - Base Network
+    - ResNet-101를 변형하여 사용
 
 ## 5.1 PASCAL VOC 2007
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FD3BE3ZL2/table3.png?pub_secret=d5e90459bd)
+
 ### 5.1.1 Ablation Study on VOC2007
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD38GTZJP/table4.png?pub_secret=7e98eb20db)
 
 ## 5.2 PASCAL VOC 2012
+![table5](https://files.slack.com/files-pri/T1J7SCHU7-FD4D10Q8P/table5.png?pub_secret=59814a28f4)
+
 ## 5.3 COCO
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FD3HKMWMB/table6.png?pub_secret=4298601672)
+
 ## 5.4 Inference Time
+![table7](https://files.slack.com/files-pri/T1J7SCHU7-FD2Q58MKK/table7.png?pub_secret=18150787f3)
+
 ## 5.5 Visualization
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD371S5HA/b.png?pub_secret=ca3b428a11)
 
 -----
 
 # 6. Conclusion
+- DSSD는 deconvolution layer가 더해져 feature context가 증가하여 좋은 성능을 보인다.
 
 -----
 
