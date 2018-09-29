@@ -9,7 +9,7 @@
 # 3. Our approach
 ## 3.1 Overview
 ## 3.2 Backbone architecture
-## 3.3 Position-sensitive score maps & Position-sensitive RoI pooling
+## 3.3 Position-sensitive score maps & RoI pooling
 ## 3.4 Training
 ## 3.5 Inference
 ## 3.6 À trous and stride
