@@ -112,8 +112,7 @@
 ![table1](https://files.slack.com/files-pri/T1J7SCHU7-FD386CWBB/table1.png?pub_secret=cf6299bff5)
 
 ### 5.2.2 Thin feature maps for RoI warping
-![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD3L1A9RS/fig4.png?pub_secret=7ae0d22698)
-![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD3RRC2RY/table2.png?pub_secret=9d618713e6)
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD41S6ATX/fig4.png?pub_secret=be485289af)
 - thin feature map의 성능을 확인하기 위하여 R-FCN을 변형하여 실험
     - thin feature map을 통하여 feature map의 수를 3969개에서 490개로 줄임
     - 마지막 prediction layer를 fc layer로 바꿈
@@ -122,16 +121,22 @@
 - FPN을 사용할 경우, 효과적으로 feature를 통합할 수 있음
 
 ### 5.2.2.1 Large separable convolution
-
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FD3LC551S/table3.png?pub_secret=ba10fd6876)
+- separable convolution에서 large kernel을 사용하는 것이 더 좋은 성능
 
 ### 5.2.3 R-CNN subnet
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD3462E80/table4.png?pub_secret=3c0ef3353d)
 
 ## 5.3 Light-Head R-CNN: High Accuracy
+![table5](https://files.slack.com/files-pri/T1J7SCHU7-FD34CCPEU/table5.png?pub_secret=64cc2c144a)
+
 ## 5.4 Light-Head R-CNN: High Speed
+![table8](https://files.slack.com/files-pri/T1J7SCHU7-FD41VBPHT/table8.png?pub_secret=0c659c5bf8)
 
 -----
 
 # 6. Conclusion
+- two-stage detector임에도 light-head를 사용하여 속도가 빠르고, 성능도 좋음
 
 -----
 
