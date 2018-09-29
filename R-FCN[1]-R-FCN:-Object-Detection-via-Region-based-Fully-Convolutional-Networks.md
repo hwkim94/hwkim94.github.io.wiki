@@ -25,9 +25,9 @@
 # 5. Experiments
 ## 5.1 Experiments on PASCAL VOC
 ### 5.1.1 Comparisons with Other Fully Convolutional Strategies
-#### 5.1.1.1 Naïve Faster R-CNN
-#### 5.1.1.2 Class-specific RPN
-#### 5.1.1.3 R-FCN without position-sensitivity
+### 5.1.1.1 Naïve Faster R-CNN
+### 5.1.1.2 Class-specific RPN
+### 5.1.1.3 R-FCN without position-sensitivity
 
 ### 5.1.2 Comparisons with Faster R-CNN Using ResNet-101
 ### 5.1.3 On the Impact of Depth
