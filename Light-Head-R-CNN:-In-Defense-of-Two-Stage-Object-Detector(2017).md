@@ -65,10 +65,39 @@
     - RoI pooling
 
 ## 4.2 Light-Head R-CNN for Object Detection
+- 모델 크기에 따라 L, S로 version을 나눔
+    - L : high performance
+    - S : effectiveness and efficiency
+
 ### 4.2.1 Basic feature extractor
+- backbone network(basic feature extractor)
+    - L : ResNet-101
+    - S : Xception-like model
+
 ### 4.2.2 Thin feature maps
-### 4.2.3 R-CNN subnet
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD3REL2P4/fig3.png?pub_secret=2b503955fa)
+- 5-th convolution block에 separable convolution 적용
+    - $$K$$=15를 사용하여 receptive field가 넓어짐
+    - 연산량이 적어짐 
+
+### 4.2.3 R-CNN subnet(head)
+- 1개의 fc layer로 구성
+- 2개의 sibling fc layer로 이어짐
+    - bounding box regression
+    - label classification
+
 ### 4.2.4 RPN
+- 4-th convolution block의 feature map 사용
+- anchor box
+    - 15개 사용
+
+- NMS
+    - NMS를 통하여 overlapping proposal을 통합
+    - RoI wrapping을 하기 전에 proposal을 줄이는 역할
+
+- IoU threshold
+    - 0.7 이상 : positive label
+    - 0.3 이하 : negative label
 
 -----
 
