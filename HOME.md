@@ -371,6 +371,14 @@
     <td><a href="https://arxiv.org/abs/1701.06659">paper</a></td>
   </tr>
 
+  <tr>
+    <td>52</td>
+    <td>Light-Head R-CNN[1] Light-Head R-CNN: In Defense of Two Stage Object Detector(2017)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Light-Head-R-CNN:-In-Defense-of-Two-Stage-Object-Detector(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1711.07264">paper</a></td>
+  </tr>
+
+
 
 
 
