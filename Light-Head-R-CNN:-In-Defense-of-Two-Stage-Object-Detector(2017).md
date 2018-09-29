@@ -6,7 +6,7 @@
 -----
 
 # 2. Introduction
-![fig1]()
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD37VKG3B/fig1.png?pub_secret=f827238e50)
 - one-stage detector
     - bounding box와 label을 하나의 layer를 통해 예측
     - 빠르다는 장점
@@ -36,8 +36,25 @@
 -----
 
 # 4. Our Approach
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD41C3QS1/fig2.png?pub_secret=15f785aa9e)
 ## 4.1 Light-Head R-CNN
-### 4.1.1 R-CNN subnet
+- R-CNN subnet과 ROI warping으로 구성
+
+### 4.1.1 R-CNN subnet(head)
+- Faster R-CNN
+    - 각각의 RoI마다 2개의 fc layer를 가지므로 성능이 좋지만, 연산량이 많아서 속도가 느림
+    - 연산량을 줄이기 위하여 위치정보를 고려하지 않는 global average pooling을 사용
+
+- R-FCN
+    - 각각의 RoI마다 연산은 없기 때문에 Faster R-CNN보다 속도는 빠르지만, 성능이 좋지않음
+    - RoI-wise computation을 대신하여 많은 score map을 가지기 때문에 연산량이 결코 적지는 않음
+    - position-sensitive pooling 이후에 global average pooling을 사용 
+
+- Light-Head R-CNN
+    - Faster R-CNN과 R-FCN의 trade-off를 고려
+    - 가볍고 단순한 1개의 fc layer 사용
+
+
 ### 4.1.2 Thin feature maps for RoI warping
 
 ## 4.2 Light-Head R-CNN for Object Detection
