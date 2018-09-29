@@ -54,8 +54,15 @@
     - Faster R-CNN과 R-FCN의 trade-off를 고려
     - 가볍고 단순한 1개의 fc layer 사용
 
-
 ### 4.1.2 Thin feature maps for RoI warping
+- thin feature map
+    - RoI wrapping을 하기 전에 CNN을 통해 얇은(small channel number) feature map을 생성
+    - backbone network의 feature map이 아니라 생성된 얇은 feature map에 RoI wrapping
+    - 성능을 올려주며, 연산량을 절감하여 속도도 빨라짐
+
+- RoI warping
+    - RSRoI pooling
+    - RoI pooling
 
 ## 4.2 Light-Head R-CNN for Object Detection
 ### 4.2.1 Basic feature extractor
