@@ -103,11 +103,27 @@
 
 # 5. Experiments
 ## 5.1 Implementation Details
+- mini-batch = 2
+    - zero padding으로 크기를 맞춰줌
+- horizontal flipping
 
 ## 5.2 Ablation Experiments
 ### 5.2.1 Baselines
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FD386CWBB/table1.png?pub_secret=cf6299bff5)
+
 ### 5.2.2 Thin feature maps for RoI warping
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD3L1A9RS/fig4.png?pub_secret=7ae0d22698)
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD3RRC2RY/table2.png?pub_secret=9d618713e6)
+- thin feature map의 성능을 확인하기 위하여 R-FCN을 변형하여 실험
+    - thin feature map을 통하여 feature map의 수를 3969개에서 490개로 줄임
+    - 마지막 prediction layer를 fc layer로 바꿈
+
+- RSRoI Pooling을 위한 feature map의 수가 80% 정도 줄었지만, 성능은 비슷함
+- FPN을 사용할 경우, 효과적으로 feature를 통합할 수 있음
+
 ### 5.2.2.1 Large separable convolution
+
+
 ### 5.2.3 R-CNN subnet
 
 ## 5.3 Light-Head R-CNN: High Accuracy
