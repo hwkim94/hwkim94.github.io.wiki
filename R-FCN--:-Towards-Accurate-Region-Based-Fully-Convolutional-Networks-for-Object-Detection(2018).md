@@ -73,16 +73,32 @@
 -----
 
 # 5. Experiments
+- a`trous alogritm
+- OHEM
+- pre-trained ResNet
+
 ## 5.1 Ablation Experiments
+- Pascal VOC 2007+2012
+- MS COCO
+
+
 ### 5.1.1 Global Context Module
 #### 5.1.1.1 Global context information Design Choice
 ![table1-2-3](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3H0A/table2.png?pub_secret=8a729c61c9)
+- global context
+    - GCM의 kernel size $$k$$가 커질수록 global context를 잘 반영하기 때문에 좋은 성능을 보여줌
+    - GCM 대신 kernel size가 큰 일반적인 convolution을 적용해도 좋은 성능을 보여줌
+    - parameter 수가 영향을 미칠수도 있기 때문에 작은 kernel size의 filter를 stack했지만, 성능은 좋지 않음
+    - 즉, global context가 중요하다는 것을 알 수 있음
 
 #### 5.1.1.2 How does Global Context improve the performance
 ![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3150/fig5.png?pub_secret=31dc4c52ac)
+- 일반적인 kernel과 GCM을 비교했을 때, GCM의 feature map이 더 정확하다는 것을 알 수 있음
+- IoU threshold를 낮췄을 때 더 좋은 효과
 
 ### 5.1.2 Row-Column Max Pooling
 ![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3WHY/table4.png?pub_secret=530d1e6b38)
+- RCM pooling이 voting에 사용되는 score를 더 잘 선택
 
 ## 5.2 Pascal VOC
 ![table6-7](https://files.slack.com/files-pri/T1J7SCHU7-FD3V776M9/table6.png?pub_secret=f9f6d7d8e5)
@@ -97,7 +113,7 @@
 
 # 6. Conclusion
 - Global Context Module은 더 좋은 feature map을 추출하는 역할을 한다.
-- RCMPooling은 더 정확한 score를 추출하는 역할을 한다.
+- RCMPooling은 object의 score를 더 정확하게 추출하는 역할을 한다.
 
 -----
 
