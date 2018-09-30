@@ -34,8 +34,17 @@
 # 4. Our approach
 ![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD3A9FRNU/fig2.png?pub_secret=871767daaa)
 
-- RoI-wise subnetwrok
-    - 
+## 4.0 Architecture
+1. feature extraction by convolution
+2. region proposal using feature map of 1 by RPN
+3. Global Context Module using feature map of 1
+4. sibling 1x1 convolution using GCM feature map of 2
+    - box regression을 위한 feature : $$8 \times p \times p$$ channel 생성
+    - classification을 위한 feature : $$(C+1) \times p \times p$$ channel 생성
+    - $$p$$ = grid number 
+
+5. RCM pooling for each RoI
+
 
 
 ## 4.1 Global Context Module
