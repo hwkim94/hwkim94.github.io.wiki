@@ -5,7 +5,7 @@
 
 - R-FCN++
     - Global Context Module
-    - RCMPooling
+    - RCM pooling
 
 -----
 
@@ -39,17 +39,36 @@
 2. region proposal using feature map of 1 by RPN
 3. Global Context Module using feature map of 1
 4. sibling 1x1 convolution using GCM feature map of 2
+    - position-sensitive score map 생성 
     - box regression을 위한 feature : $$8 \times p \times p$$ channel 생성
     - classification을 위한 feature : $$(C+1) \times p \times p$$ channel 생성
     - $$p$$ = grid number 
 
-5. RCM pooling for each RoI
-
-
+5. position-sensitive RoI pooling
+6. RCM pooling 
 
 ## 4.1 Global Context Module
+- computation sharing을 위하여 RoI pooling을 score map에 적용
+    - 각 pixel의 score를 예측하는 것이 되는데, classification은 global context가 중요
+
+- GCM
+    - separable convolution
+    - time efficiency를 유지하며 global context를 반영
+    - $$k$$ 값이 커질수록 더 넓은 context를 반영 가능
+
+- Light-GCM
+    - separable convolution을 사용하더라도, 일반적인 convolution보다는 많은 연산량
+    - GCM의 규모를 줄이기 위하여 $$C_{mid}$$ 사용
+
 ## 4.2 Row-Column Max Pooling
 ![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD47SHXV3/fig3.png?pub_secret=0daab73964)
+- bounding box는 object로 꽉 채워져있지 않고, object와 background가 섞여있음
+    - 그냥 pooling을 해버리면 background가 예측한 class score 때문에 noise가 발생
+
+- RCM pooling
+    - position-sensitive RoI pooling 결과에 적용
+    - 각 row/column 별로 max pooling을 해준 결과를 추출
+    - 실제로 object가 있는 부분의 score만 classification에 활용
 
 -----
 
