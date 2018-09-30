@@ -387,10 +387,16 @@
 
   <tr>
     <td>54</td>
-    <td>R-FCN[2] R-FCN++: Towards Accurate Region-Based
-Fully Convolutional Networks for Object Detection(2018)</td>
+    <td>R-FCN[2] R-FCN++: Towards Accurate Region-Based Fully Convolutional Networks for Object Detection(2018)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/R-FCN--:-Towards-Accurate-Region-Based-Fully-Convolutional-Networks-for-Object-Detection(2018)">review</a></td>
     <td><a href="http://www.skicyyu.org/Paper/RFCN_plus_plus.pdf">paper</a></td>
+  </tr>
+
+  <tr>
+    <td>55</td>
+    <td>FPN[1] Feature Pyramid Networks for Object Detection(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Feature-Pyramid-Networks-for-Object-Detection(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1612.03144">paper</a></td>
   </tr>
 
 
