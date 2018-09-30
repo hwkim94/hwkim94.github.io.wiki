@@ -109,20 +109,27 @@
 
 # 5. Experiments
 ## 5.1 Experiments on PASCAL VOC
+- VOC 2007과 VOC 2012을 합쳐서 사용
+
 ### 5.1.1 Comparisons with Other Fully Convolutional Strategies
-### 5.1.1.1 Naïve Faster R-CNN
-### 5.1.1.2 Class-specific RPN
-### 5.1.1.3 R-FCN without position-sensitivity
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD387E6BA/table2.png?pub_secret=3c7303b05b)
 
 ### 5.1.2 Comparisons with Faster R-CNN Using ResNet-101
+![table3-4-5](https://files.slack.com/files-pri/T1J7SCHU7-FD3QDNEKE/table345.png?pub_secret=437ecbd6a2)
+
 ### 5.1.3 On the Impact of Depth
+![table](https://files.slack.com/files-pri/T1J7SCHU7-FD5AY1U4W/a.png?pub_secret=fc48d6743a)
+
 ### 5.1.4 On the Impact of Region Proposals
+![table](https://files.slack.com/files-pri/T1J7SCHU7-FD3SUUZ7D/b.png?pub_secret=6b7444971e)
 
 ## 5.2 Experiments on MS COCO
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FD3C7H1T3/table6.png?pub_secret=70716335ed)
 
 -----
 
 # 6. Conclusion and Future Work
+- image detection에서 FCN에 translation variance한 특성을 더해주는 것이 속도와 성능면에서 좋다.
 
 -----
 
