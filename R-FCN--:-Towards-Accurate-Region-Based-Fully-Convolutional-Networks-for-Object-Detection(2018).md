@@ -11,6 +11,16 @@
 
 # 2. Introduction
 ![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD5D05DF0/fig1.png?pub_secret=c33066fd26)
+- Faster R-CNN의 단점
+    - per-RoI computation이므로 proposal이 늘어나면 속도가 많이 느려짐
+    - 단순한 RoI pooling은 정보의 손실이 발생할 수 있음
+
+- R-FCN의 단점
+    - position-sensitive score map과 position-sensitive RoI pooling을 통하여 위치 정보를 지켜주지만, 너무 지역적인 정보에 치중하여 global context를 반영하지 못함
+
+- R-FCN++
+    - Global Context Module을 통해 kernel size의 크기를 키워 global context를 반영할 뿐만 아니라 kernel size를 키웠음에도 computation efficiency를 유지
+   - RCM pooling을 통하여, RoI에 포함된 background의 score noise를 제거하고 object의 score를 더 정확하게 추출
 
 -----
 
