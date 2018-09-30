@@ -38,19 +38,28 @@
 ## 5.1 Ablation Experiments
 ### 5.1.1 Global Context Module
 #### 5.1.1.1 Global context information Design Choice
-![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD47SJ4KX/fig4.png?pub_secret=534b3eb1c4)
+![table1-2-3](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3H0A/table2.png?pub_secret=8a729c61c9)
 
 #### 5.1.1.2 How does Global Context improve the performance
-![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FD3SFUXMJ/fig5.png?pub_secret=38ae285548)
+![fig5](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3150/fig5.png?pub_secret=31dc4c52ac)
 
 ### 5.1.2 Row-Column Max Pooling
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD42R3WHY/table4.png?pub_secret=530d1e6b38)
 
 ## 5.2 Pascal VOC
+![table6-7](https://files.slack.com/files-pri/T1J7SCHU7-FD3V776M9/table6.png?pub_secret=f9f6d7d8e5)
+
+### 5.2.1 Efficiency Study
+![table8](https://files.slack.com/files-pri/T1J7SCHU7-FD482R66R/table8.png?pub_secret=4d58da2b3c)
+
 ## 5.3 MS COCO
+![table-9-10-11](https://files.slack.com/files-pri/T1J7SCHU7-FD3SS6KLL/table9.png?pub_secret=834643d2ca)
 
 -----
 
 # 6. Conclusion
+- Global Context Module은 더 좋은 feature map을 추출하는 역할을 한다.
+- RCMPooling은 더 정확한 score를 추출하는 역할을 한다.
 
 -----
 
