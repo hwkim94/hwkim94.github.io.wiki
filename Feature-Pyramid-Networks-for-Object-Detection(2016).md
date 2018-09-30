@@ -34,8 +34,8 @@
 ## 6.2 Object Detection with Fast/Faster R-CNN
 ### 6.2.1 Fast R-CNN (on fixed proposals)
 ### 6.2.2 Faster R-CNN (on consistent proposals)
-#### 6.2.2.1 Sharing features
-#### 6.2.2.2 Running time
+### 6.2.2.1 Sharing features
+### 6.2.2.2 Running time
 
 ### 6.2.3 Comparing with COCO Competition Winners
 
