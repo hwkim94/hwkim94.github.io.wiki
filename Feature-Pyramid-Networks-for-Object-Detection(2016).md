@@ -52,3 +52,5 @@
 
 # 9. Reference
 - [https://arxiv.org/abs/1612.03144](https://arxiv.org/abs/1612.03144)
+- [http://jeonseoungseon.blogspot.com/2017/06/fpn.html](http://jeonseoungseon.blogspot.com/2017/06/fpn.html)
+- [https://medium.com/@lsrock125/feature-pyramid-networks-for-object-detection-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-e4e577c4b423](https://medium.com/@lsrock125/feature-pyramid-networks-for-object-detection-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-e4e577c4b423)
