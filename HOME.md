@@ -378,7 +378,12 @@
     <td><a href="https://arxiv.org/abs/1711.07264">paper</a></td>
   </tr>
 
-
+  <tr>
+    <td>53</td>
+    <td>R-FCN[1] R-FCN: Object Detection via Region based Fully Convolutional Networks(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/R-FCN%5B1%5D-R-FCN:-Object-Detection-via-Region-based-Fully-Convolutional-Networks(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1605.06409">paper</a></td>
+  </tr>
 
 
 
