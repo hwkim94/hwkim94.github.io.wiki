@@ -1,12 +1,26 @@
 # 1. Abstract
+- feature pyramid
+    - 다양한 scale의 object를 찾기 위한 방법
+    - 하지만, 연산이 많다는 단점이 존재
+
+- FPN(Feature Pyramid Network)
+    - top-down architecture with lateral connection 사용
 
 -----
 
 # 2. Introduction
+![fig1]()
+- Featurized image pyramid
+- Single feature map
+- Pyramidal feature hierarchy
+- Feature Pyramid Network
 
 -----
 
 # 3. Related Work
+- Hand-engineered features and early neural networks
+- Deep ConvNet object detectors
+- Methods using multiple layers
 
 -----
 
