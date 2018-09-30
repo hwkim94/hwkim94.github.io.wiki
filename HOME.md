@@ -401,6 +401,13 @@ Fully Convolutional Networks for Object Detection(2018)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Pervasive-Attention:-2D-Convolutional-Neural-Networks-for-Sequence-to-Sequence-Prediction(2018)">review</a></td>
     <td><a href="https://arxiv.org/abs/1808.03867">paper</a></td>
   </tr>
+
+  <tr>
+    <td></td>
+    <td>Memory Network[3] Key Value Memory Networks for Directly Reading Documents(2016)</td>
+    <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Key-Value-Memory-Networks-for-Directly-Reading-Documents(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1606.03126">paper</a></td>
+  </tr>
 </table>
 
 <table>
