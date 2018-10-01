@@ -9,7 +9,7 @@
 -----
 
 # 2. Introduction
-![fig1]()
+![fig1-2]()
 - Featurized image pyramid
     - hand-engineered feature를 사용하여 pyramid 구성하기 때문에 다양한 scale에 대하여 학습
     - 각 level에서 독립적으로 feature를 추출하여 object detection
@@ -26,6 +26,7 @@
 
 - Feature Pyramid Network
     - top-down pathway과 lateral connection을 이용하여 저해상도와 고해상도를 묶음
+    - 각 level에서 독립적으로 feature를 추출하여 object detection
     - multi-scale feature representation을 효율적으로 사용
 
 -----
@@ -39,7 +40,11 @@
 
 # 4. Feature Pyramid Networks
 ## 4.1 Bottom-up pathway
+- 위의 level로 올라갈수록 scale이 작아지며, semantic 정보를 압축하는 역할
+
 ## 4.2 Top-down pathway and lateral connections
+![fig3]()
+-
 
 -----
 
@@ -51,12 +56,38 @@
 -----
 
 # 6. Experiments on Object Detection
+- MS COCO
+- pre-trained ResNet
+
 ## 6.1 Region Proposal with RPN
+- synchronized SGD
+- mini-batch = 2
+
 ### 6.1.1 Ablation Experiments
+![table1]()
+
 ### 6.1.1.1 Comparisons with baselines
+- RPN에 single layer를 하나 더 사용하는 것은 큰 효과가 없음
+    - coarser resolutions과 stronger semantics의 trade-off 때문
+    - 다양한 scale을 제공하는 FPN이 효율적
+
 ### 6.1.1.2 How important is top-down enrichment?
+- top-down pathway를 제거하고, bottom-up pathway에서 낮은 level의 feature map을 재사용
+    - level마다 semantic gap이 존재하기 때문에 큰 영향을 미치지 못함
+
 ### 6.1.1.3 How important are lateral connections?
+- lateral connection을 삭제
+    - down sampling과 up sampling을 여러 번 했기 때문에 location정보가 부정확함
+    - lateral connection이 있어야 bottom-up pathway의 위치정보가 잘 전달됨
+
 ### 6.1.1.4 How important are pyramid representations?
+- top-down pathway의 마지막 feature map으로만 예측
+    - baseline보다는 좋은 성능을 보여주지만, FPN보다는 안좋은 성능
+    - scale 변화에 덜 robust하기 때문
+
+- anchor box의 개수를 늘림
+    - anchor box의 종류와 크기를 다양하게 사용해도 성능의 큰 향상은 없음
+    - 즉, 단순히 anchor box를 늘리는 것만으로는 성능을 올리는 것이 힘듦
 
 ## 6.2 Object Detection with Fast/Faster R-CNN
 ### 6.2.1 Fast R-CNN (on fixed proposals)
