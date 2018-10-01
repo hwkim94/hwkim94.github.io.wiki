@@ -9,7 +9,7 @@
 -----
 
 # 2. Introduction
-![fig1-2]()
+![fig1-2](https://files.slack.com/files-pri/T1J7SCHU7-FD3M2N37T/fig1.png?pub_secret=c4e775a100)
 - Featurized image pyramid
     - hand-engineered feature를 사용하여 pyramid 구성하기 때문에 다양한 scale에 대하여 학습
     - 각 level에서 독립적으로 feature를 추출하여 object detection
@@ -43,7 +43,7 @@
 - 위의 level로 올라갈수록 scale이 작아지며, semantic 정보를 압축하는 역할
 
 ## 4.2 Top-down pathway and lateral connections
-![fig3]()
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD46B4WKV/fig3.png?pub_secret=5053473391)
 -
 
 -----
@@ -64,7 +64,7 @@
 - mini-batch = 2
 
 ### 6.1.1 Ablation Experiments
-![table1]()
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FD43WHYNQ/table1.png?pub_secret=8928a1f3fd)
 
 ### 6.1.1.1 Comparisons with baselines
 - RPN에 single layer를 하나 더 사용하는 것은 큰 효과가 없음
@@ -91,27 +91,28 @@
 
 ## 6.2 Object Detection with Fast/Faster R-CNN
 ### 6.2.1 Fast R-CNN (on fixed proposals)
-![table2]()
+![table2](https://files.slack.com/files-pri/T1J7SCHU7-FD3H37DSL/table2.png?pub_secret=852f6e9eb4)
 
 ### 6.2.2 Faster R-CNN (on consistent proposals)
-![table3]()
+![table3](https://files.slack.com/files-pri/T1J7SCHU7-FD43WLUSY/table3.png?pub_secret=4de1ce7373)
 
 ### 6.2.2.1 Sharing features
-![table5]()
+![table5](https://files.slack.com/files-pri/T1J7SCHU7-FD5ATCMP1/table5.png?pub_secret=c7e9df5784)
 
 ### 6.2.2.2 Running time
 - 기존의 모델보다 느리기는 하지만, 큰 차이는 없음
 
 ### 6.2.3 Comparing with COCO Competition Winners
-![table4]()
+![table4](https://files.slack.com/files-pri/T1J7SCHU7-FD46BARS7/table4.png?pub_secret=d2edd404cf)
 
 -----
 
 # 7. Extensions: Segmentation Proposals
+![fig4](https://files.slack.com/files-pri/T1J7SCHU7-FD46BDB51/fig4.png?pub_secret=4c55908b1f)
 - segmentation proposal을 만들기 위하여 FPN을 사용
 
 ## 7.1 Segmentation Proposal Results
-![table6]()
+![table6](https://files.slack.com/files-pri/T1J7SCHU7-FD5KUA6SJ/table6.png?pub_secret=0f2960169a)
 
 -----
 
