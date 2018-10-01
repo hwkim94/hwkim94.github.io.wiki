@@ -59,7 +59,26 @@
 
 # 5. Applications
 ## 5.1 Feature Pyramid Networks for RPN
+- RPN을 위하여 3x3 conv와 sibling 1x1 conv을 각 level에 추가 구성
+    - 즉, 각 level의 feature마다 bounding box regression과 label classification 사용
+
+- 각각의 $$P_k$$에 single scale anchor box를 사용
+    - 작은 feature map에는 작은 anchor box, 큰 feature map에는 큰 anchor box 적용
+
+- IoU threshold
+    - 0.7 이상 : positive
+    - 0.3 이하 : negative
+
+- sharing parameter
+    - sibling 1x1 conv의 paramter를 모든 FPN이 공유
+
 ## 5.2 Feature Pyramid Networks for Fast R-CNN
+- Faster R-CNN with FPN
+    - 기존에는 single scale feature map을 사용하여 bounding box regression과 label classification
+    - RoI pooling 이후에 FPN을 적용
+
+- sharing parameter
+    - sibling 1x1 conv의 paramter를 모든 FPN이 공유
 
 -----
 
@@ -133,3 +152,4 @@
 - [https://arxiv.org/abs/1612.03144](https://arxiv.org/abs/1612.03144)
 - [http://jeonseoungseon.blogspot.com/2017/06/fpn.html](http://jeonseoungseon.blogspot.com/2017/06/fpn.html)
 - [https://medium.com/@lsrock125/feature-pyramid-networks-for-object-detection-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-e4e577c4b423](https://medium.com/@lsrock125/feature-pyramid-networks-for-object-detection-%EB%85%BC%EB%AC%B8%EC%9D%BD%EA%B8%B0-e4e577c4b423)
+- [https://medium.com/@jonathan_hui/understanding-feature-pyramid-networks-for-object-detection-fpn-45b227b9106c](https://medium.com/@jonathan_hui/understanding-feature-pyramid-networks-for-object-detection-fpn-45b227b9106c)
