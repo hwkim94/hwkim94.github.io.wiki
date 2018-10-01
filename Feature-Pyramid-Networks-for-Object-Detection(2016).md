@@ -40,14 +40,22 @@
 
 # 4. Feature Pyramid Networks
 ## 4.1 Bottom-up pathway
-- 위의 level로 올라갈수록 scale이 작아지며, semantic 정보를 압축하는 역할
+- Bottom-up pathway
+    - 위의 level로 올라갈수록 scale이 작아지며, semantic 정보를 압축하는 역할
+    - 각 level은 convolution block 혹은 res block으로 이루질 수 있음
+    - 각 level의 마지막 layer를 각각 $$C_2$$, $$C_3$$, $$C_4$$, $$C_5$$라고 함
 
 ## 4.2 Top-down pathway and lateral connections
 ![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD46B4WKV/fig3.png?pub_secret=5053473391)
--
+- Top-down pathway
+    - upsampling을 통해서 고해상도의  semantic feature를 추출
+    - $$C_2$$, $$C_3$$, $$C_4$$, $$C_5$$와 대응되는 layer를 각각 $$P_2$$, $$P_3$$, $$P_4$$, $$P_5$$라고 함
+
+- lateral connection
+    - spatial 정보가 정확한 bottom-up feature와 semantic 정보가 정확한 top-down feature를 합치는 역할
+    - element-wise addition
 
 -----
-
 
 # 5. Applications
 ## 5.1 Feature Pyramid Networks for RPN
