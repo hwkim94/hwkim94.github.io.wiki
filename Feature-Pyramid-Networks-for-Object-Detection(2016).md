@@ -77,12 +77,14 @@
 
 ## 5.2 Feature Pyramid Networks for Fast R-CNN
 ![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD5M2C4FQ/fig3.png?pub_secret=35d833eb47)
-- Fast R-CNN with FPN
-    - 기존에는 single scale feature map을 사용하여 bounding box regression과 label classification
-    - RoI pooling 이후에 FPN을 적용
-
-- sharing parameter
-    - sibling 1x1 conv의 paramter를 모든 FPN이 공유
+1. FPN을 통해 다양한 scale의 feature map 추출
+2. 가장 해상도가 높은 feature map을 이용하여 RPN 적용
+3. 각 region proposal을 적당한 크기의 feature map $$P_k$$에 적용
+    - $$k$$ = $$\left \lfloor k_0 + log_2 (\sqrt{wh}/224) \right \rfloor$$
+    - $$(w,h)$$ = width and height of RoI
+    - $$224$$ = size of input image
+4. RoI pooling
+5. bounding box regression and label classification
 
 -----
 
