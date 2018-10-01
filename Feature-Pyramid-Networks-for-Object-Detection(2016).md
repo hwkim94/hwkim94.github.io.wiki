@@ -91,20 +91,32 @@
 
 ## 6.2 Object Detection with Fast/Faster R-CNN
 ### 6.2.1 Fast R-CNN (on fixed proposals)
+![table2]()
+
 ### 6.2.2 Faster R-CNN (on consistent proposals)
+![table3]()
+
 ### 6.2.2.1 Sharing features
+![table5]()
+
 ### 6.2.2.2 Running time
+- 기존의 모델보다 느리기는 하지만, 큰 차이는 없음
 
 ### 6.2.3 Comparing with COCO Competition Winners
+![table4]()
 
 -----
 
 # 7. Extensions: Segmentation Proposals
+- segmentation proposal을 만들기 위하여 FPN을 사용
+
 ## 7.1 Segmentation Proposal Results
+![table6]()
 
 -----
 
 # 8. Conclusion
+- multi-scale representation을 사용하는 것이 성능에 좋다.
 
 -----
 
