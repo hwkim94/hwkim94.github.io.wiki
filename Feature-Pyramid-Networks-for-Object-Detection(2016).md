@@ -11,9 +11,22 @@
 # 2. Introduction
 ![fig1]()
 - Featurized image pyramid
+    - hand-engineered feature를 사용하여 pyramid 구성하기 때문에 다양한 scale에 대하여 학습
+    - 각 level에서 독립적으로 feature를 추출하여 object detection
+    - 하지만, 연산량과 시간 관점에서 비효율적이며 현실에 적용하기 어려움
+
 - Single feature map
+    - conv layer가 scale 변화에 robust하기 때문에, conv layer를 통해서 feature를 압축
+    - 하지만, multi-scale feature representation을 사용하지 않으므로 성능이 부족
+
 - Pyramidal feature hierarchy
+    - 서로 다른 scale의 feature map을 사용하여 multi-scale feature representation 추출
+    - 각 level에서 독립적으로 feature를 추출하여 object detection
+    - 하지만, 이미 계산되어 있는 higher-resolution map을 재사용하지 않음
+
 - Feature Pyramid Network
+    - top-down pathway과 lateral connection을 이용하여 저해상도와 고해상도를 묶음
+    - multi-scale feature representation을 효율적으로 사용
 
 -----
 
