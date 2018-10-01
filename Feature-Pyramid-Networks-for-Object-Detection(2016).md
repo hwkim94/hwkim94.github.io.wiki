@@ -39,6 +39,8 @@
 -----
 
 # 4. Feature Pyramid Networks
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FD4ACF7FC/fig1.png?pub_secret=11da5176d3)
+
 ## 4.1 Bottom-up pathway
 - Bottom-up pathway
     - 위의 level로 올라갈수록 scale이 작아지며, semantic 정보를 압축하는 역할
@@ -59,6 +61,7 @@
 
 # 5. Applications
 ## 5.1 Feature Pyramid Networks for RPN
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FD4ACGDMY/fig2.png?pub_secret=cea062a073)
 - RPN을 위하여 3x3 conv와 sibling 1x1 conv을 각 level에 추가 구성
     - 즉, 각 level의 feature마다 bounding box regression과 label classification 사용
 
@@ -73,7 +76,8 @@
     - sibling 1x1 conv의 paramter를 모든 FPN이 공유
 
 ## 5.2 Feature Pyramid Networks for Fast R-CNN
-- Faster R-CNN with FPN
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD4ACJ75Y/fig3.png?pub_secret=8a1b721c75)
+- Fast R-CNN with FPN
     - 기존에는 single scale feature map을 사용하여 bounding box regression과 label classification
     - RoI pooling 이후에 FPN을 적용
 
