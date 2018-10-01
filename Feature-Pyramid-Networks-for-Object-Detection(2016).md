@@ -76,7 +76,7 @@
     - sibling 1x1 conv의 paramter를 모든 FPN이 공유
 
 ## 5.2 Feature Pyramid Networks for Fast R-CNN
-![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD4ACJ75Y/fig3.png?pub_secret=8a1b721c75)
+![fig3](https://files.slack.com/files-pri/T1J7SCHU7-FD5M2C4FQ/fig3.png?pub_secret=35d833eb47)
 - Fast R-CNN with FPN
     - 기존에는 single scale feature map을 사용하여 bounding box regression과 label classification
     - RoI pooling 이후에 FPN을 적용
