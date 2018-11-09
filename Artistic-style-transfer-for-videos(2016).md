@@ -75,13 +75,13 @@
 - 인접한 장면의 일관성을 위해서 연속된 두 frame에 penalty를 부여
     - 이를 위해서는 물체가 사라진건지 아닌지에 대한 것과 motion에 대한 detection이 필요
 
-- disocclusion object(두 frame에서의 위치가 맞물리지 않는, 즉, 물체의 모양이나 위치가 바뀌는 object)
+- disocclusion object(가려지지 않은 object,즉, 화면에 지속적으로 존재하는 object)
     - object disocclusion을 판단 위하여 forward/backward 방형의 optical flow를 확인
+    - disocclusion이 발생하지 않는 area는 forward/backward 방형의 optical flow가 거의 반대이기 때문에, disocclusion인 부분은 아래의 부등식이 성립
     - $$\mid \tilde{w} + \hat{w} {\mid}^2 $$ > $$0.01 ( \mid \tilde{w} {\mid}^2 + \mid \hat{w} {\mid}^2) + 0.5$$
     - $$w$$ = $$(u,v)$$ = forward 방향의 optical flow
     - $$\hat{w}$$ = $$(\hat{u}, \hat{v})$$ = backward 방향의 optical flow
     - $$\tilde{w}(x,y)$$ = $$w((x,y) + \hat{w}(x,y))$$
-    - disocclusion이 발생하지 않는 area는 forward/backward 방형의 optical flow가 거의 반대이기 때문에, disocclusion인 부분은 위의 부등식이 성립
 
 - motion boundary
     - $$\mid \bigtriangledown \hat{u} {\mid}^2 + \mid \bigtriangledown \hat{v} {\mid}^2$$ > $$0.01\mid \hat{w} {\mid}^2 + 0.002$$
