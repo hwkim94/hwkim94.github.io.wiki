@@ -34,6 +34,24 @@
 -----
 
 # 4. Style Transfer in still images
+- content loss
+    - CNN을 통해 output의 feature map이 content image와 비슷해지도록 함
+    - $$L_{content}$$ = $$\sum_{l \in #layers} \frac{1}{N_l M_l} \sum_{i,j} (F_{ij}^l - P_{ij}^l)^2$$
+    - $$N_l, M_l$$ = size of $$l$$-th layer feature map
+    - $$F_{ij}^l$$ = original image를 layer에 통과시켰을 때, output의 각 pixel값
+    - $$P_{ij}^l$$ = generated image를 layer에 통과시켰을 때, output의 각 pixel값
+    - 즉, 각 layer마다 content image와 generated image의 모양(content)가 얼마나 차이나는지를 loss로 사용
+
+- style loss
+    - output과 style image의 correlation을 통해 style이 비슷하도록 encoding
+    - $$L_{style}$$ = $$\sum_{l \in #layers} \frac{1}{N_l^2 M_l^2} \sum_{i,j} (G_{ij}^l - A_{ij}^l)^2$$
+    - $$N_l, M_l$$ = size of $$l$$-th layer feature map
+    - $$A_{ij}^l$$ = $$\sum_{k=1}^{M_l} S_{ik}^l S_{jk}^l$$ = style image의 Gram Matrix
+    - $$G_{ij}^l$$ = $$\sum_{k=1}^{M_l} F_{ik}^l F_{jk}^l$$ = gernerated image의 Gram Matrix
+    - 즉, 각 layer마다 content image와 generated image의 style이 얼마나 차이나는지를 loss로 사용
+
+- total loss
+    - &&L_total&& = &&\alpha L_{content} + \beta L_{style}&&
 
 -----
 
