@@ -68,9 +68,36 @@
 
 - optical flow 적용
     - original image의 frame에서 측정된 optical flow field를 $$i$$-th generated image에 적용하여 $$(i+1)$$-th frame의 initialization로 사용
-
+    - $$x^(i+1)$$ = $$\omega_i^{i+1} (x^i)$$
+    - $$\omega$$ = optical flow field
+   
 ## 5.2 Temporal consistency loss
+- 인접한 장면의 일관성을 위해서 연속된 두 frame에 penalty를 부여
+    - 이를 위해서는 물체가 사라진건지 아닌지에 대한 것과 motion에 대한 detection이 필요
 
+- disocclusion object(두 frame에서의 위치가 맞물리지 않는, 즉, 물체의 모양이나 위치가 바뀌는 object)
+    - object disocclusion을 판단 위하여 forward/backward 방형의 optical flow를 확인
+    - $$\mid \tilde{w} + \hat{w} {\mid}^2 $$ > $$0.01 ( \mid \tilde{w} {\mid}^2 + \mid \hat{w} {\mid}^2) + 0.5$$
+    - $$w$$ = $$(u,v)$$ = forward 방향의 optical flow
+    - $$\hat{w}$$ = $$(\hat{u}, \hat{v})$$ = backward 방향의 optical flow
+    - $$\tilde{w}(x,y)$$ = $$w((x,y) + \hat{w}(x,y))$$
+    - disocclusion이 발생하지 않는 area는 forward/backward 방형의 optical flow가 거의 반대이기 때문에, disocclusion인 부분은 위의 부등식이 성립
+
+- motion boundary
+    - $$\mid \bigtriangledown \hat{u} {\mid}^2 + \mid \bigtriangledown \hat{v} {\mid}^2$$ > $$0.01\mid \hat{w} {\mid}^2 + 0.002$$
+    - 위의 공식을 이용하여 motion detection을 함
+
+- temporal consistency loss
+    - frame에서 optical flow가 변화없는 곳에 적용되어 deviation에 penalty를 적용
+    - $$L_{temporal}(x, z, c)$$ = $$\frac{1}{D} \sum_{D}^{k=1} c_k \cdot (x_k - z_k)^2$$
+    - $$c$$ = per-pixel weight $$\in [0,1]^D$$ 
+    - $$D$$ = $$W \times H \times C$$
+
+- short-term loss
+    - $$L_{short-term}^i$$ = $$\alpha L_{content}^i + \beta L_{style}^i + \gamma L_{temporal}_{i-1}^i$$
+    - $${L_{temporal}}_{i-1}^i$$ = $$L_{temporal}(x^i, \omega_{i-1}^{i} (x^{i-1}), c^{(i-1,i)})$$
+    - $$c^{(i-1,i)}$$= disoclussion 혹은 motion boundary가 있는 곳은 0, 아니면 1
+    - $$\omega_{i-1}^{i}$$ = optical flow field from $$(i-1)$$-th frame to $$i$$-th frmae
 
 ## 5.3 Long-term consistency
 
