@@ -97,10 +97,19 @@
     - $$L_{short-term}^i$$ = $$\alpha L_{content}^i + \beta L_{style}^i + \gamma L_{temporal}_{i-1}^i$$
     - $${L_{temporal}}_{i-1}^i$$ = $$L_{temporal}(x^i, \omega_{i-1}^{i} (x^{i-1}), c^{(i-1,i)})$$
     - $$c^{(i-1,i)}$$= disoclussion 혹은 motion boundary가 있는 곳은 0, 아니면 1
-    - $$\omega_{i-1}^{i}$$ = optical flow field from $$(i-1)$$-th frame to $$i$$-th frmae
+    - $$\omega_{i-1}^{i}$$ = optical flow field from $$(i-1)$$-th frame to $$i$$-th frame
 
-## 5.3 Long-term consistency
+## 5.3 Long-term consistency loss
+- 물체가 가려졌다가(occluded) 다시 등장하는(disoccluded) 경우, style이 변하는 문제가 발생
+    - previous frame만 확인하는 것이 아니라, 더 멀리 있는 frame도 확인할 수 있는 long-term loss 적용
 
+- long-term loss
+    - $$L_{long-term}^i$$ = $$\alpha L_{content}^i + \beta L_{style}^i + \gamma \sum_{j \in J} L_{temporal}_{i-j}^i$$
+    - $${L_{temporal}}_{i-j}^i$$ = $$L_{temporal}(x^i, \omega_{i-j}^{i} (x^{i-j}), c_{long}^{(i-j,i)})$$
+    - $$J$$ = $$i$$-th frame이 고려해야하는 frame의 index set
+    - $$c_{long}^{(i-j,i)}$$ = $$max(c^(i-j, i) - \sum_k c^{(i-k), i}, 0)$$
+
+- 우선 short-term loss를 적용한 후, long-term loss 적용
 
 ## 5.4 Multi-pass algorithm
 
