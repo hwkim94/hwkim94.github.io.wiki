@@ -1,4 +1,5 @@
 # 1. Abstract
+- 연속적이고 안정적인 video style transfer를 위한 새로운 initialization과 loss 제안
 
 -----
 
@@ -7,6 +8,8 @@
 -----
 
 # 3. Related Work
+- Style transfer using deep networks
+- Painted animations
 
 -----
 
