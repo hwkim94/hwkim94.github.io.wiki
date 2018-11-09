@@ -7,11 +7,22 @@
 - style transfer for image
     - content image와 style image에 CNN을 적용
 
-- style transfer for video
-    - 일반적인 style transfer를 video의 frame에 각각 적용하면 frame별로 다르게 학습되어 discontinuous하기 때문에 stable하지 않다는 문제 발생
+## 2.1 style transfer for video
+- 일반적인 style transfer를 video의 frame에 각각 적용하면 frame별로 다르게 학습되어 discontinuous하기 때문에 stable하지 않다는 문제 발생
+
+- temporal consistency
     - 자연스러운(smooth) 장면 전환(frame transition)을 위해서 두 frame의 deviation(편차)에 penalty를 적용
+    - 단순한 image의 deviation에 편차에 penalty를 적용하는 것이 아니라, point trajectory에 penalty를 적용
+    - 즉, frame에서 사라진 물체에 대해서는 penalty를 적용하지 않고, 계속 화면에 존재하는(trajectory에 존재하는) 물체에만 penalty 적용
 
+- long-term consistency
+    - 만약 어떤 물체가 화면에 가려졌다가(occuluded) 다시 등장하게 된다면, 그 부분의 style이 기본과는 다르게 새로 학습되는 문제 발생
+    - long term motion estimate를 통해 물체의 재등장시 frame간의 style을 같게 유지해줌
 
+- multi-pass algorithm
+    - image의 boundary에 content image에 없는 artifact(물체)가 생기는 경우가 존재
+    - image에서는 크게 상관이 없지만, video에서는 카메라가 움직이면서 기존의 content와 증폭되기 때문에 문제가 발생
+    - video의 forward/backward 방향을 번갈아가며 처리하는 multi-pass algorithm 방식으로 해결
 
 -----
 
