@@ -5,7 +5,11 @@
 
 # 2. Introduction
 - style transfer for image
-    -
+    - content image와 style image에 CNN을 적용
+
+- style transfer for video
+    - 일반적인 style transfer를 video의 frame에 각각 적용하면 frame별로 다르게 학습되어 discontinuous하기 때문에 stable하지 않다는 문제 발생
+    - 자연스러운(smooth) 장면 전환(frame transition)을 위해서 두 frame의 deviation(편차)에 penalty를 적용
 
 
 
