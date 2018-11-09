@@ -401,7 +401,7 @@
 
   <tr>
     <td>56</td>
-    <td>Style Transfer[1] Artistic style transfer for videos(2016)</td>
+    <td>Video Style Transfer[1] Artistic style transfer for videos(2016)</td>
     <td><a href="https://github.com/hwkim94/hwkim94.github.io/wiki/Artistic-style-transfer-for-videos(2016)">review</a></td>
     <td><a href="https://arxiv.org/abs/1604.08610">paper</a></td>
   </tr>
