@@ -11,9 +11,12 @@
 ![fig1]()
 - 일반적인 style transfer를 video의 frame에 각각 적용하면 frame별로 다르게 학습되어 discontinuous하기 때문에 stable하지 않다는 문제 발생
 
+- white noise feature map
+    - white noise로 부터 generated image를 생성
+
 - temporal consistency
     - 자연스러운(smooth) 장면 전환(frame transition)을 위해서 두 frame의 deviation(편차)에 penalty를 적용
-    - 단순한 image의 deviation에 편차에 penalty를 적용하는 것이 아니라, point trajectory에 penalty를 적용
+    - 단순한 image의 deviation에 편차에 penalty를 적용하는 것이 아니라, point trajectory에 penalty를 적용하는 optical flow 기법 사용
     - 즉, frame에서 사라진 물체에 대해서는 penalty를 적용하지 않고, 계속 화면에 존재하는(trajectory에 존재하는) 물체에만 penalty 적용
 
 - long-term consistency
@@ -57,8 +60,21 @@
 
 # 5. Style Transfer in videos
 ## 5.1 Short-term consistency by initialization
+- 만약 연속적인 frame이 각각 다른 Gaussian noise로 부터 initialization될 경우, 두 frame이 서로 다른 local minima로 수렴하여 flickering 문제(같은 부분에 다른 style이 적용되는 문제)가 발생
+
+- $$i$$-th generated image를 $$(i+1)$$-th frame의 initialization로 사용
+    - 변화가 없는 부분은 그대로 style이 적용되고, 새로 등장하거나 변화되는 부분은 새롭게 학습
+    - 하지만, motion이 있는 경우에는 움직이는 부분에 initialization이 부정확하게 되는 문제가 발생
+
+- optical flow 적용
+    - original image의 frame에서 측정된 optical flow field를 $$i$$-th generated image에 적용하여 $$(i+1)$$-th frame의 initialization로 사용
+
 ## 5.2 Temporal consistency loss
+
+
 ## 5.3 Long-term consistency
+
+
 ## 5.4 Multi-pass algorithm
 
 -----
@@ -78,3 +94,4 @@
 
 # 8. Reference
 - [https://arxiv.org/abs/1604.08610](https://arxiv.org/abs/1604.08610)
+- [https://en.wikipedia.org/wiki/Optical_flow](https://en.wikipedia.org/wiki/Optical_flow)
