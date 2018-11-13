@@ -8,7 +8,7 @@
     - content image와 style image에 CNN을 적용
 
 ## 2.1 style transfer for video
-![fig1]()
+![fig1](https://files.slack.com/files-pri/T1J7SCHU7-FE1C825HP/fig1.png?pub_secret=6d437b8dbd)
 - 일반적인 style transfer를 video의 frame에 각각 적용하면 frame별로 다르게 학습되어 discontinuous하기 때문에 stable하지 않다는 문제 발생
 
 - white noise feature map
@@ -112,7 +112,7 @@
 - 우선 short-term loss를 적용한 후, long-term loss 적용
 
 ## 5.4 Multi-pass algorithm
-![fig2]()
+![fig2](https://files.slack.com/files-pri/T1J7SCHU7-FE20LQ1L2/fig2.png?pub_secret=6f04b8f0ea)
 - boundary가 다른 부분에 비해 학습이 잘 되지 않는다는 문제가 존재
     - camera가 움직이면서 image boundary가 화면의 중심으로 오게 될 경우, 낮은 quality의 output을 보여줌 
     - image sequence를 다양한 방향과, multiple-pass로 학습을 시키는 방식으로 해결
@@ -124,7 +124,7 @@
 
 # 6. Experiments
 ## 6.1 Implementation details
-![style transfer]()
+![style transfer](https://files.slack.com/files-pri/T1J7SCHU7-FE26GTPEZ/style_transfer.png?pub_secret=6ff8e50db7)
 - 기존의 style transfer처럼 VGG-19 기반의 model
     - $$relu4-2$$의 output을 content loss에 사용
     - $$relu1-1$$, $$relu2-1$$, $$relu3-1$$, $$relu4-1$$, $$relu5-1$$의 output을 style loss에 사용
@@ -156,11 +156,10 @@
     - 병렬처리 가능
 
 ## 6.2 Short-term consistency
-![table1]()
-
+![table1](https://files.slack.com/files-pri/T1J7SCHU7-FE26H0SKF/table1.png?pub_secret=444586bd03)
 
 ## 6.3 Long-term consistency and multi-pass algorithm
-![fig3-4]()
+![fig3-4](https://files.slack.com/files-pri/T1J7SCHU7-FE32458DV/fig3.png?pub_secret=477d3fd450)
 
 -----
 
