@@ -118,7 +118,9 @@
     - image sequence를 다양한 방향과, multiple-pass로 학습을 시키는 방식으로 해결
 
 - multiple-pass algorithm
-
+    - 우선 각 frame을 독립적으로 학습시킨 후, non-disoccluded한 image끼리 섞어서 optimization
+    - 이때, optimization은 forward/backward 방향 모두에 대해서 학습
+    - ![image](https://files.slack.com/files-pri/T1J7SCHU7-FE3CM2S4W/1.png?pub_secret=076b767ddf)
 
 -----
 
