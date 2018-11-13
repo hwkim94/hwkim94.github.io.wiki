@@ -25,7 +25,7 @@
 
 - multi-pass algorithm
     - image의 boundary에 content image에 없는 artifact(물체)가 생기는 경우가 존재
-    - image에서는 크게 상관이 없지만, video에서는 카메라가 움직이면서 기존의 content와 증폭되기 때문에 문제가 발생
+    - image에서는 크게 상관이 없지만, video에서는 중앙쪽으로 카메라가 움직이면서 기존의 content와 증폭되는 문제 발생
     - video의 forward/backward 방향을 번갈아가며 처리하는 multi-pass algorithm 방식으로 해결
 
 -----
