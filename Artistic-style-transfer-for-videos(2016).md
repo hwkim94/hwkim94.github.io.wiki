@@ -134,7 +134,9 @@
     - 처음 image에는 2000~3000 iteration, 그 이후의 image는 400~800 iteration
 
 - parameter for loss
-    - $$\alpha$$ = 1, $$\beta$$ = 20, $$\gamma$$ = 200
+    - $$\alpha$$ = 1, $$\beta$$ = 20, $$\gamma$$ = 200 for $$350 \times 450$$
+    - $$\alpha$$ = 1, $$\beta$$ = 40, $$\gamma$$ = 200 for $$768 \times 432$$
+    - $$\alpha$$ = 1, $$\beta$$ = 100, $$\gamma$$ = 400 for $$1024 \times 436$$
 
 - multi-pass algorithm
     - $$\delta$$ = 0.5
