@@ -112,22 +112,65 @@
 - 우선 short-term loss를 적용한 후, long-term loss 적용
 
 ## 5.4 Multi-pass algorithm
+![fig2]()
+- boundary가 다른 부분에 비해 학습이 잘 되지 않는다는 문제가 존재
+    - camera가 움직이면서 image boundary가 화면의 중심으로 오게 될 경우, 낮은 quality의 output을 보여줌 
+    - image sequence를 다양한 방향과, multiple-pass로 학습을 시키는 방식으로 해결
+
+- multiple-pass algorithm
+
 
 -----
 
 # 6. Experiments
 ## 6.1 Implementation details
+![style transfer]()
+- 기존의 style transfer처럼 VGG-19 기반의 model
+    - $$relu4-2$$의 output을 content loss에 사용
+    - $$relu1-1$$, $$relu2-1$$, $$relu3-1$$, $$relu4-1$$, $$relu5-1$$의 output을 style loss에 사용
+
+- L-BFGS를 통해 optimization
+    - 50 iteration 동안 0.01% 이상 감소하지 않으면 학습을 중단
+    - 처음 image에는 2000~3000 iteration, 그 이후의 image는 400~800 iteration
+
+- parameter for loss
+    - $$\alpha$$ = 1, $$\beta$$ = 20, $$\gamma$$ = 200
+
+- multi-pass algorithm
+    - $$\delta$$ = 0.5
+    - 100 iteration for pass
+    - 10개 정도의 pass가 좋은 성능 
+
+- optical flow
+    - DeepMatching, DeepFlow, EpicFlow 사용
+
+- Sintel dataset 사용
+
+
 ### 6.1.1 Runtime
+- style transfer
+    - GPU를 사용하여 frame당 3분 소요
+
+- optical flow
+    - CPU를 사용하여 frame당 3분 소요
+    - 병렬처리 가능
 
 ## 6.2 Short-term consistency
+![table1]()
+
+
 ## 6.3 Long-term consistency and multi-pass algorithm
+![fig3-4]()
 
 -----
 
 # 7. Conclusion
+- 새로운 loss를 도입하여 video에 style transfer를 자연스럽게 적용
 
 -----
 
 # 8. Reference
 - [https://arxiv.org/abs/1604.08610](https://arxiv.org/abs/1604.08610)
+- [https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Gatys_Image_Style_Transfer_CVPR_2016_paper.pdf](https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Gatys_Image_Style_Transfer_CVPR_2016_paper.pdf)
+- [https://youtu.be/vQk_Sfl7kSc](https://youtu.be/vQk_Sfl7kSc)
 - [https://en.wikipedia.org/wiki/Optical_flow](https://en.wikipedia.org/wiki/Optical_flow)
